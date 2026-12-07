@@ -47,15 +47,29 @@ describe("catalog search and filters", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  test("search also matches the original descriptions", async () => {
+  test.each(["bat", "thermostat", "Action"])(
+    "does not match %s when it appears only outside a title",
+    async (query) => {
+      const user = userEvent.setup();
+      renderBrowse();
+
+      await user.type(await screen.findByRole("searchbox"), query);
+
+      expect(screen.queryAllByRole("article")).toHaveLength(0);
+      expect(screen.getByRole("status")).toHaveTextContent("No titles match");
+      expect(screen.getByText("0 of 28 titles")).toBeInTheDocument();
+    },
+  );
+
+  test("still finds a partial title match", async () => {
     const user = userEvent.setup();
     renderBrowse();
 
-    await user.type(await screen.findByRole("searchbox"), "thermostat");
+    await user.type(await screen.findByRole("searchbox"), "fatm");
 
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { name: "Room Temperature" }),
+      screen.getByRole("heading", { name: "Fatman Begins" }),
     ).toBeInTheDocument();
   });
 

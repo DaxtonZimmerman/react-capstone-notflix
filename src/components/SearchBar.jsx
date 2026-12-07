@@ -7,7 +7,7 @@ export default function SearchBar({ value, onChange }) {
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Search titles, genres, or snacks…"
+        placeholder="Search movie and show titles…"
         autoComplete="off"
         aria-describedby="catalog-results-count"
       />

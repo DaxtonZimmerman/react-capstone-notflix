@@ -22,10 +22,8 @@ export default function Browse() {
   const hasFilters = searchText !== "" || genre !== "all" || type !== "all";
 
   const visibleMovies = movies.filter((movie) => {
-    const searchableText =
-      `${movie.title} ${movie.genre} ${movie.description}`.toLowerCase();
     return (
-      searchableText.includes(query) &&
+      movie.title.toLowerCase().includes(query) &&
       (genre === "all" || movie.genre === genre) &&
       (type === "all" || movie.type.toLowerCase() === type)
     );

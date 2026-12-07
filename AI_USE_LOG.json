@@ -73,6 +73,29 @@
       "learningNote": "Key lines are explained in chat and local study notes. Daxton has not yet supplied his own explanation for the required learning log.",
       "implementationCorrectionExample": null,
       "correctionNote": "A genuine student correction or improvement to AI-produced code is still pending; no fabricated example is recorded."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "An error here si when i search up bat, it comes up with an unrealted title",
+      "purpose": "Fix the unrelated result reported by Daxton when searching bat, while retaining partial title matching and genre/type dropdown filters.",
+      "aiProduced": "Changed Browse to compare the query only against movie.title; updated the search placeholder; replaced description-search expectations with negative title-only regression tests and added a partial-title check. Updated project documentation.",
+      "kept": "The title-only search behavior requested by Daxton, existing normalization and filters, and regression tests are retained. The original catalog data is unchanged.",
+      "changed": "Removed genre and description from the text-search comparison. The prior substring match found bat in battery in the Charger description. No title contains bat, so the corrected result is the no-results state.",
+      "rejected": "Returning a title solely because the query appears in its description or genre. An initial positive-control query fat was refined to fatm because fat legitimately occurs in The Breadfather as well as Fatman Begins.",
+      "verification": "The new negative regression cases failed against the old implementation, reproducing bat matching the Charger description. After the fix, all 32 tests passed and the production build passed before commit. Browser verified bat returns zero titles, fatm returns Fatman Begins, Clear filters restores all 28 titles, and no console errors were captured. Formatting was checked before commit.",
+      "whatILearned": null,
+      "learningNote": "Daxton supplied the bug report and screenshot. His personal explanation of the fix is still to be recorded in his own words; the code fix was implemented by Codex.",
+      "implementationCorrectionExample": {
+        "reportedBy": "Daxton",
+        "problem": "AI-written search included description text, causing an unrelated card to appear for bat.",
+        "evidence": "Daxton reported the bug and supplied a screenshot showing Dude, Where's My Charger? for bat. The original description contains battery.",
+        "requestedCorrection": "Make Search titles match movie/show title text rather than description or genre text.",
+        "implementedBy": "Codex, following Daxton's review feedback",
+        "before": "`${movie.title} ${movie.genre} ${movie.description}`.toLowerCase().includes(query)",
+        "after": "movie.title.toLowerCase().includes(query)",
+        "proof": "Regression case fails before the change and passes after; full suite has 32 passing tests and the browser confirms the result."
+      }
     }
   ]
 }
