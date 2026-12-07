@@ -195,11 +195,11 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: the routing scaffold, original home hero, catalog JSON, useCatalog hook, MovieGrid, MovieCard, and StatusMessage are implemented. Browse renders all 28 original titles. Loading, error/Retry, malformed data, empty collection, missing poster, and request cleanup behaviors are covered by tests. All 20 current tests and the production build passed before committing. Browser checks verified the populated catalog, poster loading, responsive grid without page overflow at measured widths 341px/1309px, and a card's matching dynamic route. Required project documentation and the AI use log remain in the repository.
+Completed December 6: routing, original home hero, structured catalog, poster cards, loading/error/Retry handling, and live search/genre/type filtering are implemented. Search and genre use local controlled state, type uses the address query, and the visible list/count are derived during rendering. Type links support refresh. All 29 current tests and the production build passed before committing. Browser checks verified combined filters, empty results, Clear filters, description search, direct type link/refresh, and no horizontal page overflow at actual widths 375px/1440px. Required project documentation and the AI use log remain in the repository; personal study notes remain outside it.
 
-MovieDetails and MyList remain placeholders. Search/filter controls, home poster rows, meaningful Context/reducer state, persistence, reviews, unknown-title validation, and final reflection/demo are unfinished. The current tests do not yet cover the unbuilt reducer/form features. There is no live deployment.
+MovieDetails and MyList remain placeholders. Actual details/unknown-title lookup, home poster rows, meaningful Context/reducer state, persistence, reviews, and final reflection/demo are unfinished. The current tests do not yet cover the unbuilt reducer/form features. There is no live deployment.
 
-**Next task:** Add catalog search and filters as a separate tested piece, followed by actual movie details lookup.
+**Next task:** Connect the dynamic movie details page to the original catalog, with loading/error/missing-title tests, as a separate feature checkpoint.
 
 ## References
 

@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Checkpoint 2 catalog/cards built and verified; search, actual details, shared library, and reviews remain unfinished",
+  "status": "Checkpoint 3 search and filters built and verified; actual details, shared library, and reviews remain unfinished",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -58,6 +58,21 @@
       "learningNote": "Personal explanations are delivered in chat and local study notes. Daxton has not yet provided a personal learning summary for this checkpoint.",
       "implementationCorrectionExample": null,
       "correctionNote": "The course-required genuine correction or improvement to AI-produced code is still pending; no student-authored correction is claimed."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "ok lets keep pushing",
+      "purpose": "Continue with one tested checkpoint: controlled catalog search and combined genre/type filters.",
+      "aiProduced": "Wrote SearchBar and CatalogFilters, Browse search/genre state and type query handling, derived filtering/counts, clear/no-results behavior, responsive control styles, and nine behavior tests. Updated project documentation and local study notes.",
+      "kept": "The generated search/filter code and tests are retained for review. The original catalog data and artwork are unchanged. No student understanding or authorship beyond the recorded actions is assumed.",
+      "changed": "Browse now calculates visible titles from the existing loaded catalog. Search and genre stay local, type is represented in the URL, and input changes do not trigger another fetch. Personal walkthroughs remain outside the repository.",
+      "rejected": "Duplicating the filtered list in state, using an effect just to filter the catalog, or refetching the same local file on every keystroke.",
+      "verification": "Before feature commit: all 29 automated tests passed, including nine new search/filter tests, and the production build passed. Tests cover controlled input/case/space normalization, original description search, genre, movie/show selection, combining controls, no-results recovery, full reset, direct type links, invalid type fallback, and no extra fetches during filtering. Browser checks verified combined bread/Comedy/Shows gives Breaking Bread only, empty recovery and full reset, phone thermostat search, direct Shows URL after refresh, no captured console errors, and no horizontal overflow at actual CSS widths 375px and 1440px. Formatting was checked before committing.",
+      "whatILearned": null,
+      "learningNote": "Key lines are explained in chat and local study notes. Daxton has not yet supplied his own explanation for the required learning log.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "A genuine student correction or improvement to AI-produced code is still pending; no fabricated example is recorded."
     }
   ]
 }

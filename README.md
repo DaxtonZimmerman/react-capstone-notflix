@@ -6,9 +6,9 @@ Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZi
 
 ## Current progress
 
-**Checkpoint 2: original catalog and poster cards.** Browse now loads all 28 fictional titles from local JSON, showing their original posters, titles, genres, types, and years. Loading, error/Retry, empty-catalog, and missing-poster states are handled. Card links open the matching dynamic address.
+**Checkpoint 3: search and filters.** Browse loads the original 28-title catalog and supports live, case-insensitive search across title, genre, and description. Genre and Movies/Shows filters combine with the query. Counts update immediately, no-results messages explain recovery, and Clear filters resets all controls. Type links such as `/browse?type=show` work after refresh; search text and genre remain local to the current visit to Browse.
 
-Home has the original No Weigh Home banner. MovieDetails and MyList remain placeholder pages. The details placeholder reads the slug from its address; it does not look up or validate movie data yet. Search/filter behavior, home poster rows, Context/reducer, saved list, review form, and final submission materials are still to be built. Passing the current tests does not mean the final capstone is complete.
+Home has the original No Weigh Home banner. MovieDetails and MyList remain placeholder pages. The details placeholder reads the slug from its address; it does not look up or validate movie data yet. Home poster rows, Context/reducer, saved list, review form, and final submission materials are still to be built. Passing the current tests does not mean the final capstone is complete.
 
 ## Features
 
@@ -22,11 +22,12 @@ Built so far:
 - The original 28-title JSON catalog and matching poster/banner assets.
 - A reusable MovieGrid, MovieCard, StatusMessage, and useCatalog hook.
 - Real loading/error/Retry states, catalog validation, request cleanup, and a poster fallback.
-- Twenty automated tests covering the scaffold and catalog.
+- Controlled live search, combined genre/type filters, derived counts, reset, and no-results recovery.
+- Twenty-nine automated tests covering routing, catalog loading, and search/filter behavior.
 
-Remaining core features: title search and working title details.
+Remaining core feature: working title details.
 
-Planned stretches: a persisted My List and a validated personal ratings/reviews form. Genre/type filtering will retain the original catalog's browsing behavior.
+Planned stretches: a persisted My List and a validated personal ratings/reviews form. Genre/type filtering is already implemented as an additional stretch.
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the full R1–R14 map, architecture, feature order, and final testing plan.
 
@@ -60,33 +61,38 @@ npm test
 
 The original eight tests cover the routing scaffold. Twelve catalog tests cover request loading, all 28 titles and metadata, poster paths, card links, network failure/Retry, HTTP failure, invalid JSON/data, duplicate IDs, an empty collection, a missing poster, and aborting a request on unmount. App is wrapped in MemoryRouter during tests; BrowserRouter lives in main.jsx.
 
-The final suite still needs search, actual details lookup, reducer, form, save/remove, and persistence coverage as those features are added.
+Nine search/filter tests cover a controlled query with case/whitespace normalization, description matching, genre filtering, switching movie/show type, combined filters, empty-result recovery, clearing all inputs, direct type query links, and unsupported query fallback. The tests also verify that filtering does not refetch the catalog.
+
+The final suite still needs actual details lookup, reducer, form, save/remove, and persistence coverage as those features are added.
 
 ## Manual test checklist
 
 Checkpoint checks actually run on December 6, 2026 in the in-app browser:
 
-| Feature                  | Steps                                                 | Expected result                                                | Result                                       |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------- |
-| Mobile navigation        | Open menu, select My List                             | My List heading appears and menu closes                        | Pass                                         |
-| Direct route and refresh | Open `/movies/no-weigh-home`, then refresh            | Details placeholder reads the same slug                        | Pass                                         |
-| Unknown page             | Visit `/does-not-exist`, then use Back to home        | Not Found appears; home link returns to the banner             | Pass                                         |
-| Keyboard controls        | Tab from a fresh page; activate menu with Enter twice | Skip link receives focus; menu opens and closes                | Pass                                         |
-| Home layout and image    | Check narrow/wide views and image loading             | Banner loads; page width matches viewport width                | Pass at measured CSS widths 341px and 1309px |
-| Console                  | Exercise the scaffold routes and read error logs      | No app errors                                                  | Pass; no errors captured                     |
-| Production build         | Run `npm run build`                                   | Build succeeds                                                 | Pass                                         |
-| Browse catalog           | Open Browse at narrow and wide widths                 | 28 cards render, original posters load, no horizontal overflow | Pass at measured CSS widths 341px and 1309px |
-| Card navigation          | Open The Breadfather card                             | Details placeholder reads breadfather                          | Pass                                         |
-| Search                   | Add checks when search is built                       | Matching titles and empty results are handled                  | Pending                                      |
-| Review validation        | Add checks when the form is built                     | Visible errors and successful valid submission                 | Pending                                      |
-| List/review persistence  | Save and refresh once implemented                     | Data restores correctly                                        | Pending                                      |
-| Unknown title slug       | Test after catalog lookup is implemented              | Missing title shows Not Found                                  | Pending                                      |
+| Feature                     | Steps                                                 | Expected result                                                    | Result                                       |
+| --------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------- |
+| Mobile navigation           | Open menu, select My List                             | My List heading appears and menu closes                            | Pass                                         |
+| Direct route and refresh    | Open `/movies/no-weigh-home`, then refresh            | Details placeholder reads the same slug                            | Pass                                         |
+| Unknown page                | Visit `/does-not-exist`, then use Back to home        | Not Found appears; home link returns to the banner                 | Pass                                         |
+| Keyboard controls           | Tab from a fresh page; activate menu with Enter twice | Skip link receives focus; menu opens and closes                    | Pass                                         |
+| Home layout and image       | Check narrow/wide views and image loading             | Banner loads; page width matches viewport width                    | Pass at measured CSS widths 341px and 1309px |
+| Console                     | Exercise the scaffold routes and read error logs      | No app errors                                                      | Pass; no errors captured                     |
+| Production build            | Run `npm run build`                                   | Build succeeds                                                     | Pass                                         |
+| Browse catalog              | Open Browse at narrow and wide widths                 | 28 cards render, original posters load, no horizontal overflow     | Pass at measured CSS widths 341px and 1309px |
+| Card navigation             | Open The Breadfather card                             | Details placeholder reads breadfather                              | Pass                                         |
+| Search and combined filters | Search bread, select Comedy and Shows                 | Only Breaking Bread remains; count is 1 of 28                      | Pass at 1440px                               |
+| Empty results and reset     | Change genre to Action, then Clear filters            | Empty message appears; reset restores all inputs and 28 cards      | Pass                                         |
+| Phone search                | Search thermostat on a narrow screen                  | Room Temperature appears; controls fit without horizontal overflow | Pass at 375px                                |
+| Direct type link            | Open and refresh `/browse?type=show`                  | Shows remains selected and four shows appear                       | Pass                                         |
+| Review validation           | Add checks when the form is built                     | Visible errors and successful valid submission                     | Pending                                      |
+| List/review persistence     | Save and refresh once implemented                     | Data restores correctly                                            | Pending                                      |
+| Unknown title slug          | Test after catalog lookup is implemented              | Missing title shows Not Found                                      | Pending                                      |
 
-Responsive checks requested 375px and 1440px browser widths; the browser reported the CSS viewport widths listed above. Browser checks confirm image loading and responsive behavior; the automated image assertion only checks its source path. Repeat the full final checklist after later features, and verify deep-link refresh on any deployed host.
+Initial checkpoint responsive checks requested 375px and 1440px browser widths and reported CSS widths 341px/1309px. The search checkpoint used actual measured CSS widths 375px/1440px with no horizontal page overflow. Browser checks confirm image loading and responsive behavior; the automated image assertion only checks its source path. Repeat the full final checklist after later features, and verify deep-link refresh on any deployed host.
 
 ## AI use statement and sources
 
-Codex assisted with planning and wrote the routing scaffold, catalog hook/components, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
+Codex assisted with planning and wrote the routing scaffold, catalog and search/filter components, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
 
 The [AI use log](AI_USE_LOG.json) records actual assistance and verification. The personal reflection and a genuine code correction example are still pending.
 
