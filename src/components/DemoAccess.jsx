@@ -127,9 +127,6 @@ export default function DemoAccess() {
                   </button>
                 ))}
               </div>
-              <p className="access-footnote">
-                Demo profiles share this browser’s My List and reviews.
-              </p>
               {sessionWarning && (
                 <p className="session-warning" role="status">
                   {sessionWarning}

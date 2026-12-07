@@ -2,12 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import MovieCard from "./MovieCard";
 import Icon from "./Icon";
-export default function MovieRow({
-  title,
-  movies,
-  browseTo = "/browse",
-  numbered = false,
-}) {
+export default function MovieRow({ title, movies, browseTo = "/browse" }) {
   const track = useRef(null);
   if (!movies.length) return null;
   function scroll(direction) {
@@ -44,17 +39,13 @@ export default function MovieRow({
         </div>
       </div>
       <div
-        className={`movie-rail ${numbered ? "numbered-rail" : ""}`}
+        className="movie-rail"
         ref={track}
         tabIndex={0}
         aria-label={`${title} titles`}
       >
-        {movies.map((movie, index) => (
-          <MovieCard
-            key={movie.slug}
-            movie={movie}
-            rank={numbered ? index + 1 : undefined}
-          />
+        {movies.map((movie) => (
+          <MovieCard key={movie.slug} movie={movie} compact />
         ))}
       </div>
     </section>

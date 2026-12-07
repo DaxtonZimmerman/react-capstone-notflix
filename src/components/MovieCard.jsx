@@ -3,26 +3,24 @@ import { Link } from "react-router-dom";
 import SaveButton from "./SaveButton";
 import useLibrary from "../hooks/useLibrary";
 
-export default function MovieCard({ movie, rank }) {
+export default function MovieCard({ movie, compact = false }) {
   const [posterFailed, setPosterFailed] = useState(false);
   const { reviewsById } = useLibrary();
   const review = reviewsById[movie.slug];
+  const Title = compact ? "h3" : "h2";
 
   return (
-    <article className={`movie-card ${rank ? "ranked-card" : ""}`}>
-      {rank && (
-        <span className="movie-rank" aria-hidden="true">
-          {rank}
-        </span>
-      )}
+    <article className={compact ? "movie-card compact-card" : "movie-card"}>
       <Link
         className="movie-link"
         to={`/movies/${movie.slug}`}
         aria-label={`More info about ${movie.title}`}
       >
-        <span className="card-original" aria-hidden="true">
-          N
-        </span>
+        {!compact && (
+          <span className="card-original" aria-hidden="true">
+            N
+          </span>
+        )}
         {posterFailed ? (
           <div
             className="poster-placeholder"
@@ -43,7 +41,7 @@ export default function MovieCard({ movie, rank }) {
             onError={() => setPosterFailed(true)}
           />
         )}
-        <h2>{movie.title}</h2>
+        <Title>{movie.title}</Title>
         <p className="movie-meta">
           {movie.genre} · {movie.type} · {movie.year}
         </p>
@@ -51,7 +49,7 @@ export default function MovieCard({ movie, rank }) {
       {review && (
         <p className="personal-rating">Your rating: {review.rating}/5</p>
       )}
-      <SaveButton movie={movie} />
+      <SaveButton movie={movie} compact={compact} />
     </article>
   );
 }

@@ -1,6 +1,6 @@
 import useLibrary from "../hooks/useLibrary";
 
-export default function SaveButton({ movie }) {
+export default function SaveButton({ movie, compact = false }) {
   const { savedIds, dispatch } = useLibrary();
   const isSaved = savedIds.includes(movie.slug);
 
@@ -16,6 +16,13 @@ export default function SaveButton({ movie }) {
       className="button button-secondary save-button"
       type="button"
       onClick={toggleSaved}
+      title={
+        compact
+          ? isSaved
+            ? "Remove from My List"
+            : "Add to My List"
+          : undefined
+      }
       aria-pressed={isSaved}
       aria-label={
         isSaved
@@ -23,7 +30,7 @@ export default function SaveButton({ movie }) {
           : `Add ${movie.title} to My List`
       }
     >
-      {isSaved ? "✓ Saved" : "+ My List"}
+      {isSaved ? (compact ? "✓" : "✓ Saved") : compact ? "+" : "+ My List"}
     </button>
   );
 }

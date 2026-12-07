@@ -45,7 +45,9 @@ describe("the local demo sign-in and profiles", () => {
     expect(
       within(page).getByRole("heading", { name: "Who’s watching?" }),
     ).toHaveFocus();
-    expect(page).toHaveTextContent(/share this browser’s My List and reviews/);
+    expect(
+      within(page).getByRole("button", { name: "Snack Club" }),
+    ).toBeVisible();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     await user.click(

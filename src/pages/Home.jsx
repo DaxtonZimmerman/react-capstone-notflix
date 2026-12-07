@@ -69,7 +69,6 @@ export default function Home() {
             <MovieRow
               title="Your next bad decision"
               movies={movies.slice(0, 10)}
-              numbered
             />
             {savedMovies.length > 0 && (
               <MovieRow

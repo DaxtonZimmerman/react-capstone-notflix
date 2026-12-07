@@ -262,6 +262,20 @@
       "verification": "116 tests passed in eight files and Vite built the app. Browser checks confirmed no skip controls during the opening, Escape leaving playback running, the timed profile screen, three-digit validation, valid 0000 sign-in and refresh, phone-width layout and back focus, and guest Browse. No browser errors were captured in these flows.",
       "whatILearned": null,
       "learningNote": "Codex added a walkthrough to the private study notes. A student explanation for this checkpoint is pending."
+    },
+    {
+      "date": "2026-12-07",
+      "tool": "Codex",
+      "prompt": [
+        "Demo profiles share this browser’s My List and reviews.",
+        "TAKE IT OUT",
+        "and this also looks horrendous"
+      ],
+      "promptContext": "Daxton quoted the sign-in footnote and attached a screenshot of the Home shelves with oversized rank numbers obstructing titles.",
+      "purpose": "Remove the unwanted sign-in sentence and improve the Home poster shelves.",
+      "aiProduced": "Codex removed the footnote and unused styles, removed the large Home rank numbers, created a compact presentation for Home cards, and checked the revised layout and controls.",
+      "verification": "116 tests and the production build passed. Codex checked the picker, desktop shelf arrows, mobile layout, My List toggle and selected details navigation in the preview.",
+      "whatILearned": null
     }
   ],
   "logReview": {

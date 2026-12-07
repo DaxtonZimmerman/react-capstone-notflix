@@ -330,15 +330,15 @@ main {
   margin: 0 var(--gutter) 40px;
 }
 .movie-row {
-  margin-bottom: 38px;
+  margin: 0 var(--gutter) 36px;
   min-width: 0;
 }
 .row-heading {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 0 var(--gutter);
-  margin-bottom: 14px;
+  gap: 16px;
+  padding: 0 3px;
+  margin-bottom: 10px;
 }
 .row-heading h2 {
   margin: 0;
@@ -370,10 +370,10 @@ main {
 .row-controls button {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #ffffff26;
-  border-radius: 3px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff2b;
+  border-radius: 50%;
   color: #eee;
   background: #202020;
 }
@@ -383,17 +383,59 @@ main {
 .movie-rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(160px, 15.2vw);
-  gap: 14px;
+  grid-auto-columns: clamp(138px, 13.5vw, 216px);
+  gap: clamp(12px, 1.35vw, 22px);
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gutter);
-  padding: 8px var(--gutter) 18px;
+  scroll-padding-inline: 5px;
+  padding: 8px 5px 13px;
   scrollbar-width: thin;
   scrollbar-color: #444 transparent;
 }
 .movie-rail .movie-card {
   scroll-snap-align: start;
+}
+.compact-card {
+  container-type: inline-size;
+}
+.compact-card .movie-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.compact-card h3 {
+  display: -webkit-box;
+  min-height: 2.6em;
+  margin: 10px 36px 2px 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.compact-card .movie-meta {
+  font-size: 11px;
+  white-space: normal;
+}
+.compact-card .movie-poster,
+.compact-card .poster-placeholder {
+  border-radius: 7px;
+  border: 1px solid #ffffff19;
+}
+.compact-card .save-button {
+  position: absolute;
+  top: calc(150cqw + 9px);
+  right: 0;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #292629;
+  font-size: 17px;
+  line-height: 1;
 }
 .movie-card {
   position: relative;
@@ -469,28 +511,6 @@ main {
   border-color: #b8b8b8;
   background: #333;
   color: #fff;
-}
-.movie-rank {
-  position: absolute;
-  top: 48%;
-  left: -17px;
-  z-index: 2;
-  color: #141414;
-  font-size: clamp(76px, 8vw, 122px);
-  font-weight: 900;
-  line-height: 1;
-  -webkit-text-stroke: 2px #ccc;
-  text-shadow: 0 5px 15px #0009;
-  pointer-events: none;
-}
-.numbered-rail {
-  gap: 28px;
-}
-.numbered-rail .movie-card {
-  padding-left: 25px;
-}
-.numbered-rail .movie-poster {
-  aspect-ratio: 2 / 3;
 }
 .poster-placeholder {
   display: flex;
@@ -1009,12 +1029,6 @@ main {
 .profile-back:hover {
   color: #fff;
 }
-.access-footnote {
-  margin: 22px 0 0;
-  color: #888;
-  font-size: 11px;
-  line-height: 1.8;
-}
 .profile-choice {
   display: flex;
   flex-direction: column;
@@ -1066,10 +1080,6 @@ main {
   }
   .navigation-links {
     gap: 18px;
-  }
-  .poster-wall {
-    grid-template-columns: repeat(4, 1fr);
-    inset: -140px -130px;
   }
   .catalog-controls {
     grid-template-columns: minmax(150px, 1fr) auto;
@@ -1170,6 +1180,9 @@ main {
     max-width: 70%;
     font-size: 18px;
   }
+  .compact-card h3 {
+    font-size: 12px;
+  }
   .row-explore {
     margin-left: auto;
     font-size: 10px;
@@ -1178,16 +1191,8 @@ main {
     display: none;
   }
   .movie-rail {
-    grid-auto-columns: 42vw;
+    grid-auto-columns: clamp(128px, 40vw, 180px);
     gap: 12px;
-  }
-  .numbered-rail {
-    grid-auto-columns: 46vw;
-    gap: 15px;
-  }
-  .movie-rank {
-    font-size: 90px;
-    left: -8px;
   }
   .movie-row {
     margin-bottom: 26px;

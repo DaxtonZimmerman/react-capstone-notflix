@@ -28,7 +28,7 @@ Built so far:
 - Empty-list, invalid-data, and visit-only storage failure messages.
 - Controlled rating/review form with accessible validation, a character counter, editable saved reviews, and browser-only confirmation.
 - Personal ratings on cards and review persistence independent of My List membership.
-- Streaming-style navigation, numbered horizontal movie rows, keyboard controls, and shared save buttons on home rows.
+- Streaming-style navigation, horizontal poster shelves, keyboard controls, and compact My List buttons on Home.
 - An original 3D NOTFLIX opening that plays through automatically, with a static view for reduced motion.
 - A four-digit demo PIN, illustrated profile avatars, same-tab profile persistence, switching and sign-out.
 - 116 automated tests covering routing, loading, search, details, shared state, reviews, persistence and the demo flow.
@@ -108,6 +108,8 @@ Actual December 7 production-build captures at desktop 1280px or 1440px and mobi
 
 ![Compact profile avatar and dropdown on the featured home screen](docs/screenshots/profile-menu-desktop.jpg)
 
+![Home poster shelves and compact My List controls](docs/screenshots/home-shelves-desktop.jpg)
+
 ![Search, filters and original catalog cards](docs/screenshots/browse-desktop.jpg)
 
 ### Movie details and personal review
@@ -119,6 +121,7 @@ Actual December 7 production-build captures at desktop 1280px or 1440px and mobi
 <img src="docs/screenshots/pin-mobile.jpg" alt="Four-digit demo PIN on a phone-width screen" width="280" />
 
 <img src="docs/screenshots/profiles-mobile.jpg" alt="Profile picker at phone width" width="280" />
+<img src="docs/screenshots/home-shelves-mobile.jpg" alt="Home poster shelves at phone width" width="280" />
 <img src="docs/screenshots/my-list-mobile.jpg" alt="Saved titles with their personal ratings at phone width" width="280" />
 <img src="docs/screenshots/review-mobile.jpg" alt="Editable personal review at phone width" width="280" />
 
