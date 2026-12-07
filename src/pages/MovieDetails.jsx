@@ -27,33 +27,44 @@ export default function MovieDetails() {
         </PageIntro>
       ) : (
         <>
-          <img
-            className="detail-banner"
-            src={`${import.meta.env.BASE_URL}${movie.banner}`}
-            alt={movie.alt || `${movie.title} scene`}
-            width="1600"
-            height="900"
-            fetchPriority="high"
-          />
-          <div className="detail-copy">
-            <p className="eyebrow">A NOTFLIX original</p>
-            <h1>{movie.title}</h1>
-            <dl className="detail-facts">
-              <div>
-                <dt>Year</dt>
-                <dd>{movie.year}</dd>
-              </div>
-              <div>
-                <dt>Genre</dt>
-                <dd>{movie.genre}</dd>
-              </div>
-              <div>
-                <dt>Type</dt>
-                <dd>{movie.type}</dd>
-              </div>
-            </dl>
-            <SaveButton movie={movie} />
-            <p className="detail-description">{movie.description}</p>
+          <div className="detail-feature">
+            <img
+              className="detail-banner"
+              src={`${import.meta.env.BASE_URL}${movie.banner}`}
+              alt={movie.alt || `${movie.title} scene`}
+              width="1600"
+              height="900"
+              fetchPriority="high"
+            />
+            <div className="detail-copy">
+              <p className="eyebrow">A NOTFLIX original</p>
+              <h1>{movie.title}</h1>
+              <dl className="detail-facts">
+                <div>
+                  <dt>Year</dt>
+                  <dd>{movie.year}</dd>
+                </div>
+                <div>
+                  <dt>Genre</dt>
+                  <dd>{movie.genre}</dd>
+                </div>
+                <div>
+                  <dt>Type</dt>
+                  <dd>{movie.type}</dd>
+                </div>
+              </dl>
+              <SaveButton movie={movie} />
+            </div>
+          </div>
+          <div className="detail-body">
+            <div className="detail-synopsis">
+              <p className="eyebrow">The story</p>
+              <p className="detail-description">{movie.description}</p>
+              <p className="detail-demo-note">
+                A fictional NOTFLIX original. This demo is a movie catalog, not
+                a streaming service.
+              </p>
+            </div>
             <ReviewForm key={movie.slug} movie={movie} />
           </div>
         </>

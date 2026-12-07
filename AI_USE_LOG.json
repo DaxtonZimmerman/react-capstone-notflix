@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "README reflection assembled from approved answers; technical audit R1–R13 complete; remaining personal learning entries and R14 live demo/code explanation pending",
+  "status": "December 7 visual/demo checkpoint verified: 109 passing tests and build; five learning drafts and the live R14 explanation still need review",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -207,6 +207,28 @@
       "learningNote": "No new student learning claim beyond the three approved answers and the previously supplied slug explanation. Remaining personal learning entries and the live demo/code explanation still need the student’s review.",
       "implementationCorrectionExample": null,
       "correctionNote": "The existing user-reported bat/battery correction remains the actual AI-output correction example."
+    },
+    {
+      "date": "2026-12-07",
+      "tool": "Codex",
+      "prompt": [
+        "give me the questions and such and ill do what i learned from each, and then also we need a visual overhaul, i want this to be just like entflix with a fake sign in and everyhting",
+        "fill these out for me but sound like me",
+        "change it to make it sound like i did more too, cuz i did",
+        "nah its all good, that works"
+      ],
+      "purpose": "Provide the remaining learning questions/drafts and implement the requested Netflix-style NOTFLIX visual overhaul with a clearly labeled local demo sign-in.",
+      "aiProduced": "Codex wrote the Welcome poster wall, DemoSessionProvider/useDemoSession, DemoAccess sign-in/profile dialogs, MovieRow, Icon, featured Home state, updated navigation/cards/details layout and replacement responsive CSS. Added 13 demo/session/home behavior tests and updated existing routing/storage-effect timing tests. Refreshed nine real browser screenshots, README/plan/audit, private walkthrough and five requested learning drafts.",
+      "kept": "Original NOTFLIX name, fictional 28-title catalog and artwork, five routes, useCatalog, Context/useReducer library, My List, reviews, title-only search and filters. Daxton directed the new visual style and approved revised contribution wording. Existing learning/prompt records remain unchanged; no new independently written student learning is claimed.",
+      "changed": "Demo form fields are discarded without an authentication request; only a whitelisted profile ID persists in sessionStorage. Profiles share the existing localStorage library, explicitly explained in UI. Switching/sign-out preserves titles/reviews. Native dialog focus/scroll cleanup, explicit forward/backward Tab wrapping, reduced-motion row scrolling and route scroll reset were implemented. Removed/replaced the earlier stylesheet rather than stacking overrides.",
+      "rejected": "Collecting or storing real credentials, copying Netflix account services/assets, silently creating separate profile libraries, adding extra routes beyond the five-page plan, inventing user-authored code, or treating AI-drafted learning answers as the student’s independent work.",
+      "verification": "Before feature commit: 109 tests passed in 8 files and the production build passed. Thirteen new cases cover demo validation, field disposal/no authentication fetch, skip-form profiles, cancellation/cleanup/focus, Tab wrapping, same-tab persistence and sign-out, invalid/blocked session storage, preserving My List/reviews, row saves/type links, home Retry and route scroll reset. The first old Home test failed because the landing behavior intentionally changed; it was updated and original featured artwork is checked in the new demo flow. A cold-storage assertion race was fixed by waiting for the persistence effect, keeping the expected restored data unchanged. Browser checks on the production preview confirmed empty/valid sign-in, picker, profile refresh/switch/sign-out, scrolling rows, fresh details scroll position, saved titles/reviews/refresh/removal, filters and bat regression, missing-route recovery, phone/desktop layout at 375px/1440px, Escape restoring opener and forward/backward Tab containment. No browser errors captured. Nine genuine screenshots were captured/reviewed; storage failures remain automated checks. Formatting, data/schema and document links checked before commit.",
+      "whatILearned": null,
+      "learningNote": "Daxton asked for five learning-answer drafts after receiving questions. These are delivered in chat and saved privately as AI-assisted drafts for review. They do not fill whatILearned or certify R14. The revised contribution statement was explicitly approved; no additional manual code contributions outside this chat were supplied.",
+      "approvedContributionStatement": "I developed NOTFLIX by extending my original project and directing its features and visual design. I chose to keep the fictional catalog and artwork, worked through feature decisions, identified problems like the unrelated search result, and reviewed proposed changes throughout development.\n\nI used Codex for assistance with planning, implementation, debugging, tests, and documentation. The AI Use Log records that assistance and how the project changed through each checkpoint.",
+      "contributionApproval": "nah its all good, that works",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The prior user-reported bat/battery issue remains the genuine user-identified correction. The new scroll/focus fixes were found and implemented by Codex during browser verification."
     }
   ],
   "logReview": {

@@ -6,9 +6,9 @@ Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZi
 
 ## Current progress
 
-**Final submission audit — December 6, 2026.** The app’s technical requirements R1–R13 and Option B core/stretch features are verified. All 96 automated tests pass, the production build succeeds, and the main flows were checked in the production preview at phone and desktop widths. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for requirement-by-requirement evidence and remaining work.
+**Streaming redesign — December 7, 2026.** NOTFLIX now has a poster-wall welcome screen, demo sign-in, profile picker, a featured home hero and scrolling movie rows. Browse, My List, details, and reviews share a consistent dark/red design. The original catalog, artwork, saved titles and reviews are preserved. All **109 tests in 8 files** and the production build pass.
 
-The two-paragraph reflection below is assembled from answers Daxton approved, his own slug explanation, and the verified audit results. The relevant learning entries now record that approval. Remaining personal learning entries and a full code-ownership/demo rehearsal are still pending. Do not treat this audit as a completed submission or presentation. Home poster rows and previews are optional and are not needed for the stated requirements.
+The app keeps five route/page components; sign-in and profiles are dialogs rather than extra routes. Technical requirements R1–R13 remain covered. Remaining learning-answer drafts and the full code-ownership/demo rehearsal still need student review. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md).
 
 ## Features
 
@@ -18,7 +18,7 @@ Built so far:
 - A shared layout with navigation, footer, and Outlet.
 - Local state for the mobile menu.
 - A reusable PageIntro component with props.
-- Original home artwork and responsive base styling.
+- Original artwork reused in a responsive poster-wall welcome screen and featured home hero.
 - The original 28-title JSON catalog and matching poster/banner assets.
 - A reusable MovieGrid, MovieCard, StatusMessage, and useCatalog hook.
 - Real loading/error/Retry states, catalog validation, request cleanup, and a poster fallback.
@@ -28,7 +28,9 @@ Built so far:
 - Empty-list, invalid-data, and visit-only storage failure messages.
 - Controlled rating/review form with accessible validation, a character counter, editable saved reviews, and browser-only confirmation.
 - Personal ratings on cards and review persistence independent of My List membership.
-- Ninety-six automated tests covering routing, loading, search, details, shared state, reviews, and persistence.
+- Streaming-style navigation, numbered horizontal movie rows, keyboard controls, and shared save buttons on home rows.
+- A local demo sign-in/profile flow, safe same-tab profile persistence, profile switching and sign-out.
+- 109 automated tests covering routing, loading, search, details, shared state, reviews, persistence and the demo flow.
 
 Core features complete: searchable catalog/cards, loading/error states, and dynamic movie details.
 
@@ -45,6 +47,12 @@ React, React Router, Vite, CSS, Vitest, jsdom, and React Testing Library. The mo
 LibraryProvider wraps the routes in App. It calls useCatalog once and shares the catalog status, saved IDs, reviewsById, and reducer dispatch through useLibrary. Navigation, Browse cards, details, and My List read the same provider. ADD_TO_LIST and REMOVE_FROM_LIST update membership; SAVE_REVIEW saves or replaces the entry under a movie’s slug. Removing a title preserves its review, and saving a review preserves My List and other movies’ reviews. Counts and displayed saved movies are calculated from current state.
 
 The storage key is `notflix-capstone-library-v1`, separate from the original site’s saved list. The stored object contains savedIds and reviewsById. Older saved-list-only objects load with empty reviews. Unique usable IDs and valid reviews for current catalog titles are displayed and persisted. Invalid review entries are dropped individually so valid titles/reviews survive. Storage is not overwritten while the catalog is loading or if it fails. If reading or writing storage fails, changes continue in memory with a visible visit-only warning and an honest review confirmation. There are no accounts or server storage; clearing browser data removes these personal entries.
+
+## Trying the demo sign-in
+
+Use **Start the demo** or **Sign in**. You can enter a made-up email and any made-up password of at least four characters, or choose **Use a demo profile** to skip the form. Choose one of the three sample profiles to open the featured home screen. The header profile menu offers switching and sign-out.
+
+This is a clearly labeled local demo. It creates no account, makes no authentication request, and never sends or stores the email/password fields. Only a predefined profile ID is kept in sessionStorage under `notflix-demo-profile`; it survives refreshing the same tab. My List and reviews keep using their separate localStorage library and are shared between demo profiles. Switching or signing out does not erase them. Browse/details remain directly accessible without completing the demo sign-in.
 
 ## Setup
 
@@ -70,7 +78,7 @@ npm test
 
 `npm test` runs the complete suite once and exits. Use `npm run test:watch` to rerun tests while editing, and `npm run format:check` to check formatting.
 
-The original eight tests cover the routing scaffold. Twelve catalog tests cover request loading, all 28 titles and metadata, poster paths, card links, network failure/Retry, HTTP failure, invalid JSON/data, duplicate IDs, an empty collection, a missing poster, and aborting a request on unmount. App is wrapped in MemoryRouter during tests; BrowserRouter lives in main.jsx.
+Eight app tests cover the welcome screen, original catalog and routing scaffold. Twelve catalog tests cover request loading, all 28 titles and metadata, poster paths, card links, network failure/Retry, HTTP failure, invalid JSON/data, duplicate IDs, an empty collection, a missing poster, and aborting a request on unmount. App is wrapped in MemoryRouter during tests; BrowserRouter lives in main.jsx.
 
 Twelve search/filter cases cover a controlled query with case/whitespace normalization, title-only matching, rejection of description/genre-only matches, partial title matches, genre filtering, switching movie/show type, combined filters, empty-result recovery, clearing all inputs, direct type query links, and unsupported query fallback. The tests also verify that filtering does not refetch the catalog.
 
@@ -80,30 +88,38 @@ Twenty-two reducer cases verify immutable add/remove/review actions, editing wit
 
 Nineteen review cases cover blank/missing/whitespace input, successful trimmed saves, the 300-character boundary and oversized input, editing, separate movie reviews, card ratings, direct slug changes resetting drafts, remount persistence, preservation of My List/reviews on removal, old saved-list compatibility, damaged review containers/entries, salvaging reviews from a damaged list, blocked/full storage, and protecting reviews during catalog loading/failure with Retry.
 
+Thirteen additional demo/session cases cover opening/closing, validation, discarded sign-in fields, no authentication fetch, Tab/Shift+Tab containment, restored focus/scroll lock cleanup, profile persistence and sign-out, invalid/blocked session storage, shared-library preservation, home-row saving/filter links, home error/Retry, and scroll reset on opening details. Cold storage-restoration assertions wait for the persistence effect rather than assuming a mounted form means its write is already finished.
+
 ## Screenshots
 
-Actual production-build captures from December 6, 2026. The review text is explicitly labeled demo data entered through the UI, not a student opinion or a catalog fixture. Desktop captures use a 1440px viewport; mobile captures use 375px. No mockups or generated screenshots are used.
+Actual December 7 production-build captures at desktop 1440px and mobile 375px. The displayed reviews are labeled demo data entered through the UI. Existing fictional artwork is reused; the screenshots are not generated mockups.
 
-### Home
+### Welcome and sign-in
 
-![NOTFLIX home with the original No Weigh Home artwork](docs/screenshots/home-desktop.jpg)
+![NOTFLIX poster-wall welcome screen](docs/screenshots/welcome-desktop.jpg)
 
-### Browse
+<img src="docs/screenshots/signin-desktop.jpg" alt="Clearly labeled local demo sign-in" width="700" />
+<img src="docs/screenshots/profiles-desktop.jpg" alt="Three sample profiles in the Who’s watching dialog" width="700" />
 
-![Search, genre/type filters and the original movie cards](docs/screenshots/browse-desktop.jpg)
+### Featured home and catalog
+
+![Featured movie hero and scrolling numbered movie row](docs/screenshots/home-desktop.jpg)
+
+![Search, filters and original catalog cards](docs/screenshots/browse-desktop.jpg)
 
 ### Movie details and personal review
 
-![Selected movie details, My List control and editable personal review](docs/screenshots/details-review-desktop.jpg)
+![Selected movie and editable browser-local review](docs/screenshots/details-review-desktop.jpg)
 
 ### Mobile views
 
-<img src="docs/screenshots/my-list-mobile.jpg" alt="My List on a phone with a personal rating and removal button" width="300" />
-<img src="docs/screenshots/review-mobile.jpg" alt="Editable personal review form on a phone" width="300" />
+<img src="docs/screenshots/welcome-mobile.jpg" alt="Welcome screen at phone width" width="280" />
+<img src="docs/screenshots/my-list-mobile.jpg" alt="Saved titles with their personal ratings at phone width" width="280" />
+<img src="docs/screenshots/review-mobile.jpg" alt="Editable personal review at phone width" width="280" />
 
 ## Manual test checklist
 
-Final audit checks run December 6, 2026 against the built app using `npm run preview -- --port 4179 --strictPort` in the in-app browser. These are checks performed by Codex, not a claim that the student personally completed the checklist.
+The original core audit below was run December 6, 2026 against the built app using `npm run preview -- --port 4179 --strictPort` in the in-app browser. These are checks performed by Codex, not a claim that the student personally completed the checklist.
 
 | Feature                  | Steps                                                        | Expected result                                  | Result                        |
 | ------------------------ | ------------------------------------------------------------ | ------------------------------------------------ | ----------------------------- |
@@ -129,13 +145,36 @@ Final audit checks run December 6, 2026 against the built app using `npm run pre
 | Keyboard focus           | Reload home; press Tab                                       | Visible skip link receives focus                 | Pass                          |
 | Responsive layout        | Inspect home/catalog/details/form/list at tested widths      | Readable controls; no horizontal page overflow   | Pass at measured 375px/1440px |
 | Console                  | Read error logs after the above flows                        | No app errors captured                           | Pass                          |
-| Tests and build          | Run npm test and npm run build                               | All tests and build succeed                      | Pass: 96 tests / 7 files      |
+| Tests and build          | Run npm test and npm run build                               | All tests and build succeed                      | Pass then: 96 tests / 7 files |
 
 Failure paths were also verified by automated tests: pending catalog loading, request/HTTP/JSON errors with Retry, empty data, poster failure, request cleanup, malformed stored data, blocked storage reads, and failed writes. These were not manually injected in the live browser during this audit. A deployed-host deep-link check is not applicable because no live deployment exists; screenshots satisfy R13’s screenshots-or-live-link option. A future static host must support BrowserRouter fallback and the correct Vite base path.
 
+### December 7 redesign verification
+
+Repeated against the production preview after the redesign:
+
+| Check                                                                             | Actual result                                                                                            |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Welcome, featured home, Browse, details, My List and review form at tested widths | Consistent new styling; no measured page overflow at 375px/1440px                                        |
+| Demo form invalid submit, made-up valid submit, and skip-form option              | Visible errors; profile picker opens; email/password fields are discarded                                |
+| Profile refresh, switch and sign-out                                              | Same-tab selection restores; switching/sign-out keeps the browser library                                |
+| Scrolling row arrows and links                                                    | Row scroll offset changes; selecting a title opens its correct details from the top                      |
+| Save on home row, open details/list, refresh, remove with Enter                   | Buttons/count/cards agree; persistence and empty-state recovery work                                     |
+| Review invalid submit, save/edit and refresh; removal from My List                | Validation/confirmation work; edited review persists independently of membership                         |
+| Search/filter combination and bat regression                                      | bread + Comedy + Shows gives one title; bat has no title match                                           |
+| Mobile menu and modal keyboard controls                                           | Navigation closes menu; Escape closes dialog and restores opener focus; Tab/Shift+Tab wrap inside dialog |
+| Invalid page/movie routes and recovery links                                      | Correct missing-state messages and working recovery                                                      |
+| Console, tests, build                                                             | No captured browser errors; 109 tests / 8 files and production build pass                                |
+
+The new demo storage-failure cases are automated. Physical-device testing and live-host deployment have not been performed.
+
 ## AI use statement and sources
 
-Codex assisted with planning and wrote the routing scaffold, catalog/search/filter and details components, Context/reducer library, storage handling, My List controls, personal reviews/validation, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
+I developed NOTFLIX by extending my original project and directing its features and visual design. I chose to keep the fictional catalog and artwork, worked through feature decisions, identified problems like the unrelated search result, and reviewed proposed changes throughout development.
+
+I used Codex for assistance with planning, implementation, debugging, tests, and documentation. The AI Use Log records that assistance and how the project changed through each checkpoint.
+
+The original NOTFLIX README also records AI assistance with artwork and implementation. Existing catalog text, banners and posters are reused here; no new raster artwork was generated for this redesign. The new layout, demo components and tests are recorded as Codex-assisted implementation in the log.
 
 The [AI use log](AI_USE_LOG.json) records assistance and verification. Earlier user-edited prompt wording is preserved and explicitly distinguished from originalRecordedPrompt values taken from the prior development record. The omitted catalog checkpoint was restored. Daxton’s own slug explanation and three explicitly approved AI-drafted bug/My List/test explanations are recorded with their sources. The reflection below uses those approved answers; remaining personal learning fields and the live demonstration still need review. A genuine correction example is now recorded: Daxton reported that searching bat returned Dude, Where's My Charger? because its description contains battery. Codex changed the text search to titles only and added regression coverage. The bug was identified by Daxton; the code fix and tests were implemented with Codex assistance.
 
@@ -145,7 +184,7 @@ All movies are fictional. This school project is not affiliated with Netflix and
 
 ## Reflection
 
-Assembled with Codex from the answers Daxton approved in chat, his own slug explanation, and the verified audit results. The written reflection is AI-assisted; the live ownership/demo requirement still needs a rehearsal.
+Assembled with Codex from the answers Daxton approved in chat, his own slug explanation, and the December 6 audit results (96 passing tests at that checkpoint; the December 7 redesign has 109). The written reflection is AI-assisted; the live ownership/demo requirement still needs a rehearsal.
 
 I chose to extend my original NOTFLIX project because I liked its style and fictional movies. One bug I caught was that searching “bat” showed an unrelated movie. The search was checking descriptions too, and one contained “battery.” I pointed out the problem, and Codex helped change the search to check titles only and added tests to keep that bug from coming back. Codex ran the full test suite and production build and checked the main flows in the browser. All 96 tests passed, including checks for search, routing, validation, My List, reviews, and persistence.
 

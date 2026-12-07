@@ -3,18 +3,26 @@ import { Link } from "react-router-dom";
 import SaveButton from "./SaveButton";
 import useLibrary from "../hooks/useLibrary";
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({ movie, rank }) {
   const [posterFailed, setPosterFailed] = useState(false);
   const { reviewsById } = useLibrary();
   const review = reviewsById[movie.slug];
 
   return (
-    <article className="movie-card">
+    <article className={`movie-card ${rank ? "ranked-card" : ""}`}>
+      {rank && (
+        <span className="movie-rank" aria-hidden="true">
+          {rank}
+        </span>
+      )}
       <Link
         className="movie-link"
         to={`/movies/${movie.slug}`}
         aria-label={`More info about ${movie.title}`}
       >
+        <span className="card-original" aria-hidden="true">
+          N
+        </span>
         {posterFailed ? (
           <div
             className="poster-placeholder"

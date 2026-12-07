@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Link, MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -303,10 +310,12 @@ describe("personal reviews", () => {
     );
     renderApp();
     await readyForm();
-    expect(storedLibrary()).toEqual({
-      savedIds: ["breadfather"],
-      reviewsById: {},
-    });
+    await waitFor(() =>
+      expect(storedLibrary()).toEqual({
+        savedIds: ["breadfather"],
+        reviewsById: {},
+      }),
+    );
   });
 
   test.each([null, [], "bad"])(
@@ -321,10 +330,12 @@ describe("personal reviews", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(
         "personal reviews could not be read",
       );
-      expect(storedLibrary()).toEqual({
-        savedIds: ["breadfather"],
-        reviewsById: {},
-      });
+      await waitFor(() =>
+        expect(storedLibrary()).toEqual({
+          savedIds: ["breadfather"],
+          reviewsById: {},
+        }),
+      );
     },
   );
 

@@ -6,19 +6,22 @@ import MovieDetails from "./pages/MovieDetails";
 import MyList from "./pages/MyList";
 import NotFound from "./pages/NotFound";
 import { LibraryProvider } from "./context/LibraryContext";
+import { DemoSessionProvider } from "./context/DemoSessionContext";
 
 export default function App() {
   return (
     <LibraryProvider>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="browse" element={<Browse />} />
-          <Route path="movies/:slug" element={<MovieDetails />} />
-          <Route path="my-list" element={<MyList />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+      <DemoSessionProvider>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="browse" element={<Browse />} />
+            <Route path="movies/:slug" element={<MovieDetails />} />
+            <Route path="my-list" element={<MyList />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </DemoSessionProvider>
     </LibraryProvider>
   );
 }

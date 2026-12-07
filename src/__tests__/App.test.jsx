@@ -26,16 +26,23 @@ function renderApp(route = "/") {
 }
 
 describe("the NOTFLIX routing scaffold", () => {
-  test("renders the original home title and banner", () => {
+  test("renders the welcome screen and original catalog", async () => {
     renderApp();
-
     expect(
-      screen.getByRole("heading", { level: 1, name: /no weigh home/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Your next bad.*decision starts here/i,
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("img")).toHaveAttribute(
-      "src",
-      "/images/banners/no-weigh-home.jpg",
-    );
+    expect(
+      screen.getByRole("button", { name: "Start the demo" }),
+    ).toBeInTheDocument();
+    const originals = await screen.findByRole("region", {
+      name: "Only on NOTFLIX",
+    });
+    expect(
+      within(originals).getByAltText("No Weigh Home parody poster"),
+    ).toHaveAttribute("src", "/images/posters/no-weigh-home.jpg");
   });
 
   test("navigates from the header to Browse", async () => {
@@ -106,7 +113,10 @@ describe("the NOTFLIX routing scaffold", () => {
     await user.click(screen.getByRole("link", { name: "Back to home" }));
 
     expect(
-      screen.getByRole("heading", { name: /no weigh home/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Your next bad.*decision starts here/i,
+      }),
     ).toBeInTheDocument();
   });
 

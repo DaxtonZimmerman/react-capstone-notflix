@@ -14,7 +14,7 @@ The original remains at `/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix
 
 ## Keep the parts Daxton liked
 
-- Original NOTFLIX name, red/black theme, Archivo type, and big No Weigh Home hero. Scrolling home poster rows remain optional.
+- Original NOTFLIX name, red/black theme, Archivo type, and big No Weigh Home hero. Scrolling home poster rows were added in the December 7 visual redesign.
 - The 28 fictional titles, descriptions, posters, and matching banner images.
 - Home, Browse, and My List navigation; movie/show filtering in Browse, mobile navigation, and keyboard focus states.
 - Search and genre filters.
@@ -42,7 +42,7 @@ Five page components cover the complete app. Movies and Shows are filtered views
 
 | Page         | Route           | What visitors see                                                                     |
 | ------------ | --------------- | ------------------------------------------------------------------------------------- |
-| Home         | `/`             | Original hero with a Browse link; home poster rows remain optional                    |
+| Home         | `/`             | Welcome/demo entry; after choosing a profile, featured hero and scrolling rows        |
 | Browse       | `/browse`       | Search, genre filter, and catalog; Movies/Shows link to `?type=movie` or `?type=show` |
 | MovieDetails | `/movies/:slug` | Matching banner, title information, My List button, and review form                   |
 | MyList       | `/my-list`      | Saved titles, ratings, remove buttons, and an empty-list prompt                       |
@@ -56,33 +56,36 @@ Five page components cover the complete app. Movies and Shows are filtered views
 BrowserRouter (main.jsx)
 └ App
   └ LibraryProvider (Context + useReducer; catalog, saved IDs, reviews)
-    └ Routes → MainLayout
+    └ DemoSessionProvider (local demo profile and dialog state)
+      └ Routes → MainLayout
       ├ Navigation
       ├ Outlet
-      │ ├ Home (original hero and Browse link)
+      │ ├ Home → Welcome or featured hero + MovieRow → MovieCard
       │ ├ Browse → SearchBar + CatalogFilters + MovieGrid → MovieCard
       │ ├ MovieDetails → SaveButton + ReviewForm + StatusMessage
       │ ├ MyList → MovieGrid → MovieCard
       │ └ NotFound → PageIntro
-      └ Footer
+      ├ Footer
+      └ DemoAccess (sign-in / profile dialogs)
 ```
 
-Reusable components with props include MovieCard(movie), MovieGrid(movies), SearchBar(value, onChange), CatalogFilters, SaveButton(movie), ReviewForm(movie), PageIntro, and StatusMessage(children, isError, onRetry). There is no built MovieRow or separate Hero component; those names were earlier planning ideas, not implemented evidence.
+Reusable components with props include MovieCard(movie), MovieGrid(movies), SearchBar(value, onChange), CatalogFilters, SaveButton(movie), ReviewForm(movie), PageIntro, and StatusMessage(children, isError, onRetry). MovieRow and Welcome were added during the December 7 redesign. Sign-in/profile dialogs keep the original five page routes.
 
 ```text
 public/
   data/movies.json        original fictional catalog
   images/                original posters and banners
 src/
-  components/            Navigation, MovieCard, MovieGrid, SearchBar,
+  components/            Navigation, Welcome, DemoAccess, MovieRow, Icon,
+                         MovieCard, MovieGrid, SearchBar,
                          CatalogFilters, SaveButton, ReviewForm,
                          PageIntro, StatusMessage, Footer
   pages/                 Home, Browse, MovieDetails, MyList, NotFound
   layouts/               MainLayout
-  context/               LibraryContext, libraryReducer, libraryStorage,
+  context/               LibraryContext, DemoSessionContext, libraryReducer, libraryStorage,
                          reviewValidation
-  hooks/                 useCatalog, useLibrary
-  __tests__/             seven Vitest / React Testing Library suites
+  hooks/                 useCatalog, useLibrary, useDemoSession
+  __tests__/             eight Vitest / React Testing Library suites
   App.jsx
   main.jsx
   setupTests.js
@@ -198,3 +201,11 @@ All 96 tests and the production build passed before the review commit. The 31 ad
 - [React: Scaling Up with Reducer and Context](https://react.dev/learn/scaling-up-with-reducer-and-context).
 - [React Router: Declarative Routing](https://reactrouter.com/start/declarative/routing).
 - [Vite: Getting Started](https://vite.dev/guide/).
+
+## December 7 visual redesign checkpoint
+
+Added the Netflix-style visual direction requested by Daxton using the existing NOTFLIX name/catalog/artwork: poster-wall welcome, demo sign-in/profile dialogs, featured home with horizontal movie rows, consistent cards/navigation/details/reviews, and responsive styling replacing the earlier stylesheet. The public Netflix landing/profile help pages were used only as visual references; no Netflix assets, backend or real account flow was integrated.
+
+The demo stores a static profile ID in sessionStorage. It discards form fields and makes no sign-in request. Profiles deliberately share the existing saved-list/review library, explained in the UI. Sign-out does not wipe that library. There are still five page routes. New native-dialog/focus handling and route scroll reset were checked in browser and tests.
+
+109 tests / 8 files and the production build pass. Thirteen new cases cover the demo/session/home-row behavior. One cold-restoration test timing assumption was corrected to wait for the persistence effect. Nine real screenshots were refreshed/captured. Technical R1–R13 stay covered; R14 and remaining student learning review are not marked complete by the redesign. Five learning-answer drafts were requested and saved in private notes for review. The revised contribution statement was approved by Daxton, with the detailed assistance log retained.
