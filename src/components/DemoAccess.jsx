@@ -1,62 +1,77 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DEMO_PROFILES } from "../context/DemoSessionContext";
 import useDemoSession from "../hooks/useDemoSession";
 import Icon from "./Icon";
+import ProfileAvatar from "./ProfileAvatar";
 
 export default function DemoAccess() {
-  const { screen, closeScreen, openProfiles, chooseProfile, sessionWarning } =
-    useDemoSession();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState({});
+  const { closeScreen, chooseProfile, sessionWarning } = useDemoSession();
+  const [selectedProfile, setSelectedProfile] = useState(null);
+  const [pin, setPin] = useState("");
+  const [hasError, setHasError] = useState(false);
   const dialog = useRef(null);
   const navigate = useNavigate();
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     const element = dialog.current;
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    if (!element.open && typeof element.showModal === "function")
-      element.showModal();
+    if (typeof element.showModal === "function") element.showModal();
     else element.setAttribute("open", "");
+
     return () => {
       if (element.open && typeof element.close === "function") element.close();
       else element.removeAttribute("open");
       document.body.style.overflow = previousOverflow;
-      if (previousFocus?.isConnected) previousFocus.focus();
+      if (previousFocus?.isConnected)
+        previousFocus.focus({ preventScroll: true });
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (selectedProfile) dialog.current.querySelector("#demo-pin").focus();
+  }, [selectedProfile]);
+
+  function selectProfile(profile) {
+    setSelectedProfile(profile);
+    setPin("");
+    setHasError(false);
+  }
+
+  function backToProfiles() {
+    const previousChoice = selectedProfile.id;
+    setSelectedProfile(null);
+    setPin("");
+    setHasError(false);
+    requestAnimationFrame(() => {
+      dialog.current
+        ?.querySelector(`[data-profile="${previousChoice}"]`)
+        ?.focus();
+    });
+  }
+
   function handleSignIn(event) {
     event.preventDefault();
-    const nextErrors = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-      nextErrors.email = "Enter a made-up email, like demo@notflix.local.";
-    if (password.trim().length < 4)
-      nextErrors.password =
-        "Use any made-up password with at least 4 characters.";
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
-    // Both fields are discarded. Only a predefined profile ID can be stored.
-    setEmail("");
-    setPassword("");
-    setShowPassword(false);
-    openProfiles();
-  }
-  function selectProfile(id) {
-    chooseProfile(id);
+    if (!/^\d{4}$/.test(pin)) {
+      setHasError(true);
+      dialog.current.querySelector("#demo-pin").focus();
+      return;
+    }
+
+    // Only the sample profile ID leaves this form.
+    setPin("");
+    chooseProfile(selectedProfile.id);
     navigate("/");
   }
 
   function keepFocusInDialog(event) {
     if (event.key !== "Tab") return;
-    const controls = dialog.current.querySelectorAll(
-      "button:not([disabled]), input:not([disabled])",
-    );
+    const controls = dialog.current.querySelectorAll("button, input");
     const first = controls[0];
     const last = controls[controls.length - 1];
+
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -65,10 +80,11 @@ export default function DemoAccess() {
       first.focus();
     }
   }
+
   return (
     <dialog
       ref={dialog}
-      className={`access-dialog ${screen === "profiles" ? "profile-dialog" : ""}`}
+      className={`access-dialog ${selectedProfile ? "pin-dialog" : "profile-dialog"}`}
       aria-labelledby="access-title"
       onKeyDown={keepFocusInDialog}
       onCancel={(event) => {
@@ -84,117 +100,67 @@ export default function DemoAccess() {
       >
         <Icon name="close" />
       </button>
-      {screen === "signin" ? (
-        <div className="signin-content">
-          <p className="eyebrow">Your next bad decision</p>
-          <h2 id="access-title">Sign in.</h2>
-          <p className="access-intro" id="demo-signin-note">
-            A pretend account for a very real movie obsession. Demo only—use
-            made-up details.
+      {selectedProfile ? (
+        <div className="pin-content">
+          <ProfileAvatar profile={selectedProfile} compact />
+          <h2 id="access-title">Enter demo PIN</h2>
+          <p className="access-intro" id="demo-pin-note">
+            Use any four digits to open {selectedProfile.name}.
           </p>
-          <form
-            noValidate
-            onSubmit={handleSignIn}
-            aria-describedby="demo-signin-note"
-          >
-            <div className="access-field">
-              <label htmlFor="demo-email">Demo email</label>
-              <input
-                id="demo-email"
-                type="email"
-                autoComplete="off"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="demo@notflix.local"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? "demo-email-error" : undefined}
-              />
-              {errors.email && (
-                <p className="form-error" id="demo-email-error" role="alert">
-                  {errors.email}
-                </p>
-              )}
-            </div>
-            <div className="access-field">
-              <label htmlFor="demo-password">Made-up password</label>
-              <div className="password-field">
-                <input
-                  id="demo-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="off"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Anything with 4+ characters"
-                  aria-invalid={Boolean(errors.password)}
-                  aria-describedby={
-                    errors.password ? "demo-password-error" : undefined
-                  }
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={
-                    showPassword
-                      ? "Hide made-up password"
-                      : "Show made-up password"
-                  }
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
-              {errors.password && (
-                <p className="form-error" id="demo-password-error" role="alert">
-                  {errors.password}
-                </p>
-              )}
-            </div>
+          <form onSubmit={handleSignIn} noValidate>
+            <label htmlFor="demo-pin">Demo PIN</label>
+            <input
+              id="demo-pin"
+              inputMode="numeric"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="0000"
+              value={pin}
+              onChange={(event) => {
+                setPin(event.target.value);
+                setHasError(false);
+              }}
+              aria-invalid={hasError}
+              aria-describedby={
+                hasError ? "demo-pin-note demo-pin-error" : "demo-pin-note"
+              }
+            />
+            {hasError && (
+              <p className="form-error" id="demo-pin-error" role="alert">
+                Enter exactly four digits.
+              </p>
+            )}
             <button className="button button-red" type="submit">
-              Sign in to demo
+              Continue
             </button>
           </form>
-          <p className="access-or">or skip the form</p>
           <button
-            className="button button-secondary"
+            className="profile-back"
             type="button"
-            onClick={() => {
-              setEmail("");
-              setPassword("");
-              openProfiles();
-            }}
+            onClick={backToProfiles}
           >
-            Use a demo profile
+            <Icon name="left" /> Back to profiles
           </button>
-          <p className="access-footnote">
-            No account is created. Email and password are never sent or saved.
-          </p>
         </div>
       ) : (
         <div className="profile-content">
-          <p className="eyebrow">Good taste is optional</p>
           <h2 id="access-title">Who’s watching?</h2>
-          <p className="access-intro">Pick your movie-night personality.</p>
           <div className="profile-choices">
-            {DEMO_PROFILES.map((item) => (
+            {DEMO_PROFILES.map((profile) => (
               <button
                 type="button"
                 className="profile-choice"
-                key={item.id}
-                onClick={() => selectProfile(item.id)}
+                data-profile={profile.id}
+                key={profile.id}
+                onClick={() => selectProfile(profile)}
               >
-                <span
-                  className={`profile-avatar avatar-${item.color}`}
-                  aria-hidden="true"
-                >
-                  <span>{item.initial}</span>
-                  <i />
-                </span>
-                <span>{item.name}</span>
+                <ProfileAvatar profile={profile} />
+                <span>{profile.name}</span>
               </button>
             ))}
           </div>
           <p className="access-footnote">
-            Demo profiles share this browser’s My List and reviews. They do not
-            create separate accounts.
+            Demo profiles share this browser’s My List and reviews.
           </p>
           {sessionWarning && (
             <p className="session-warning" role="status">

@@ -1,17 +1,30 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import useLibrary from "../hooks/useLibrary";
 import useDemoSession from "../hooks/useDemoSession";
 import Icon from "./Icon";
+import ProfileAvatar from "./ProfileAvatar";
+import { DEMO_PROFILES } from "../context/DemoSessionContext";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const { profile, openSignIn, openProfiles, signOut, sessionWarning } =
+  const menu = useRef(null);
+  const profileButton = useRef(null);
+  const { profile, openSignIn, chooseProfile, signOut, sessionWarning } =
     useDemoSession();
   const navigate = useNavigate();
   const { savedIds } = useLibrary();
   const savedCount = savedIds.length;
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    function dismissOutside(event) {
+      if (!menu.current?.contains(event.target)) setProfileOpen(false);
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, [profileOpen]);
 
   function closeMenu() {
     setIsOpen(false);
@@ -67,36 +80,54 @@ export default function Navigation() {
         </Link>
         <span className="demo-tag">Parody demo</span>
         {profile ? (
-          <div className="profile-menu">
+          <div
+            className="profile-menu"
+            ref={menu}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget))
+                setProfileOpen(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && profileOpen) {
+                setProfileOpen(false);
+                profileButton.current.focus();
+              }
+            }}
+          >
             <button
               className="profile-toggle"
+              ref={profileButton}
               type="button"
               aria-label={`Profile: ${profile.name}`}
               aria-expanded={profileOpen}
-              aria-controls="profile-options"
+              aria-controls={profileOpen ? "profile-options" : undefined}
               onClick={() => setProfileOpen(!profileOpen)}
             >
-              <span
-                className={`profile-avatar small-avatar avatar-${profile.color}`}
-                aria-hidden="true"
-              >
-                {profile.initial}
+              <ProfileAvatar profile={profile} compact />
+              <span className="profile-chevron" aria-hidden="true">
+                ▾
               </span>
-              <span className="profile-name">{profile.name}</span>
-              <span aria-hidden="true">▾</span>
             </button>
             {profileOpen && (
               <div className="profile-options" id="profile-options">
-                <p>Demo profile · {profile.name}</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMenu();
-                    openProfiles();
-                  }}
-                >
-                  Switch profile
-                </button>
+                <p>{profile.name}</p>
+                {DEMO_PROFILES.filter((item) => item.id !== profile.id).map(
+                  (item) => (
+                    <button
+                      type="button"
+                      className="profile-switch"
+                      key={item.id}
+                      onClick={() => {
+                        profileButton.current.focus();
+                        closeMenu();
+                        chooseProfile(item.id);
+                      }}
+                    >
+                      <ProfileAvatar profile={item} compact />
+                      {item.name}
+                    </button>
+                  ),
+                )}
                 <button
                   type="button"
                   onClick={() => {

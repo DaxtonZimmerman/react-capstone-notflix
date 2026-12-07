@@ -1,11 +1,13 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
+import { INTRO_SEEN_KEY } from "./components/OpeningIntro";
 
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
   localStorage.clear();
   sessionStorage.clear();
+  sessionStorage.setItem(INTRO_SEEN_KEY, "1");
 });
 
 afterEach(() => {

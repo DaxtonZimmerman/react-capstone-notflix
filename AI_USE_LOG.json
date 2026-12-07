@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "December 7 visual/demo checkpoint verified: 109 passing tests and build; five learning drafts and the live R14 explanation still need review",
+  "status": "December 7 opening and demo PIN verified. 116 tests pass. Personal learning review and demo rehearsal remain.",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -229,6 +229,23 @@
       "contributionApproval": "nah its all good, that works",
       "implementationCorrectionExample": null,
       "correctionNote": "The prior user-reported bat/battery issue remains the genuine user-identified correction. The new scroll/focus fixes were found and implemented by Codex during browser verification."
+    },
+    {
+      "date": "2026-12-07",
+      "tool": "Codex",
+      "prompt": [
+        "ok i want the N intro. the animation thin. and then like the profile icon like normal, and i can put in any 4 digits to login, i want it liek that, so look at it, reasearch, then do it",
+        "its available now"
+      ],
+      "purpose": "Research the reference interactions and build the NOTFLIX opening, profile menu and four-digit demo PIN.",
+      "aiProduced": "Codex reviewed Netflix's public intro and profile documentation, then implemented the original projector-style N animation, reusable illustrated avatars, profile dropdown, PIN validation, browser tests and documentation updates.",
+      "kept": "Daxton chose the N intro, familiar avatar control and any-four-digit sign-in. The existing three demo profiles, saved-list library and personal reviews continue to work.",
+      "changed": "The profile picker now leads to a labeled demo PIN field. Four digits activate the chosen profile, and the entered value stays in the form. The opening runs once per tab, allows skipping and respects reduced motion.",
+      "rejected": "Reproducing the proprietary Netflix ident or account interface. The opening artwork and motion use the NOTFLIX design.",
+      "verification": "116 tests passed in eight files and Vite built the app. After browser access was restored, checked the automatic intro, skip and refresh behavior, PIN validation and successful entries including 0000 and 8046, profile switching and refresh, Escape focus, the 375px layout and console errors. Updated screenshots show the actual preview.",
+      "whatILearned": null,
+      "learningNote": "Codex documented the implementation in local study notes. A student learning answer for this checkpoint is pending.",
+      "implementationCorrectionExample": null
     }
   ],
   "logReview": {

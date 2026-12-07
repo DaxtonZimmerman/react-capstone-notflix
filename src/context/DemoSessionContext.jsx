@@ -2,9 +2,9 @@ import { createContext, useEffect, useState } from "react";
 
 export const DEMO_PROFILE_KEY = "notflix-demo-profile";
 export const DEMO_PROFILES = [
-  { id: "snack-club", name: "Snack Club", color: "red", initial: "S" },
-  { id: "plot-twist", name: "Plot Twist", color: "blue", initial: "P" },
-  { id: "just-looking", name: "Just Looking", color: "gold", initial: "J" },
+  { id: "snack-club", name: "Snack Club", color: "red" },
+  { id: "plot-twist", name: "Plot Twist", color: "blue" },
+  { id: "just-looking", name: "Just Looking", color: "gold" },
 ];
 export const DemoSessionContext = createContext(null);
 
@@ -19,7 +19,7 @@ function readProfile() {
 
 export function DemoSessionProvider({ children }) {
   const [profile, setProfile] = useState(readProfile);
-  const [screen, setScreen] = useState(null);
+  const [signInOpen, setSignInOpen] = useState(false);
   const [sessionWarning, setSessionWarning] = useState("");
   useEffect(() => {
     try {
@@ -34,23 +34,22 @@ export function DemoSessionProvider({ children }) {
     const next = DEMO_PROFILES.find((item) => item.id === id);
     if (!next) return;
     setProfile(next);
-    setScreen(null);
+    setSignInOpen(false);
   }
   function signOut() {
     setProfile(null);
-    setScreen(null);
+    setSignInOpen(false);
   }
   return (
     <DemoSessionContext.Provider
       value={{
         profile,
-        screen,
+        signInOpen,
         sessionWarning,
         chooseProfile,
         signOut,
-        openSignIn: () => setScreen("signin"),
-        openProfiles: () => setScreen("profiles"),
-        closeScreen: () => setScreen(null),
+        openSignIn: () => setSignInOpen(true),
+        closeScreen: () => setSignInOpen(false),
       }}
     >
       {children}

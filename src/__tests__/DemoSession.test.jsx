@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -6,6 +6,7 @@ import App from "../App";
 import movies from "../../public/data/movies.json";
 import { DEMO_PROFILE_KEY } from "../context/DemoSessionContext";
 import { LIBRARY_STORAGE_KEY } from "../context/libraryStorage";
+import { INTRO_SEEN_KEY } from "../components/OpeningIntro";
 
 function renderApp(route = "/") {
   return render(
@@ -18,11 +19,15 @@ async function openSignIn(user) {
   await user.click(
     screen.getByRole("button", { name: "Sign in", exact: true }),
   );
-  return screen.getByRole("dialog", { name: "Sign in." });
+  return screen.getByRole("dialog", { name: "Who’s watching?" });
 }
 async function pickProfile(user, name = "Snack Club") {
-  await user.click(screen.getByRole("button", { name: "Use a demo profile" }));
   await user.click(screen.getByRole("button", { name, exact: true }));
+}
+
+async function enterPin(user, code = "1837") {
+  await user.type(screen.getByLabelText("Demo PIN"), code);
+  await user.click(screen.getByRole("button", { name: "Continue" }));
 }
 beforeEach(() =>
   vi.stubGlobal(
@@ -32,49 +37,48 @@ beforeEach(() =>
 );
 
 describe("the local demo sign-in and profiles", () => {
-  test("the welcome CTA opens the clearly labeled demo form", async () => {
+  test("the welcome CTA opens the profile picker and closing restores focus", async () => {
     const user = userEvent.setup();
     renderApp();
-    await user.click(screen.getByRole("button", { name: "Start the demo" }));
-    const dialog = screen.getByRole("dialog", { name: "Sign in." });
-    expect(within(dialog).getByText(/use made-up details/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/never sent or saved/)).toBeInTheDocument();
+    const start = screen.getByRole("button", { name: "Start the demo" });
+    await user.click(start);
+    const dialog = screen.getByRole("dialog", { name: "Who’s watching?" });
+    expect(
+      within(dialog).getByText(/share this browser’s My List and reviews/),
+    ).toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
     await user.click(
       within(dialog).getByRole("button", { name: "Close demo sign-in" }),
     );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe("");
-    expect(
-      screen.getByRole("button", { name: "Start the demo" }),
-    ).toHaveFocus();
+    expect(start).toHaveFocus();
   });
-  test("invalid and missing demo fields show errors without opening profiles", async () => {
-    const user = userEvent.setup();
-    renderApp("/browse");
-    const dialog = await openSignIn(user);
-    await user.click(
-      within(dialog).getByRole("button", { name: "Sign in to demo" }),
-    );
-    expect(within(dialog).getAllByRole("alert")).toHaveLength(2);
-    await user.type(screen.getByLabelText("Demo email"), "not-an-email");
-    await user.type(screen.getByLabelText("Made-up password"), "   ");
-    await user.click(screen.getByRole("button", { name: "Sign in to demo" }));
-    expect(screen.getByLabelText("Demo email")).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
-    expect(screen.getByLabelText("Made-up password")).toHaveAttribute(
-      "aria-invalid",
-      "true",
-    );
-    expect(sessionStorage.getItem(DEMO_PROFILE_KEY)).toBeNull();
-  });
+
+  test.each(["", "123", "12345", "1A34"])(
+    "rejects a PIN that is not exactly four digits: %j",
+    async (code) => {
+      const user = userEvent.setup();
+      renderApp("/browse");
+      await openSignIn(user);
+      await pickProfile(user);
+      const input = screen.getByLabelText("Demo PIN");
+      expect(input).toHaveFocus();
+      if (code) await user.type(input, code);
+      await user.click(screen.getByRole("button", { name: "Continue" }));
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Enter exactly four digits.",
+      );
+      expect(input).toHaveFocus();
+      expect(sessionStorage.getItem(DEMO_PROFILE_KEY)).toBeNull();
+    },
+  );
+
   test("Tab wraps between the dialog's last and first controls", async () => {
     const user = userEvent.setup();
     renderApp();
     await openSignIn(user);
-    const last = screen.getByRole("button", { name: "Use a demo profile" });
+    const last = screen.getByRole("button", { name: "Just Looking" });
     last.focus();
     await user.tab();
     expect(
@@ -83,61 +87,58 @@ describe("the local demo sign-in and profiles", () => {
     await user.tab({ shift: true });
     expect(last).toHaveFocus();
   });
-  test("fake sign-in leads to profiles, discards fields, and makes no authentication request", async () => {
-    const user = userEvent.setup();
-    renderApp();
-    await openSignIn(user);
-    await user.type(screen.getByLabelText("Demo email"), "demo@notflix.local");
-    const password = screen.getByLabelText("Made-up password");
-    await user.type(password, "pretend-password");
-    expect(password).toHaveAttribute("type", "password");
-    await user.click(
-      screen.getByRole("button", { name: "Show made-up password" }),
-    );
-    expect(password).toHaveAttribute("type", "text");
-    await user.click(screen.getByRole("button", { name: "Sign in to demo" }));
-    expect(
-      screen.getByRole("dialog", { name: "Who’s watching?" }),
-    ).toBeInTheDocument();
-    expect(screen.queryByLabelText("Made-up password")).not.toBeInTheDocument();
-    await user.click(
-      screen.getByRole("button", { name: "Snack Club", exact: true }),
-    );
-    expect(
-      screen.getByRole("heading", { name: "No Weigh Home", level: 1 }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(
-        "An unprepared rooftop hero with a pizza and a questionable escape plan",
-      ),
-    ).toHaveAttribute("src", "/images/banners/no-weigh-home.jpg");
-    expect(sessionStorage.getItem(DEMO_PROFILE_KEY)).toBe("snack-club");
-    expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toMatch(
-      /demo@|pretend-password/,
-    );
-    expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch).toHaveBeenCalledWith("/data/movies.json", expect.any(Object));
-  });
-  test("canceling the dialog clears entered values before the next open", async () => {
+
+  test.each(["0000", "9372"])(
+    "any four digits open the selected profile without saving the PIN: %s",
+    async (code) => {
+      const user = userEvent.setup();
+      renderApp();
+      await openSignIn(user);
+      await pickProfile(user);
+      await enterPin(user, code);
+      expect(screen.queryByLabelText("Demo PIN")).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: "No Weigh Home", level: 1 }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByAltText(
+          "An unprepared rooftop hero with a pizza and a questionable escape plan",
+        ),
+      ).toHaveAttribute("src", "/images/banners/no-weigh-home.jpg");
+      expect(sessionStorage.getItem(DEMO_PROFILE_KEY)).toBe("snack-club");
+      expect(
+        JSON.stringify({ ...localStorage, ...sessionStorage }),
+      ).not.toContain(code);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch).toHaveBeenCalledWith(
+        "/data/movies.json",
+        expect.any(Object),
+      );
+    },
+  );
+
+  test("back and cancel discard the entered demo PIN", async () => {
     const user = userEvent.setup();
     renderApp();
     const dialog = await openSignIn(user);
-    await user.type(
-      screen.getByLabelText("Demo email"),
-      "unused@notflix.local",
-    );
-    await user.type(screen.getByLabelText("Made-up password"), "discard-me");
+    await pickProfile(user);
+    await user.type(screen.getByLabelText("Demo PIN"), "196");
+    await user.click(screen.getByRole("button", { name: "Back to profiles" }));
+    await pickProfile(user, "Plot Twist");
+    expect(screen.getByLabelText("Demo PIN")).toHaveValue("");
+    await user.type(screen.getByLabelText("Demo PIN"), "3872");
     fireEvent(dialog, new Event("cancel", { bubbles: true, cancelable: true }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await openSignIn(user);
-    expect(screen.getByLabelText("Demo email")).toHaveValue("");
-    expect(screen.getByLabelText("Made-up password")).toHaveValue("");
+    await pickProfile(user);
+    expect(screen.getByLabelText("Demo PIN")).toHaveValue("");
   });
+
   test("profile selection and sign-out survive remounting in the same tab", async () => {
     const user = userEvent.setup();
     const first = renderApp();
     await openSignIn(user);
     await pickProfile(user, "Plot Twist");
+    await enterPin(user);
     first.unmount();
     const second = renderApp();
     expect(
@@ -173,13 +174,7 @@ describe("the local demo sign-in and profiles", () => {
     await user.click(
       screen.getByRole("button", { name: "Profile: Snack Club" }),
     );
-    await user.click(screen.getByRole("button", { name: "Switch profile" }));
-    expect(
-      screen.getByText(/share this browser’s My List and reviews/),
-    ).toBeInTheDocument();
-    await user.click(
-      screen.getByRole("button", { name: "Just Looking", exact: true }),
-    );
+    await pickProfile(user, "Just Looking");
     expect(screen.getByRole("link", { name: /^My List/ })).toHaveTextContent(
       "My List 1",
     );
@@ -212,13 +207,9 @@ describe("the local demo sign-in and profiles", () => {
     });
     renderApp();
     await openSignIn(user);
-    await user.click(
-      screen.getByRole("button", { name: "Use a demo profile" }),
-    );
-    expect(screen.getByRole("status")).toHaveTextContent("only for this visit");
-    await user.click(
-      screen.getByRole("button", { name: "Snack Club", exact: true }),
-    );
+    expect(screen.getByRole("dialog")).toHaveTextContent("only for this visit");
+    await pickProfile(user);
+    await enterPin(user);
     expect(
       screen.getByRole("heading", { name: "No Weigh Home", level: 1 }),
     ).toBeInTheDocument();
@@ -285,5 +276,45 @@ describe("the local demo sign-in and profiles", () => {
       left: 0,
       behavior: "instant",
     });
+  });
+});
+
+describe("the NOTFLIX opening", () => {
+  test("can be skipped and does not replay after remounting in the tab", async () => {
+    const user = userEvent.setup();
+    sessionStorage.removeItem(INTRO_SEEN_KEY);
+    const first = renderApp();
+    const intro = screen.getByRole("dialog", {
+      name: "NOTFLIX opening animation",
+    });
+    await user.click(within(intro).getByRole("button", { name: "Skip intro" }));
+    expect(intro).not.toBeInTheDocument();
+    first.unmount();
+    renderApp();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await screen.findByRole("region", { name: "Only on NOTFLIX" });
+  });
+
+  test("clears automatically when its run time ends", async () => {
+    sessionStorage.removeItem(INTRO_SEEN_KEY);
+    vi.useFakeTimers();
+    try {
+      await act(async () => renderApp());
+      expect(
+        screen.getByRole("dialog", { name: "NOTFLIX opening animation" }),
+      ).toBeInTheDocument();
+      await act(async () => vi.advanceTimersByTimeAsync(2200));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test("respects the browser’s reduced-motion preference", async () => {
+    sessionStorage.removeItem(INTRO_SEEN_KEY);
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+    renderApp();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await screen.findByRole("region", { name: "Only on NOTFLIX" });
   });
 });
