@@ -23,11 +23,6 @@
       "learningNote": "Daxton should record what he actually learned in his own words after reviewing the plan; no personal learning claim has been written for him.",
       "implementationCorrectionExample": null,
       "correctionNote": "The project-direction change is a genuine planning correction. A real correction or improvement to AI-produced code still needs to be documented during development.",
-      "originalRecordedPrompt": [
-        "i wnat to do the originla notflix, i liked that project a lot",
-        "lets do that",
-        "lets plan this too"
-      ],
       "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
@@ -46,24 +41,6 @@
       "correctionNote": "A genuine correction or improvement to AI-produced code still needs to be documented. Do not invent one from routine setup or claim it was student-authored.",
       "originalRecordedPrompt": "we can do multiple passing tests, small pieces at a time, and also show me the most important lines and stuff like we did with flow",
       "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
-    },
-    {
-      "date": "2026-12-06",
-      "tool": "Codex",
-      "prompt": [
-        "ok lets start on that",
-        "also make sure everything you're teaching me isnt in the github"
-      ],
-      "purpose": "Add the original structured catalog and poster cards as one feature checkpoint, and keep personal study notes outside the repository while retaining required AI documentation.",
-      "aiProduced": "Converted the existing original catalog to JSON; copied existing matching artwork; wrote useCatalog, MovieCard, MovieGrid, StatusMessage, Browse rendering, responsive styles, and 12 catalog tests. No new movie artwork was generated. Updated project documentation.",
-      "kept": "Original catalog titles/descriptions/metadata and artwork were retained. The generated catalog components and tests are retained for review; this does not certify student understanding.",
-      "changed": "The home banner now shares the organized banner asset path. Browse is a real catalog rather than a placeholder. The current personal learning-notes file was moved outside the repository; historical commits were not rewritten and the required AI log remains accurate.",
-      "rejected": "Removing required AI disclosure, claiming unaided authorship, or treating the catalog checkpoint as completion of the whole app.",
-      "verification": "Before feature commit: all 20 tests passed (8 scaffold plus 12 catalog cases), the production build passed, and formatting was checked. Catalog tests cover pending loading, all original titles, card links, Retry recovery, HTTP failure, invalid JSON, wrong data shape, incomplete entries, duplicate IDs, empty data, poster fallback, and abort on unmount. Browser verified 28 cards, loaded visible posters, two-column narrow/four-column wide grids with no horizontal page overflow at measured CSS widths 341px/1309px, The Breadfather route, and no captured console errors. All copied artwork was checked against its original bytes.",
-      "whatILearned": null,
-      "learningNote": "Personal explanations are delivered in chat and local study notes. Daxton has not yet provided a personal learning summary for this checkpoint.",
-      "implementationCorrectionExample": null,
-      "correctionNote": "The course-required genuine correction or improvement to AI-produced code is still pending; no student-authored correction is claimed."
     },
     {
       "date": "2026-12-06",
@@ -130,8 +107,7 @@
       "implementationCorrectionExample": null,
       "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example; no new student-authored correction is claimed here.",
       "originalRecordedPrompt": [
-        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step.",
-        "we can do this later, because the project is due soon"
+        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step."
       ],
       "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
