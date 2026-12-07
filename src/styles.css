@@ -29,6 +29,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 main:focus-visible {
   outline: 2px solid white;
   outline-offset: 5px;
@@ -522,6 +523,100 @@ main {
 
 .details-page .page-intro {
   padding: 24px 0 60px;
+}
+
+.personal-review {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid #ffffff26;
+}
+
+.personal-review h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.review-note {
+  margin: 8px 0 0;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.saved-review {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  background: #181818;
+}
+
+.saved-review h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.personal-rating {
+  margin: 10px 0 0;
+  color: #eed9aa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.review-text {
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.review-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-field select,
+.review-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ffffff4d;
+  border-radius: 4px;
+  color: #fff;
+  background: #181818;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.review-field select {
+  max-width: 240px;
+}
+
+.review-field textarea {
+  resize: vertical;
+}
+
+.review-field [aria-invalid="true"] {
+  border-color: #ff8088;
+}
+
+.form-error {
+  margin: 0;
+  color: #ff9ba1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.review-confirmation {
+  color: #b9edc6;
+  line-height: 1.7;
 }
 
 @media (min-width: 640px) {

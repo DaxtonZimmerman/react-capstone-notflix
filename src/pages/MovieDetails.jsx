@@ -3,6 +3,7 @@ import PageIntro from "../components/PageIntro";
 import StatusMessage from "../components/StatusMessage";
 import useLibrary from "../hooks/useLibrary";
 import SaveButton from "../components/SaveButton";
+import ReviewForm from "../components/ReviewForm";
 
 export default function MovieDetails() {
   const { slug } = useParams();
@@ -53,6 +54,7 @@ export default function MovieDetails() {
             </dl>
             <SaveButton movie={movie} />
             <p className="detail-description">{movie.description}</p>
+            <ReviewForm key={movie.slug} movie={movie} />
           </div>
         </>
       )}

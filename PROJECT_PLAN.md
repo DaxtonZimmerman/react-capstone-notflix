@@ -48,7 +48,7 @@ Five page components cover the complete app. Movies and Shows are filtered views
 | MyList       | `/my-list`      | Saved titles, ratings, remove buttons, and an empty-list prompt                       |
 | NotFound     | `*`             | Unknown-page message and a working home link                                          |
 
-`MainLayout` holds the navigation, footer, and `<Outlet />`. A missing movie slug also renders NotFound. On any deployment, verify that direct details links and refreshing them work with the chosen host's routing setup.
+`MainLayout` holds the navigation, footer, and `<Outlet />`. A missing movie slug shows a separate Movie not found message with a Browse link. On any deployment, verify that direct details links and refreshing them work with the chosen host's routing setup.
 
 ## Architecture sketch
 
@@ -98,13 +98,13 @@ src/
 | savedIds and reviewsById                    | LibraryProvider, using Context + useReducer | Cards, details, header, and My List use the same library                   |
 | Visible titles, saved count, reviewed count | Calculated during rendering                 | Derived values; do not keep duplicate state or update filters in an effect |
 
-Planned reducer actions: `ADD_TO_LIST`, `REMOVE_FROM_LIST`, and `SAVE_REVIEW`. Adding the same ID twice must not create duplicates. Removing a saved title should preserve its review. The reducer stays pure; storage writes belong in an effect in the provider.
+Reducer actions: `ADD_TO_LIST`, `REMOVE_FROM_LIST`, and `SAVE_REVIEW`. Adding the same ID twice must not create duplicates. Removing a saved title should preserve its review. The reducer stays pure; storage writes belong in an effect in the provider.
 
 `useCatalog` handles fetch, response/JSON checks, loading, error, Retry, and request cleanup. `useLibrary` provides access to the shared library. The provider reads validated saved data once and persists changes. Invalid JSON or unavailable storage must not crash the app; explain if changes can only be kept for the current visit. Choose a separate capstone storage key so testing does not overwrite the original site's saved list.
 
 ## R1–R14 coverage
 
-Every row below is **planned, not yet verified in a capstone app**.
+This map describes the intended evidence. Implementation and verification through checkpoint 6 are recorded in the current status below; personal ownership, reflection, and final submission preparation still need student review.
 
 | Requirement                                                             | Planned evidence                                                                                          |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -195,13 +195,13 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: core catalog/search/details and the persisted My List are implemented. LibraryProvider uses the existing useCatalog hook once and shares the catalog and saved library across routes through Context. useReducer controls add/remove actions; SaveButton is reused on cards and details, the header count is derived from valid saved IDs, and MyList renders matching catalog entries. localStorage writes wait for successful catalog loading, clean invalid/stale/duplicate IDs, and fail safely with a visible visit-only warning.
+Completed December 6: catalog/search/details, persisted My List, and personal ratings/reviews. LibraryProvider shares the existing useCatalog result and a Context/useReducer library across routes. ReviewForm keeps rating, text, errors, and confirmation local until a valid SAVE_REVIEW action. Reviews are keyed by slug so edits replace one entry. Membership changes preserve reviews; review changes preserve saved IDs and other reviews. Cards show personal ratings. A slug key resets the form when the selected movie changes.
 
-All 65 tests and the production build passed before committing. New tests cover reducer immutability, duplicate prevention, cross-page saves/removal, count updates, remount persistence, malformed data, blocked reads, failed writes, protecting saved data during loading/catalog errors, and Strict Mode. After browser access was restored, live checks verified saving on Browse and details, header count, mobile navigation, saved cards, refresh, keyboard removal, persistent removal, empty-list recovery, no horizontal overflow at 375px/1440px, and no captured console errors. Live storage failure simulation remains pending; its cases pass automated tests.
+The same storage object persists savedIds and reviewsById. Old list-only data remains compatible. Validation is shared between the form, reducer, and restoration. Damaged entries are handled independently, catalog loading/failure never overwrites stored data, and blocked/full storage keeps visit-only interactions usable with a warning.
 
-The validated reviews form, final reflection/demo preparation, final checklist, and screenshots or optional live deployment are unfinished. Home poster rows and previews are optional polish after required work. The student postponed the lookup exercise; ownership and personal learning answers still need the student's own review. Detailed study notes remain outside the repository.
+All 96 tests and the production build passed before the review commit. The 31 added cases cover reducer review actions plus validation, saving/editing, movie separation, route draft reset, card ratings, persistence, preservation of My List, old data, malformed data, and blocked/failed storage. Existing 65 cases still pass. Browser checks verified blank/whitespace errors, saving/editing with keyboard submission, prefilled values after refresh, a rated My List card, review retention after removal, an empty form for another title, no horizontal overflow at 375px/1440px, and no captured console errors. Storage failure injection remains automated rather than a live manual browser check. The in-app browser retains a clearly labeled test review for No Weigh Home; it is not source data or a student opinion.
 
-**Next task:** Implement the controlled personal rating/review form with visible validation, shared persistence, and form tests as a separate checkpoint. Review-related state/actions shown earlier in this plan are still planned, not implemented in the My List checkpoint.
+**Next task:** Final submission review: complete the remaining manual checklist, add screenshots or an optional deployed link, finish the accurate AI log with Daxton’s own learning, write the reflection from actual experience, and rehearse the architecture/tests/bug-fix demo. Do not add more polish until this review checkpoint is complete. Home poster rows and previews remain optional. Detailed teaching notes stay outside the repository. No completed student coding exercise, reflection, or confirmed understanding is claimed.
 
 ## References
 

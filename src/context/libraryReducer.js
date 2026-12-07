@@ -1,3 +1,5 @@
+import { isValidReview } from "./reviewValidation";
+
 export function isValidSlug(slug) {
   return typeof slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 }
@@ -13,6 +15,20 @@ export default function libraryReducer(state, action) {
       return {
         ...state,
         savedIds: state.savedIds.filter((slug) => slug !== action.slug),
+      };
+    case "SAVE_REVIEW":
+      if (!isValidSlug(action.slug) || !isValidReview(action.review)) {
+        return state;
+      }
+      return {
+        ...state,
+        reviewsById: {
+          ...state.reviewsById,
+          [action.slug]: {
+            rating: action.review.rating,
+            text: action.review.text.trim(),
+          },
+        },
       };
     default:
       return state;

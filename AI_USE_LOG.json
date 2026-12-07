@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Checkpoint 5 My List implemented and verified; review form and final submission preparation remain unfinished",
+  "status": "Checkpoint 6 personal reviews implemented and verified; final submission documentation, personal reflection and ownership review remain",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -129,6 +129,21 @@
       "learningNote": "Detailed explanations were saved only in the local study notes. The student requested implementation as one checkpoint; no student-authored code or completed personal learning reflection is claimed.",
       "implementationCorrectionExample": null,
       "correctionNote": "The earlier user-reported bat/battery correction remains the genuine correction example. No additional student-authored correction is claimed."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "Let’s add personal ratings and reviews to the movie details page as the next checkpoint.\n\nThe form should have:\n- A controlled rating selection from 1–5.\n- A controlled review field with a 300-character limit.\n- Visible validation errors for a missing rating or an empty/whitespace-only review.\n- A Save review button and clear confirmation after saving.\n\nUse the existing Context and reducer to save one editable review per movie. Persist reviews alongside My List in localStorage, preserving saved titles when reviews change and preserving reviews when a title is removed from My List.\n\nDisplay the saved review on its details page and a small personal rating on its card. Make it clear these are personal reviews saved in this browser.\n\nKeep the current design consistent and handle invalid or unavailable storage safely.\n\nAdd meaningful tests for invalid submissions, successful saving, editing an existing review, keeping different movies’ reviews separate, persistence after remounting, and preserving My List. Run the full test suite and production build before committing.\n\nKeep the explanation brief here and save the detailed walkthrough in my local study notes. Update the AI log accurately with the help provided.\n\nFinish this feature before adding more polish.",
+      "purpose": "Complete the scoped personal rating/review checkpoint using the existing shared library and original design.",
+      "aiProduced": "Codex implemented ReviewForm, shared review validation, SAVE_REVIEW reducer action, review storage restoration/persistence alongside saved IDs, card rating display, scoped CSS, nineteen review behavior cases and twelve additional reducer cases. Updated README/project status and private local study notes.",
+      "kept": "The generated review implementation and tests are retained. One editable review per slug, controlled 1–5 rating and 300-character text, visible validation/confirmation, browser-only labels, existing My List and design are preserved.",
+      "changed": "Extended the existing library object with reviewsById; membership and reviews update independently. Added compatibility with older list-only storage and independent salvage of valid reviews/list data. A key based on the movie slug resets form drafts when the dynamic route changes. Confirmation distinguishes persistent saving from visit-only fallback.",
+      "rejected": "Coupling reviews to My List membership, replacing all library data with a review-only write, accepting whitespace/oversized reviews or invalid ratings, inventing student learning, and adding unrelated polish.",
+      "verification": "Before feature commit: all 96 automated tests passed and npm run build succeeded. The 31 new cases cover validation, 300-character limit, saving/editing, immutable reducer actions, separate movies, direct slug changes, card ratings, remount persistence, preserving My List/reviews on removal, legacy data, damaged data, blocked reads, failed writes, and protecting existing reviews during catalog loading/failure with Retry. Live browser checks confirmed blank/whitespace validation, save/edit and Enter submission, refreshed prefilled fields, rating on a My List card, retained review after title removal, an empty form for another movie, no horizontal overflow at measured widths 375px/1440px, and no captured app console errors. Storage failure injection was automated, not manually performed. A clearly labeled test review remains only in the in-app browser. Formatting and staged diffs checked before commit.",
+      "whatILearned": null,
+      "learningNote": "The user requested implementation of one feature checkpoint. Detailed teaching is stored only in private local study notes. No student-authored code, completed exercise, or personal learning reflection is claimed.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example. No new student-authored correction is claimed."
     }
   ]
 }

@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SaveButton from "./SaveButton";
+import useLibrary from "../hooks/useLibrary";
 
 export default function MovieCard({ movie }) {
   const [posterFailed, setPosterFailed] = useState(false);
+  const { reviewsById } = useLibrary();
+  const review = reviewsById[movie.slug];
 
   return (
     <article className="movie-card">
@@ -37,6 +40,9 @@ export default function MovieCard({ movie }) {
           {movie.genre} · {movie.type} · {movie.year}
         </p>
       </Link>
+      {review && (
+        <p className="personal-rating">Your rating: {review.rating}/5</p>
+      )}
       <SaveButton movie={movie} />
     </article>
   );
