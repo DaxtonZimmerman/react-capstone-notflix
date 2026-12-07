@@ -195,7 +195,7 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: original source inspected, Day 20 checked, scope/routes/state/tests mapped, and the initial React scaffold built in this folder. Five routes, the shared layout, mobile menu, and original hero are present. Eight scaffold tests and the production build passed. Browser checks covered the menu, direct details route/refresh, unknown-page recovery, keyboard controls, and narrow/wide layouts. A local Git repository and feature/routing branch were started; setup will be recorded only after verification. See README for the current checklist and LEARNING_NOTES.md for key-line explanations.
+Completed December 6: original source inspected, Day 20 checked, scope/routes/state/tests mapped, and the initial React scaffold built in this folder. Five routes, the shared layout, mobile menu, and original hero are present. Eight scaffold tests and the production build passed. Browser checks covered the menu, direct details route/refresh, unknown-page recovery, keyboard controls, and narrow/wide layouts. The verified scaffold was committed on feature/routing, merged into main, and pushed to [react-capstone-notflix](https://github.com/DaxtonZimmerman/react-capstone-notflix). See README for the current checklist and LEARNING_NOTES.md for key-line explanations.
 
 Browse, MovieDetails, and MyList remain placeholders. Catalog/search, meaningful Context/reducer state, persistence, reviews, unknown-title validation, and the final reflection/demo are unfinished. The eight initial tests are not a claim that all final testing categories are complete. There is no live deployment.
 

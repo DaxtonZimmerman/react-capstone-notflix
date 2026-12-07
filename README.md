@@ -2,6 +2,8 @@
 
 A fictional movie catalog rebuilt from the original NOTFLIX project. The React version keeps the parody titles, artwork, and red/black design while adding the course's routing, state, form, and testing requirements in small steps.
 
+Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZimmerman/react-capstone-notflix). This is the source repository; a live deployment has not been created.
+
 ## Current progress
 
 **Checkpoint 1: routing and shared layout.** Home has the original No Weigh Home banner. Browse, MovieDetails, and MyList are placeholder pages. Navigation, the mobile menu, and the unknown-page route work. The details placeholder reads the slug from its address; it does not look up or validate movie data yet.
