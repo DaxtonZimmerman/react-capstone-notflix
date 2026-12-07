@@ -195,11 +195,13 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: the core movie flow is implemented: routes/layout, original home hero, catalog/cards, title-only search, genre/type filtering, loading/error/Retry, and matching dynamic movie details. Details show the original banner, title, year, genre, type, and description; unknown titles have a useful missing-title state and Browse link. All 41 tests and the production build passed before committing. Browser checks verified matching artwork and details at 375px/1440px, a direct movie URL after refresh, unknown-title recovery, keyboard return navigation, and no captured console errors. Personal explanations remain outside the repository.
+Completed December 6: core catalog/search/details and the persisted My List are implemented. LibraryProvider uses the existing useCatalog hook once and shares the catalog and saved library across routes through Context. useReducer controls add/remove actions; SaveButton is reused on cards and details, the header count is derived from valid saved IDs, and MyList renders matching catalog entries. localStorage writes wait for successful catalog loading, clean invalid/stale/duplicate IDs, and fail safely with a visible visit-only warning.
 
-MyList is still a placeholder. Meaningful Context/reducer state, persisted library, the validated reviews form, home poster rows, and final reflection/demo are unfinished. Reducer, form, and persistence tests still need to be added. The user postponed the lookup-writing exercise because the deadline is close; Codex implemented the lookup and details feature. No claim is made that the student wrote that code unaided. There is no live deployment.
+All 65 tests and the production build passed before committing. New tests cover reducer immutability, duplicate prevention, cross-page saves/removal, count updates, remount persistence, malformed data, blocked reads, failed writes, protecting saved data during loading/catalog errors, and Strict Mode. After browser access was restored, live checks verified saving on Browse and details, header count, mobile navigation, saved cards, refresh, keyboard removal, persistent removal, empty-list recovery, no horizontal overflow at 375px/1440px, and no captured console errors. Live storage failure simulation remains pending; its cases pass automated tests.
 
-**Next task:** Implement the shared My List with Context/useReducer and localStorage, with reducer and user-flow tests. Then implement the validated review form as its own feature checkpoint.
+The validated reviews form, final reflection/demo preparation, final checklist, and screenshots or optional live deployment are unfinished. Home poster rows and previews are optional polish after required work. The student postponed the lookup exercise; ownership and personal learning answers still need the student's own review. Detailed study notes remain outside the repository.
+
+**Next task:** Implement the controlled personal rating/review form with visible validation, shared persistence, and form tests as a separate checkpoint. Review-related state/actions shown earlier in this plan are still planned, not implemented in the My List checkpoint.
 
 ## References
 

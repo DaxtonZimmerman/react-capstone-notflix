@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import SaveButton from "./SaveButton";
 
 export default function MovieCard({ movie }) {
   const [posterFailed, setPosterFailed] = useState(false);
@@ -36,6 +37,7 @@ export default function MovieCard({ movie }) {
           {movie.genre} · {movie.type} · {movie.year}
         </p>
       </Link>
+      <SaveButton movie={movie} />
     </article>
   );
 }

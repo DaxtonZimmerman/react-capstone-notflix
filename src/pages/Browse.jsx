@@ -5,10 +5,10 @@ import MovieGrid from "../components/MovieGrid";
 import StatusMessage from "../components/StatusMessage";
 import SearchBar from "../components/SearchBar";
 import CatalogFilters from "../components/CatalogFilters";
-import useCatalog from "../hooks/useCatalog";
+import useLibrary from "../hooks/useLibrary";
 
 export default function Browse() {
-  const { movies, isLoading, error, retry } = useCatalog();
+  const { movies, isLoading, error, retry } = useLibrary();
   const [searchText, setSearchText] = useState("");
   const [genre, setGenre] = useState("all");
   const [searchParams, setSearchParams] = useSearchParams();

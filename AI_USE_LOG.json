@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Checkpoint 3 search and filters built and verified; actual details, shared library, and reviews remain unfinished",
+  "status": "Checkpoint 5 My List implemented and verified; review form and final submission preparation remain unfinished",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -114,6 +114,21 @@
       "learningNote": "The user explicitly deferred the exercise because the deadline is close. Codex wrote the lookup and feature code; explanations were saved in local study notes for later review. No completed student exercise or personal learning reflection is claimed.",
       "implementationCorrectionExample": null,
       "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example; no new student-authored correction is claimed here."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "Let’s build My List next using Context and useReducer.\n\nKeep this step focused on:\n- Adding and removing titles from Browse cards and movie details.\n- Showing saved titles on My List.\n- Keeping the header’s saved count updated across pages.\n- Saving the list in localStorage so it survives refresh.\n- Showing a useful empty-list message.\n- Handling invalid or unavailable storage without crashing.\n\nKeep the original design and existing functionality working. Calculate the saved count from the list instead of storing it separately, and prevent duplicate entries.\n\nAdd meaningful tests for reducer actions, adding/removing from different pages, duplicate prevention, empty state, and persistence after remounting. Run the full test suite and production build before committing.\n\nFinish this feature as one checkpoint. Keep explanations brief here and save the detailed walkthrough in my local study notes for later. Update the AI log accurately with the help provided.\n\nLeave reviews and other new features for the next step.",
+      "purpose": "Complete one scoped shared/persisted My List checkpoint while leaving reviews for the next feature.",
+      "aiProduced": "Wrote LibraryProvider/Context and pure add/remove reducer, storage parsing and persistence guards, useLibrary, reusable SaveButton, My List page, derived header count, storage warning UI, styling, ten reducer cases and fourteen My List behavior tests. Reused the existing useCatalog hook once in the provider and updated consumers/tests and project documentation.",
+      "kept": "The generated shared-list implementation and tests are retained. Original titles, artwork, title-only search, details, and design remain. Reviews are not implemented in this checkpoint.",
+      "changed": "The same provider now supplies catalog and saved IDs across routes, so page changes do not refetch the catalog or reset My List. Saved count and visible saved movies are derived. Storage is written only after successful catalog loading; duplicate/invalid/stale IDs are cleaned. Read/write failures keep usable in-memory behavior and a visible notice.",
+      "rejected": "Duplicating saved counts in state, mutating reducer state, storing duplicate IDs, erasing prior saved data while loading/offline, or treating unavailable browser verification as a passed manual check.",
+      "verification": "Before feature commit: all 65 automated tests passed (41 existing, 10 reducer cases, 14 My List cases) and the production build passed. Storage tests cover malformed JSON/shape, partial invalid IDs, duplicates/stale IDs, unavailable storage getter, quota/write failure, remount persistence, and protecting prior data during pending/failed catalog loads with Retry. Browser access initially failed; after Daxton asked to retry, access worked and the stopped dev server was restarted. Live browser checks verified save on Browse, matching details Saved state, header count, saved page and refresh, Enter-key removal and refresh, saving from details/mobile navigation, empty state/recovery, no page overflow at measured widths 375px and 1440px, and no captured console errors. Storage failure paths were tested automatically, not manually forced in the browser. Formatting was checked before commit.",
+      "whatILearned": null,
+      "learningNote": "Detailed explanations were saved only in the local study notes. The student requested implementation as one checkpoint; no student-authored code or completed personal learning reflection is claimed.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The earlier user-reported bat/battery correction remains the genuine correction example. No additional student-authored correction is claimed."
     }
   ]
 }

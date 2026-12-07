@@ -1,11 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
 import StatusMessage from "../components/StatusMessage";
-import useCatalog from "../hooks/useCatalog";
+import useLibrary from "../hooks/useLibrary";
+import SaveButton from "../components/SaveButton";
 
 export default function MovieDetails() {
   const { slug } = useParams();
-  const { movies, isLoading, error, retry } = useCatalog();
+  const { movies, isLoading, error, retry } = useLibrary();
   const movie = movies.find((item) => item.slug === slug);
 
   return (
@@ -50,6 +51,7 @@ export default function MovieDetails() {
                 <dd>{movie.type}</dd>
               </div>
             </dl>
+            <SaveButton movie={movie} />
             <p className="detail-description">{movie.description}</p>
           </div>
         </>

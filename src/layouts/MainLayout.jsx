@@ -1,14 +1,21 @@
 import { Outlet } from "react-router-dom";
 import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
+import useLibrary from "../hooks/useLibrary";
 
 export default function MainLayout() {
+  const { storageWarning } = useLibrary();
   return (
     <div className="app-layout">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <Navigation />
+      {storageWarning && (
+        <p className="storage-warning" role="alert">
+          {storageWarning}
+        </p>
+      )}
       <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>

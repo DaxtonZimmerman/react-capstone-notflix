@@ -5,17 +5,20 @@ import Browse from "./pages/Browse";
 import MovieDetails from "./pages/MovieDetails";
 import MyList from "./pages/MyList";
 import NotFound from "./pages/NotFound";
+import { LibraryProvider } from "./context/LibraryContext";
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<MainLayout />}>
-        <Route index element={<Home />} />
-        <Route path="browse" element={<Browse />} />
-        <Route path="movies/:slug" element={<MovieDetails />} />
-        <Route path="my-list" element={<MyList />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <LibraryProvider>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Home />} />
+          <Route path="browse" element={<Browse />} />
+          <Route path="movies/:slug" element={<MovieDetails />} />
+          <Route path="my-list" element={<MyList />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </LibraryProvider>
   );
 }

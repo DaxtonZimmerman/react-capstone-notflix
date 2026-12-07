@@ -72,7 +72,7 @@ describe("the NOTFLIX routing scaffold", () => {
     const user = userEvent.setup();
     renderApp();
 
-    await user.click(screen.getByRole("link", { name: "My List" }));
+    await user.click(screen.getByRole("link", { name: /^My List/ }));
 
     expect(
       screen.getByRole("heading", { name: "My List" }),
@@ -129,7 +129,7 @@ describe("the NOTFLIX routing scaffold", () => {
     const toggle = screen.getByRole("button", { name: "Open menu" });
 
     await user.click(toggle);
-    await user.click(screen.getByRole("link", { name: "My List" }));
+    await user.click(screen.getByRole("link", { name: /^My List/ }));
 
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(

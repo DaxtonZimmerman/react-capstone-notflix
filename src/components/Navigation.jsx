@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import useLibrary from "../hooks/useLibrary";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const { savedIds } = useLibrary();
+  const savedCount = savedIds.length;
 
   function closeMenu() {
     setIsOpen(false);
@@ -40,7 +43,10 @@ export default function Navigation() {
           Browse
         </NavLink>
         <NavLink to="/my-list" onClick={closeMenu}>
-          My List
+          My List{" "}
+          <span className="saved-count" aria-live="polite">
+            {savedCount}
+          </span>
         </NavLink>
       </nav>
     </header>
