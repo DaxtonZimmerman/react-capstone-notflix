@@ -1,0 +1,30 @@
+{
+  "project": "NOTFLIX React Final",
+  "status": "Planning only; no capstone feature implementation yet",
+  "priorWork": {
+    "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
+    "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
+    "scopeNote": "This entry summarizes observed provenance. It is not a reconstruction of historical prompts or development dates."
+  },
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": [
+        "i wnat to do the originla notflix, i liked that project a lot",
+        "lets do that",
+        "lets plan this too"
+      ],
+      "purpose": "Plan a React capstone around the original fictional NOTFLIX catalog using the instructor's full Day 20 requirements.",
+      "aiProduced": "A project scope, five-page route plan, component/state architecture, R1-R14 coverage map, testing plan, build milestones, and ownership/documentation plan. No capstone feature code was produced.",
+      "kept": "Daxton selected the original NOTFLIX as the project direction. The saved plan is a proposal for his review.",
+      "changed": "Changed the starting point from the separate Day 9 Movie Explorer app to the original parody NOTFLIX. After reading the full guide, identified persisted My List and a review form as the two required stretches, and retained structured local data allowed by R8.",
+      "rejected": "Using the separate real-movie search app as the starting point; describing AI-assisted original work as unaided; generating the full capstone core at once.",
+      "verification": "Inspected the original HTML, JavaScript, README, and repository status. Compared the plan with the supplied full Day 20 text and R1-R14/Option B visible on the course page. Plan and JSON log were checked after saving. No application tests have run because there is no new capstone app yet.",
+      "whatILearned": null,
+      "learningNote": "Daxton should record what he actually learned in his own words after reviewing the plan; no personal learning claim has been written for him.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The project-direction change is a genuine planning correction. A real correction or improvement to AI-produced code still needs to be documented during development."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+# NOTFLIX React Final — Project Plan
+
+Planned December 6, 2026. This is a build plan, not a claim that the final app is finished or tested.
+
+## Project selection
+
+- **Project:** NOTFLIX, rebuilt in React from the original parody movie project.
+- **Option:** B — Movie App. Its search, cards, loading/error handling, and dynamic details page match Option B. R8 expressly allows structured local data.
+- **Problem it solves:** Gives visitors one place to browse fictional movies, find something interesting, save titles, and leave a personal rating or review.
+- **Audience:** People who enjoy the original parody catalog and classmates viewing the project.
+- **Core idea:** A fictional streaming-style catalog with the original NOTFLIX design, searchable titles, individual details pages, and a saved personal list.
+
+The original remains at `/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix`. The new capstone goes in this folder, separate from both that site and the Day 9 Movie Explorer app.
+
+## Keep the parts Daxton liked
+
+- Original NOTFLIX name, red/black theme, Archivo type, big No Weigh Home hero, and scrolling poster rows.
+- The 28 fictional titles, descriptions, posters, and matching banner images.
+- Home, Movies, Shows, and My List navigation labels; mobile navigation and keyboard focus states.
+- Search and genre filters.
+
+Port the interface into readable React components. Do not transplant the old DOM-manipulation script into a giant React component. The existing preview is an artwork demonstration, not a playable film. Restore it after the core, required stretches, and tests are complete if time allows.
+
+## Core features — finish and test first
+
+1. Load the original fictional catalog from a local JSON file and render movie cards.
+2. Search by title; preserve genre/type filtering as an additional filter.
+3. Open a real details route for a title, such as `/movies/no-weigh-home`.
+4. Show actual loading, friendly load errors with Retry, and empty-search messages. Fetch the local JSON rather than introducing a movie API that replaces the parody catalog. Do not add fake waiting timers.
+5. Provide working navigation and a Not Found page, including an unknown movie slug.
+
+## Required stretch features
+
+1. **Saved My List:** Add and remove titles from cards or details. Header count and My List stay in sync. Save the list in localStorage so it survives refresh.
+2. **Personal ratings and reviews:** A controlled details-page form accepts a rating from 1–5 and a nonblank review of at most 300 characters. Show a visible field error for invalid submission. Save one editable review per title on this browser; show its rating on cards and its text on details.
+
+Genre filtering is another listed stretch feature, but the two above are the primary commitments. Watched tracking, real accounts, streaming, and a backend are outside the required build. Consider extras only after the required app is finished.
+
+## Pages and routes
+
+Five page components cover the complete app. Movies and Shows are filtered views of Browse, rather than extra page components.
+
+| Page | Route | What visitors see |
+| --- | --- | --- |
+| Home | `/` | Original hero and themed poster rows |
+| Browse | `/browse` | Search, genre filter, and catalog; Movies/Shows link to `?type=movie` or `?type=show` |
+| MovieDetails | `/movies/:slug` | Matching banner, title information, My List button, and review form |
+| MyList | `/my-list` | Saved titles, ratings, remove buttons, and an empty-list prompt |
+| NotFound | `*` | Unknown-page message and a working home link |
+
+`MainLayout` holds the navigation, footer, and `<Outlet />`. A missing movie slug also renders NotFound. On any deployment, verify that direct details links and refreshing them work with the chosen host's routing setup.
+
+## Architecture sketch
+
+```text
+BrowserRouter
+└ LibraryProvider (Context + useReducer; saved IDs and reviews)
+  └ App routes
+    └ MainLayout
+      ├ Navigation
+      ├ Outlet
+      │ ├ Home → Hero + MovieRow → MovieCard
+      │ ├ Browse → SearchBar + GenreFilter + MovieGrid → MovieCard
+      │ ├ MovieDetails → SaveButton + ReviewForm + StatusMessage
+      │ ├ MyList → MovieGrid → MovieCard
+      │ └ NotFound
+      └ Footer
+```
+
+Reusable components with props include `MovieCard(movie)`, `MovieRow(title, movies)`, `SearchBar(value, onChange)`, and `StatusMessage(message, onRetry)`. Use simple names and readable formatting.
+
+```text
+public/
+  data/movies.json        original fictional catalog
+  images/                reused original posters and banners
+src/
+  components/            Navigation, Hero, MovieCard, MovieRow,
+                         MovieGrid, SearchBar, GenreFilter,
+                         SaveButton, ReviewForm, StatusMessage, Footer
+  pages/                 Home, Browse, MovieDetails, MyList, NotFound
+  layouts/               MainLayout
+  context/               LibraryContext, libraryReducer
+  hooks/                 useCatalog, useLibrary
+  __tests__/             render, routing, catalog, reducer, form, feature tests
+  App.jsx
+  main.jsx
+  setupTests.js
+```
+
+## State map
+
+| State/value | Where it lives | Why |
+| --- | --- | --- |
+| Search text and genre | Browse, using useState | Only that view needs the active filter inputs; SearchBar receives props |
+| Review rating, text, validation errors | ReviewForm, using useState | Draft input belongs to the form until a valid submit |
+| Mobile menu open/closed | Navigation, using useState | Local UI toggle |
+| Catalog, loading, load error, retry | useCatalog | Custom hook owns the local JSON fetch and status handling |
+| savedIds and reviewsById | LibraryProvider, using Context + useReducer | Cards, details, header, and My List use the same library |
+| Visible titles, saved count, reviewed count | Calculated during rendering | Derived values; do not keep duplicate state or update filters in an effect |
+
+Planned reducer actions: `ADD_TO_LIST`, `REMOVE_FROM_LIST`, and `SAVE_REVIEW`. Adding the same ID twice must not create duplicates. Removing a saved title should preserve its review. The reducer stays pure; storage writes belong in an effect in the provider.
+
+`useCatalog` handles fetch, response/JSON checks, loading, error, Retry, and request cleanup. `useLibrary` provides access to the shared library. The provider reads validated saved data once and persists changes. Invalid JSON or unavailable storage must not crash the app; explain if changes can only be kept for the current visit. Choose a separate capstone storage key so testing does not overwrite the original site's saved list.
+
+## R1–R14 coverage
+
+Every row below is **planned, not yet verified in a capstone app**.
+
+| Requirement | Planned evidence |
+| --- | --- |
+| R1 — 3–5 pages, dynamic route, Not Found | Five page components and the routes above; routing tests and direct-link checks |
+| R2 — shared layout/navigation | MainLayout with Outlet; header links work on every page |
+| R3 — organized functional components, 3+ reusable components with props | components/, pages/, layouts/; MovieCard, MovieRow, SearchBar, StatusMessage |
+| R4 — local state | Controlled search/review inputs and mobile navigation toggle |
+| R5 — Context + useReducer | Shared library used by Home/Browse cards, details, header, and My List |
+| R6 — derived value | Filtered titles and saved count computed from current state |
+| R7 — validated controlled form | Rating/review form, visible errors, and successful valid submission |
+| R8 — API or structured local data | Local movies.json with original catalog; real fetch loading/error/Retry states also satisfy Option B core |
+| R9 — custom hook | useCatalog for data fetching; useLibrary for shared library access |
+| R10 — two stretches | localStorage My List and personal review form |
+| R11 — 5+ tests and completed manual checklist | Vitest + React Testing Library; tests and checks below, recorded only after execution |
+| R12 — code quality | Small named components, no app console errors, feature branches and genuine incremental commits |
+| R13 — documentation | README with overview/features/stack/setup/test commands/checklist/screenshots or optional deployment |
+| R14 — ownership | Daxton can explain each component, route, hook, state choice, reducer action, test, and bug fix |
+
+## Automated testing plan
+
+Use Vitest, React Testing Library, jest-dom, and user-event. Keep BrowserRouter in main.jsx so App can be tested using MemoryRouter. Use controlled test data and mocked fetch responses; tests should not depend on an outside service being available.
+
+1. **Render:** Home renders its main heading and catalog after loading.
+2. **Routing:** Clicking My List displays that page; a card opens its matching dynamic details page.
+3. **Form validation:** Blank review/invalid rating displays a visible error and does not save. Valid input saves and displays the review.
+4. **Reducer:** ADD_TO_LIST and REMOVE_FROM_LIST return the expected new state without mutating the previous state; check duplicate prevention too.
+5. **User feature:** Save a title from its card, navigate to My List, see that exact title, then remove it and see the count update.
+6. **Search:** A query and genre/type filter produce matching cards; a nonmatch shows the empty state.
+7. **Data failure:** A failed catalog request shows a useful message; Retry recovers when the next response succeeds.
+8. **Persistence:** Save a title and review, unmount/remount, and verify both restore from storage. Also cover malformed saved data.
+9. **Bad routes:** Unknown paths and unknown movie slugs show Not Found without crashing.
+
+Start the scaffold with one passing smoke test. Add the other tests alongside features. Before every feature commit, run its tests and relevant manual checks; run the full suite and production build before merging. These are planned test groups; the final suite must report at least five actual passing tests.
+
+## Manual checklist — leave Pending until tested
+
+Copy this checklist into the README and record the actual result and date as each check runs.
+
+| Feature | Steps | Expected result | Result |
+| --- | --- | --- | --- |
+| Navigation and details | Use header links and open two different titles | Correct page, title, banner, and active navigation | Pending |
+| Search and filters | Search a title, change genre/type, then clear | Correct matching cards; clearing restores catalog | Pending |
+| My List | Add on Home, view My List, remove on details | Every view and header count agree | Pending |
+| Review form | Submit blank/invalid input, then a valid rating and review | Errors appear; valid review saves without page reload | Pending |
+| Refresh persistence | Save a title/review and refresh | Data remains on this browser | Pending |
+| Bad URL | Visit an unknown path and unknown title slug | Not Found with a working home link | Pending |
+| Loading and load failure | Observe a real request; block the JSON request, then unblock and Retry | Loading, error, and recovery are all usable | Pending |
+| Storage failure | Test invalid saved JSON and unavailable storage | App stays usable; visit-only saving is explained | Pending |
+| Phone layout | Check around 375px and a desktop width | Readable cards, usable menu/forms, no page-width overflow | Pending |
+| Keyboard | Tab through links/buttons/form; operate menu and any restored preview | Visible focus, usable controls, predictable dismissal/focus | Pending |
+| Console and build | Exercise pages; run tests and production build | No app console errors; commands pass | Pending |
+| Optional deployment | Open and refresh a direct details URL on the live host | Correct route loads and assets resolve | Pending if deployed |
+
+## Build order and checkpoints
+
+**Setup / Day 20:** Review this plan together. Create `react-capstone-notflix` on GitHub when starting the app; scaffold Vite React, the five placeholder pages, shared layout/navigation, .gitignore, and testing tools. Get one smoke test passing and the build working before pushing the setup. The allowed starter provides structure only.
+
+**Day 21 — core first:** Move the original catalog into structured data; build and explain MovieCard and MovieRow; implement Home, Browse/search, details, loading/error/Retry, and Not Found. Write render, routing, search, and load-failure tests. Check original visual references rather than redesigning.
+
+**Day 22 — shared state and stretches:** Build the library reducer and provider, then My List persistence. Add the validated review form and review display. Write reducer, form, save/remove, and persistence tests.
+
+**Day 23 — verify and polish:** Complete the manual checklist on phone and desktop, fix errors and accessibility issues, and compare the result with the original. Restore the existing artwork preview only if required work is finished; add checks for pause, closing, and timer cleanup if it is included.
+
+**Day 24 — submission preparation:** Run all tests and the production build. Finish README, screenshots or optional live link, accurate AI log, and a reflection based on Daxton's actual experience. Rehearse the demo and code explanation.
+
+**Day 25 — presentation:** Give the 5–7 minute demo and run tests live.
+
+These labels follow the course milestones, not a claim that four calendar days remain. The assignment pasted in chat says Monday at 11:59 p.m.; confirm its actual Canvas due date. If that is December 7, prioritize core features, the two required stretches, tests, and documentation before optional preview/polish work. Never mark unfinished work as passed to fit a deadline.
+
+## AI and ownership plan
+
+- AI will be used as a planning, explanation, focused debugging, review, and testing aid. Work on one small piece at a time, following Part 7.
+- Before accepting generated code, Daxton reads it, runs it, explains its inputs/state/events/output, and changes anything he does not understand. Do not generate a complete core solution in one request.
+- The original project's README already discloses AI assistance with artwork and implementation. Carry that provenance forward; do not label the inherited work as entirely unaided or use the “No AI tools were used” statement.
+- Record actual dated prompts, what AI produced, what was kept/changed/rejected, verification, and Daxton's own learning in AI_USE_LOG.json. The starting log records planning only; it does not claim feature code or passing tests.
+- Capture one real correction or improvement to AI-produced code during development, with before/after behavior and a test. Do not invent a bug, a correction, or a personal reflection. Choosing the original project over the earlier Movie Explorer suggestion is a planning correction, not yet that code example.
+- Use real feature branches and commits as work happens; test assisted features before committing. Do not reconstruct or backdate a history.
+- The guide permits rebuilding a JavaScript final under Option D, which needs instructor approval. This plan matches the published Option B feature set; if the instructor classifies this particular rebuild as Option D, record that approval at the project checkpoint.
+
+## Presentation plan — about six minutes
+
+- 0:00–1:00: Explain the idea and show the original NOTFLIX look.
+- 1:00–2:30: Search, open details, save a title, submit a review, and show persistence.
+- 2:30–3:30: Explain the component tree, routes, local/shared/derived state, and reducer actions.
+- 3:30–4:30: Run tests and explain one test in ordinary language.
+- 4:30–5:30: Show a real bug and fix, plus one AI suggestion Daxton corrected or improved.
+- 5:30–6:00: Explain what Daxton learned and what he would improve next; allow time for questions.
+
+## Current status and next task
+
+Completed in this planning session: original source inspected, Day 20 requirements supplied and checked on the visible course page, scope/routes/state/tests mapped, and an honest planning log started. No capstone app, repository, feature code, tests, commits, or deployment has been created yet.
+
+**Next task:** Set up only the allowed React scaffold, shared navigation, five placeholder pages, and a smoke test. Review how a route reaches Outlet before implementing the first MovieCard. Move forward in small verified steps.
+
+## References
+
+- [Day 20: Capstone Documentation](https://mtec.instructure.com/courses/794449/pages/day-20-capstone-documentation), supplied in chat and checked on the visible course page December 6, 2026.
+- Original source: `/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix/index.html`, `js/script.js`, and `README.md`.
+- [React: Scaling Up with Reducer and Context](https://react.dev/learn/scaling-up-with-reducer-and-context).
+- [React Router: Declarative Routing](https://reactrouter.com/start/declarative/routing).
+- [Vite: Getting Started](https://vite.dev/guide/).
