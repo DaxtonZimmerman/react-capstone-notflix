@@ -9,6 +9,7 @@ import useLibrary from "../hooks/useLibrary";
 
 export default function Browse() {
   const { movies, isLoading, error, retry } = useLibrary();
+  // DEMO: The search text and genre choice belong to this page.
   const [searchText, setSearchText] = useState("");
   const [genre, setGenre] = useState("all");
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,6 +22,7 @@ export default function Browse() {
   const genres = [...new Set(movies.map((movie) => movie.genre))].sort();
   const hasFilters = searchText !== "" || genre !== "all" || type !== "all";
 
+  // DEMO: Calculate results from the catalog and filters. Search matches titles only.
   const visibleMovies = movies.filter((movie) => {
     return (
       movie.title.toLowerCase().includes(query) &&

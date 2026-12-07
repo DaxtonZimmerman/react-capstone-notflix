@@ -4,6 +4,7 @@ export default function SaveButton({ movie, compact = false }) {
   const { savedIds, dispatch } = useLibrary();
   const isSaved = savedIds.includes(movie.slug);
 
+  // DEMO: Send the action and movie slug to the shared library reducer.
   function toggleSaved() {
     dispatch({
       type: isSaved ? "REMOVE_FROM_LIST" : "ADD_TO_LIST",

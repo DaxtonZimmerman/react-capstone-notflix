@@ -14,6 +14,7 @@ export default function Navigation() {
   const { profile, chooseProfile, signOut, sessionWarning } = useDemoSession();
   const navigate = useNavigate();
   const { savedIds } = useLibrary();
+  // DEMO: The header count comes directly from the shared saved list.
   const savedCount = savedIds.length;
 
   useEffect(() => {

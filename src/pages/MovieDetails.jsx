@@ -6,6 +6,7 @@ import SaveButton from "../components/SaveButton";
 import ReviewForm from "../components/ReviewForm";
 
 export default function MovieDetails() {
+  // DEMO: Read the slug from the URL and find that movie in the catalog.
   const { slug } = useParams();
   const { movies, isLoading, error, retry } = useLibrary();
   const movie = movies.find((item) => item.slug === slug);

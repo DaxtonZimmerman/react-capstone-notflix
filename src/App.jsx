@@ -16,6 +16,7 @@ export default function App() {
           <Route path="/" element={<MainLayout />}>
             <Route path="sign-in?" element={<Home />} />
             <Route path="browse" element={<Browse />} />
+            {/* DEMO: One details route handles every movie slug. */}
             <Route path="movies/:slug" element={<MovieDetails />} />
             <Route path="my-list" element={<MyList />} />
             <Route path="*" element={<NotFound />} />

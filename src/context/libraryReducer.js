@@ -6,6 +6,7 @@ export function isValidSlug(slug) {
 
 export default function libraryReducer(state, action) {
   switch (action.type) {
+    // DEMO: Skip duplicate slugs and return a new list when adding a movie.
     case "ADD_TO_LIST":
       if (!isValidSlug(action.slug) || state.savedIds.includes(action.slug)) {
         return state;
@@ -16,6 +17,7 @@ export default function libraryReducer(state, action) {
         ...state,
         savedIds: state.savedIds.filter((slug) => slug !== action.slug),
       };
+    // DEMO: Update one movie's review while keeping the rest of the library.
     case "SAVE_REVIEW":
       if (!isValidSlug(action.slug) || !isValidReview(action.review)) {
         return state;

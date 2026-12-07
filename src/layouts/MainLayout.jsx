@@ -25,6 +25,7 @@ export default function MainLayout() {
         </p>
       )}
       <main id="main-content" tabIndex={-1}>
+        {/* DEMO: The matched page appears here inside the shared layout. */}
         <Outlet />
       </main>
       <Footer />

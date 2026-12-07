@@ -35,6 +35,7 @@ export default function useCatalog() {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
+  // DEMO: Fetch the catalog on mount and whenever Retry changes attempt.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -68,6 +69,7 @@ export default function useCatalog() {
 
     loadCatalog();
 
+    // DEMO: Cancel this request when the effect ends.
     return () => controller.abort();
   }, [attempt]);
 

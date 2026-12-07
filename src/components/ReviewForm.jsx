@@ -5,6 +5,7 @@ import { getReviewErrors, REVIEW_LIMIT } from "../context/reviewValidation";
 export default function ReviewForm({ movie }) {
   const { reviewsById, dispatch, storageWarning } = useLibrary();
   const savedReview = reviewsById[movie.slug];
+  // DEMO: Keep rating and text drafts local until a valid submission.
   const [rating, setRating] = useState(String(savedReview?.rating ?? ""));
   const [text, setText] = useState(savedReview?.text ?? "");
   const [errors, setErrors] = useState({});
@@ -17,6 +18,7 @@ export default function ReviewForm({ movie }) {
     setSaved(false);
     if (Object.keys(nextErrors).length > 0) return;
 
+    // DEMO: Store the valid review under this movie’s slug.
     dispatch({
       type: "SAVE_REVIEW",
       slug: movie.slug,

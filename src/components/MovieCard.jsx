@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import SaveButton from "./SaveButton";
 import useLibrary from "../hooks/useLibrary";
 
+// DEMO: Home, Browse, and My List pass different movies to the same card.
 export default function MovieCard({ movie, compact = false }) {
   const [posterFailed, setPosterFailed] = useState(false);
   const { reviewsById } = useLibrary();

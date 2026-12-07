@@ -47,6 +47,7 @@ describe("catalog search and filters", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
+  // DEMO: A word found only outside the title should return zero movie cards.
   test.each(["bat", "thermostat", "Action"])(
     "does not match %s when it appears only outside a title",
     async (query) => {

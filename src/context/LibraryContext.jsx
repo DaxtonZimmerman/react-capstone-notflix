@@ -25,6 +25,7 @@ export function LibraryProvider({ children }) {
   const catalog = useCatalog();
   const { movies, isLoading, error } = catalog;
   const [restored] = useState(readLibrary);
+  // DEMO: The reducer manages one shared library for saved IDs and reviews.
   const [library, dispatch] = useReducer(libraryReducer, {
     savedIds: restored.savedIds,
     reviewsById: restored.reviewsById,
@@ -33,6 +34,7 @@ export function LibraryProvider({ children }) {
 
   const { savedIds, reviewsById } = availableLibrary(library, movies);
 
+  // DEMO: Write the library to browser storage after the catalog loads successfully.
   useEffect(() => {
     if (isLoading || error) return;
 
@@ -47,6 +49,7 @@ export function LibraryProvider({ children }) {
   }, [library, movies, isLoading, error]);
 
   return (
+    // DEMO: Context gives the pages and header the same library data and dispatch.
     <LibraryContext.Provider
       value={{ ...catalog, savedIds, reviewsById, dispatch, storageWarning }}
     >
