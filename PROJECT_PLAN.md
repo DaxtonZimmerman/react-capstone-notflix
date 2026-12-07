@@ -42,7 +42,7 @@ Five page components cover the complete app. Movies and Shows are filtered views
 
 | Page         | Route           | What visitors see                                                                     |
 | ------------ | --------------- | ------------------------------------------------------------------------------------- |
-| Home         | `/`             | Welcome/demo entry; after choosing a profile, featured hero and scrolling rows        |
+| Home         | `/`, `/sign-in` | Featured hero and rows for a selected profile, or the full-screen demo entry          |
 | Browse       | `/browse`       | Search, genre filter, and catalog; Movies/Shows link to `?type=movie` or `?type=show` |
 | MovieDetails | `/movies/:slug` | Matching banner, title information, My List button, and review form                   |
 | MyList       | `/my-list`      | Saved titles, ratings, remove buttons, and an empty-list prompt                       |
@@ -56,27 +56,26 @@ Five page components cover the complete app. Movies and Shows are filtered views
 BrowserRouter (main.jsx)
 └ App
   └ LibraryProvider (Context + useReducer; catalog, saved IDs, reviews)
-    └ DemoSessionProvider (local demo profile and dialog state)
+    └ DemoSessionProvider (local demo profile and opening completion)
       └ Routes → MainLayout
       ├ Navigation
       ├ Outlet
-      │ ├ Home → Welcome or featured hero + MovieRow → MovieCard
+      │ ├ Home → DemoAccess + OpeningIntro, or featured hero + MovieRow → MovieCard
       │ ├ Browse → SearchBar + CatalogFilters + MovieGrid → MovieCard
       │ ├ MovieDetails → SaveButton + ReviewForm + StatusMessage
       │ ├ MyList → MovieGrid → MovieCard
       │ └ NotFound → PageIntro
-      ├ Footer
-      └ DemoAccess (sign-in / profile dialogs)
+      └ Footer
 ```
 
-Reusable components with props include MovieCard(movie), MovieGrid(movies), SearchBar(value, onChange), CatalogFilters, SaveButton(movie), ReviewForm(movie), PageIntro, and StatusMessage(children, isError, onRetry). MovieRow and Welcome were added during the December 7 redesign. Sign-in/profile dialogs keep the original five page routes.
+Reusable components with props include MovieCard(movie), MovieGrid(movies), SearchBar(value, onChange), CatalogFilters, SaveButton(movie), ReviewForm(movie), PageIntro, and StatusMessage(children, isError, onRetry). MovieRow displays the streaming rows. Home also serves the optional `sign-in` route segment. MainLayout renders its Outlet full-screen on that URL.
 
 ```text
 public/
   data/movies.json        original fictional catalog
   images/                original posters and banners
 src/
-  components/            Navigation, Welcome, DemoAccess, MovieRow, Icon,
+  components/            Navigation, DemoAccess, OpeningIntro, MovieRow, Icon,
                          MovieCard, MovieGrid, SearchBar,
                          CatalogFilters, SaveButton, ReviewForm,
                          PageIntro, StatusMessage, Footer
@@ -209,3 +208,9 @@ Added the Netflix-style visual direction requested by Daxton using the existing 
 The demo stores a static profile ID in sessionStorage. It discards form fields and makes no sign-in request. Profiles deliberately share the existing saved-list/review library, explained in the UI. Sign-out does not wipe that library. There are still five page routes. New native-dialog/focus handling and route scroll reset were checked in browser and tests.
 
 109 tests / 8 files and the production build pass. Thirteen new cases cover the demo/session/home-row behavior. One cold-restoration test timing assumption was corrected to wait for the persistence effect. Nine real screenshots were refreshed/captured. Technical R1–R13 stay covered; R14 and remaining student learning review are not marked complete by the redesign. Five learning-answer drafts were requested and saved in private notes for review. The revised contribution statement was approved by Daxton, with the detailed assistance log retained.
+
+## December 7 cinematic opening checkpoint
+
+The sign-in page replaced the welcome screen and profile dialog. A CSS 3D scene builds the N from three rectangular solids with separate shaded faces. The camera moves continuously from a close-up to the sign-in composition, with the same scene mounted for the transition. An effect owns the 6.2-second timer and removes it on unmount. The profile choices only render after completion.
+
+Home handles both entry URLs through the optional `sign-in` path segment. On completion, the demo session stores the flag for that tab. PIN entry still only selects a demo profile. Codex verified 116 tests, a production build, and the opening, PIN, refresh, and guest flows at desktop and phone widths.

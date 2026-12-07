@@ -14,7 +14,7 @@ export default function App() {
       <DemoSessionProvider>
         <Routes>
           <Route path="/" element={<MainLayout />}>
-            <Route index element={<Home />} />
+            <Route path="sign-in?" element={<Home />} />
             <Route path="browse" element={<Browse />} />
             <Route path="movies/:slug" element={<MovieDetails />} />
             <Route path="my-list" element={<MyList />} />

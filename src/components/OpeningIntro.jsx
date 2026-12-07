@@ -1,59 +1,37 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect } from "react";
 
-export const INTRO_SEEN_KEY = "notflix-opening-seen";
-const INTRO_DURATION = 2100;
+export const INTRO_DURATION = 6200;
 
-export function shouldSkipOpening() {
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-    return true;
-  }
-  try {
-    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
+const faces = ["front", "back", "left", "right", "top", "bottom"];
 
-export default function OpeningIntro({ onFinish }) {
-  const dialog = useRef(null);
-
-  useLayoutEffect(() => {
-    const element = dialog.current;
-    const previousFocus = document.activeElement;
-    if (typeof element.showModal === "function") element.showModal();
-    else element.setAttribute("open", "");
-
+export default function OpeningIntro({ playing, onFinish }) {
+  useEffect(() => {
+    if (!playing) return;
     const timer = window.setTimeout(onFinish, INTRO_DURATION);
-    return () => {
-      window.clearTimeout(timer);
-      if (element.open && typeof element.close === "function") element.close();
-      else element.removeAttribute("open");
-      if (previousFocus?.isConnected)
-        previousFocus.focus({ preventScroll: true });
-    };
-  }, [onFinish]);
+    return () => window.clearTimeout(timer);
+  }, [playing, onFinish]);
 
   return (
-    <dialog
-      className="opening-intro"
-      aria-label="NOTFLIX opening animation"
-      ref={dialog}
-      style={{ "--intro-duration": `${INTRO_DURATION}ms` }}
-      onCancel={(event) => {
-        event.preventDefault();
-        onFinish();
-      }}
-    >
-      <div className="opening-visual" aria-hidden="true">
-        <div className="opening-beam" />
-        <div className="opening-frame">
-          <span className="opening-letter">N</span>
+    <div className="cinema-scene" aria-hidden="true">
+      <div className="cinema-light" />
+      <div className="cinema-track" />
+      <div className="cinema-portrait">
+        <div className="cinema-camera">
+          <div className="cinema-letter">
+            {["left", "diagonal", "right"].map((bar) => (
+              <span className={`cinema-bar cinema-bar-${bar}`} key={bar}>
+                {faces.map((face) => (
+                  <span
+                    className={`cinema-face cinema-face-${face}`}
+                    key={face}
+                  />
+                ))}
+              </span>
+            ))}
+          </div>
         </div>
-        <span className="opening-wordmark">NOTFLIX</span>
+        <span className="cinema-wordmark">NOTFLIX</span>
       </div>
-      <button className="opening-skip" type="button" onClick={onFinish}>
-        Skip intro
-      </button>
-    </dialog>
+    </div>
   );
 }

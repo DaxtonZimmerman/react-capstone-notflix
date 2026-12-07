@@ -4,9 +4,12 @@ import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import App from "../App";
 import movies from "../../public/data/movies.json";
-import { DEMO_PROFILE_KEY } from "../context/DemoSessionContext";
+import {
+  DEMO_PROFILE_KEY,
+  INTRO_SEEN_KEY,
+} from "../context/DemoSessionContext";
 import { LIBRARY_STORAGE_KEY } from "../context/libraryStorage";
-import { INTRO_SEEN_KEY } from "../components/OpeningIntro";
+import { INTRO_DURATION } from "../components/OpeningIntro";
 
 function renderApp(route = "/") {
   return render(
@@ -16,10 +19,8 @@ function renderApp(route = "/") {
   );
 }
 async function openSignIn(user) {
-  await user.click(
-    screen.getByRole("button", { name: "Sign in", exact: true }),
-  );
-  return screen.getByRole("dialog", { name: "Who’s watching?" });
+  await user.click(screen.getByRole("link", { name: "Sign in", exact: true }));
+  return screen.getByRole("main", { name: "NOTFLIX demo sign-in" });
 }
 async function pickProfile(user, name = "Snack Club") {
   await user.click(screen.getByRole("button", { name, exact: true }));
@@ -37,22 +38,26 @@ beforeEach(() =>
 );
 
 describe("the local demo sign-in and profiles", () => {
-  test("the welcome CTA opens the profile picker and closing restores focus", async () => {
+  test("opening home as a guest shows a full-page sign-in with a guest route", async () => {
     const user = userEvent.setup();
     renderApp();
-    const start = screen.getByRole("button", { name: "Start the demo" });
-    await user.click(start);
-    const dialog = screen.getByRole("dialog", { name: "Who’s watching?" });
+    const page = screen.getByRole("main", { name: "NOTFLIX demo sign-in" });
     expect(
-      within(dialog).getByText(/share this browser’s My List and reviews/),
-    ).toBeInTheDocument();
-    expect(document.body.style.overflow).toBe("hidden");
-    await user.click(
-      within(dialog).getByRole("button", { name: "Close demo sign-in" }),
-    );
+      within(page).getByRole("heading", { name: "Who’s watching?" }),
+    ).toHaveFocus();
+    expect(page).toHaveTextContent(/share this browser’s My List and reviews/);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(document.body.style.overflow).toBe("");
-    expect(start).toHaveFocus();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+    await user.click(
+      within(page).getByRole("link", { name: "Browse as guest" }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Browse titles" }),
+    ).toBeInTheDocument();
+    await openSignIn(user);
+    expect(
+      screen.getByRole("heading", { name: "Who’s watching?" }),
+    ).toBeInTheDocument();
   });
 
   test.each(["", "123", "12345", "1A34"])(
@@ -74,26 +79,23 @@ describe("the local demo sign-in and profiles", () => {
     },
   );
 
-  test("Tab wraps between the dialog's last and first controls", async () => {
+  test("Tab follows the profile choices and then goes to guest Browse", async () => {
     const user = userEvent.setup();
-    renderApp();
-    await openSignIn(user);
-    const last = screen.getByRole("button", { name: "Just Looking" });
-    last.focus();
+    renderApp("/sign-in");
     await user.tab();
-    expect(
-      screen.getByRole("button", { name: "Close demo sign-in" }),
-    ).toHaveFocus();
-    await user.tab({ shift: true });
-    expect(last).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Snack Club" })).toHaveFocus();
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Just Looking" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Browse as guest" })).toHaveFocus();
   });
 
   test.each(["0000", "9372"])(
     "any four digits open the selected profile without saving the PIN: %s",
     async (code) => {
       const user = userEvent.setup();
-      renderApp();
-      await openSignIn(user);
+      renderApp("/sign-in");
       await pickProfile(user);
       await enterPin(user, code);
       expect(screen.queryByLabelText("Demo PIN")).not.toBeInTheDocument();
@@ -117,26 +119,20 @@ describe("the local demo sign-in and profiles", () => {
     },
   );
 
-  test("back and cancel discard the entered demo PIN", async () => {
+  test("Back to profiles resets the PIN and restores the selected button's focus", async () => {
     const user = userEvent.setup();
-    renderApp();
-    const dialog = await openSignIn(user);
+    renderApp("/sign-in");
     await pickProfile(user);
     await user.type(screen.getByLabelText("Demo PIN"), "196");
     await user.click(screen.getByRole("button", { name: "Back to profiles" }));
+    expect(screen.getByRole("button", { name: "Snack Club" })).toHaveFocus();
     await pickProfile(user, "Plot Twist");
-    expect(screen.getByLabelText("Demo PIN")).toHaveValue("");
-    await user.type(screen.getByLabelText("Demo PIN"), "3872");
-    fireEvent(dialog, new Event("cancel", { bubbles: true, cancelable: true }));
-    await openSignIn(user);
-    await pickProfile(user);
     expect(screen.getByLabelText("Demo PIN")).toHaveValue("");
   });
 
   test("profile selection and sign-out survive remounting in the same tab", async () => {
     const user = userEvent.setup();
     const first = renderApp();
-    await openSignIn(user);
     await pickProfile(user, "Plot Twist");
     await enterPin(user);
     first.unmount();
@@ -157,9 +153,8 @@ describe("the local demo sign-in and profiles", () => {
     second.unmount();
     renderApp();
     expect(
-      screen.getByRole("button", { name: "Start the demo" }),
+      screen.getByRole("heading", { name: "Who’s watching?" }),
     ).toBeInTheDocument();
-    await screen.findByRole("region", { name: "Only on NOTFLIX" });
   });
   test("profile switching and sign-out preserve the shared saved list and reviews", async () => {
     const user = userEvent.setup();
@@ -189,25 +184,29 @@ describe("the local demo sign-in and profiles", () => {
     );
   });
   test.each(["not-a-profile", '{"email":"not-a-profile"}'])(
-    "invalid stored profile falls back to the welcome screen: %s",
+    "invalid stored profile falls back to sign-in: %s",
     async (value) => {
       sessionStorage.setItem(DEMO_PROFILE_KEY, value);
       renderApp();
       expect(
-        screen.getByRole("button", { name: "Start the demo" }),
+        screen.getByRole("heading", { name: "Who’s watching?" }),
       ).toBeInTheDocument();
       expect(sessionStorage.getItem(DEMO_PROFILE_KEY)).toBeNull();
-      await screen.findByRole("region", { name: "Only on NOTFLIX" });
     },
   );
-  test("unavailable session storage keeps the profile flow usable for the visit", async () => {
+  test("unavailable session storage keeps the opening and profile usable for the visit", async () => {
     const user = userEvent.setup();
     vi.spyOn(window, "sessionStorage", "get").mockImplementation(() => {
       throw new DOMException("Blocked", "SecurityError");
     });
-    renderApp();
-    await openSignIn(user);
-    expect(screen.getByRole("dialog")).toHaveTextContent("only for this visit");
+    vi.useFakeTimers();
+    try {
+      await act(async () => renderApp());
+      await act(async () => vi.advanceTimersByTimeAsync(INTRO_DURATION));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("only for this visit");
     await pickProfile(user);
     await enterPin(user);
     expect(
@@ -217,6 +216,12 @@ describe("the local demo sign-in and profiles", () => {
       screen.getByRole("button", { name: "Profile: Snack Club" }),
     );
     expect(screen.getByText(/only for this visit/)).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Sign out", exact: true }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "Who’s watching?" }),
+    ).toBeInTheDocument();
   });
   test("home rows save through the shared library and show links reach the filtered catalog", async () => {
     const user = userEvent.setup();
@@ -240,19 +245,20 @@ describe("the local demo sign-in and profiles", () => {
     expect(screen.getByRole("combobox", { name: "Type" })).toHaveValue("show");
     expect(screen.getAllByRole("article")).toHaveLength(4);
   });
-  test("home collection errors keep the welcome screen usable and Retry restores rows", async () => {
+  test("home collection errors keep the featured screen visible and Retry restores rows", async () => {
     const user = userEvent.setup();
     fetch.mockRejectedValueOnce(new TypeError("Offline"));
+    sessionStorage.setItem(DEMO_PROFILE_KEY, "snack-club");
     renderApp();
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "could not load",
     );
     expect(
-      screen.getByRole("button", { name: "Start the demo" }),
+      screen.getByRole("heading", { name: "No Weigh Home" }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Retry" }));
     expect(
-      await screen.findByRole("region", { name: "Only on NOTFLIX" }),
+      await screen.findByRole("region", { name: "Your next bad decision" }),
     ).toBeInTheDocument();
   });
   test("opening details from a home row scrolls the new page to its start", async () => {
@@ -280,41 +286,55 @@ describe("the local demo sign-in and profiles", () => {
 });
 
 describe("the NOTFLIX opening", () => {
-  test("can be skipped and does not replay after remounting in the tab", async () => {
-    const user = userEvent.setup();
-    sessionStorage.removeItem(INTRO_SEEN_KEY);
-    const first = renderApp();
-    const intro = screen.getByRole("dialog", {
-      name: "NOTFLIX opening animation",
-    });
-    await user.click(within(intro).getByRole("button", { name: "Skip intro" }));
-    expect(intro).not.toBeInTheDocument();
-    first.unmount();
-    renderApp();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    await screen.findByRole("region", { name: "Only on NOTFLIX" });
-  });
+  test.each(["/", "/sign-in"])(
+    "runs once before sign-in on a fresh visit to %s",
+    async (route) => {
+      sessionStorage.removeItem(INTRO_SEEN_KEY);
+      vi.useFakeTimers();
+      try {
+        const first = await act(async () => renderApp(route));
+        const opening = screen.getByRole("main", { name: "NOTFLIX opening" });
+        expect(screen.getByRole("status")).toHaveTextContent(
+          "opening is playing",
+        );
+        expect(screen.queryByRole("button")).not.toBeInTheDocument();
+        expect(screen.queryByRole("link")).not.toBeInTheDocument();
+        fireEvent.keyDown(opening, { key: "Escape" });
+        await act(async () => vi.advanceTimersByTimeAsync(INTRO_DURATION - 1));
+        expect(opening).toBeInTheDocument();
+        expect(
+          screen.queryByRole("heading", { name: "Who’s watching?" }),
+        ).not.toBeInTheDocument();
 
-  test("clears automatically when its run time ends", async () => {
+        await act(async () => vi.advanceTimersByTimeAsync(1));
+        expect(
+          screen.getByRole("heading", { name: "Who’s watching?" }),
+        ).toHaveFocus();
+        expect(sessionStorage.getItem(INTRO_SEEN_KEY)).toBe("1");
+        first.unmount();
+        await act(async () => renderApp(route));
+        expect(
+          screen.queryByRole("main", { name: "NOTFLIX opening" }),
+        ).not.toBeInTheDocument();
+        expect(
+          screen.getByRole("heading", { name: "Who’s watching?" }),
+        ).toBeInTheDocument();
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
+
+  test("leaving the opening early clears its timer without recording completion", async () => {
     sessionStorage.removeItem(INTRO_SEEN_KEY);
     vi.useFakeTimers();
     try {
-      await act(async () => renderApp());
-      expect(
-        screen.getByRole("dialog", { name: "NOTFLIX opening animation" }),
-      ).toBeInTheDocument();
-      await act(async () => vi.advanceTimersByTimeAsync(2200));
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      const entry = await act(async () => renderApp("/sign-in"));
+      entry.unmount();
+      await act(async () => vi.advanceTimersByTimeAsync(INTRO_DURATION));
+      expect(sessionStorage.getItem(INTRO_SEEN_KEY)).toBeNull();
     } finally {
       vi.useRealTimers();
     }
-  });
-
-  test("respects the browser’s reduced-motion preference", async () => {
-    sessionStorage.removeItem(INTRO_SEEN_KEY);
-    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
-    renderApp();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    await screen.findByRole("region", { name: "Only on NOTFLIX" });
   });
 });

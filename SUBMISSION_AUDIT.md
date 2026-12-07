@@ -82,3 +82,11 @@ Source requirements: Day 20: Capstone Documentation, supplied in chat, https://m
 - R14: written drafts, approval of contribution wording, and a working visual redesign are not marked as a completed live code explanation. Five requested learning-answer drafts are in private notes, awaiting review.
 
 Privacy/behavior boundary: this is a fictional catalog and local profile demo. Only a predefined profile ID is stored in sessionStorage; email/password input is discarded, no authentication request is made, and My List/reviews are shared across those demo profiles. These behaviors are visible in the UI and verified in tests. The sign-out action preserves saved movies/reviews.
+
+## December 7 cinematic opening recheck
+
+- R1/R2. The Home component handles the signed-in home and `/sign-in` with the optional route segment. Browse, MovieDetails, MyList, and NotFound remain separate page components. The normal shared layout uses Outlet, navigation, and footer. Sign-in uses the same Outlet full-screen.
+- R3/R4/R7/R9. OpeningIntro renders the CSS 3D scene and owns a timed effect with cleanup. DemoAccess controls the selected profile, PIN, validation, and focus. The catalog and review form keep their own existing behavior.
+- R5/R6/R8/R10. The shared library, derived data, JSON catalog, watchlist, reviews, and filters remain covered by the existing tests.
+- R11–R13. All 116 tests and the production build pass. Codex verified the timed entry, Escape behavior, PIN validation and success, saved profile refresh, phone layout, and guest navigation. The README checklist and screenshots reflect the new flow.
+- R14. The student’s walkthrough and live code explanation remain part of demo preparation.

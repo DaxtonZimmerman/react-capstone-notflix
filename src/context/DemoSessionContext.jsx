@@ -1,5 +1,6 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 
+export const INTRO_SEEN_KEY = "notflix-cinema-opening-seen";
 export const DEMO_PROFILE_KEY = "notflix-demo-profile";
 export const DEMO_PROFILES = [
   { id: "snack-club", name: "Snack Club", color: "red" },
@@ -17,9 +18,17 @@ function readProfile() {
   }
 }
 
+function hasSeenOpening() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function DemoSessionProvider({ children }) {
+  const [openingSeen, setOpeningSeen] = useState(hasSeenOpening);
   const [profile, setProfile] = useState(readProfile);
-  const [signInOpen, setSignInOpen] = useState(false);
   const [sessionWarning, setSessionWarning] = useState("");
   useEffect(() => {
     try {
@@ -30,26 +39,32 @@ export function DemoSessionProvider({ children }) {
     }
   }, [profile]);
 
+  const finishOpening = useCallback(() => {
+    setOpeningSeen(true);
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    } catch {
+      // The current app session still remembers that the opening finished.
+    }
+  }, []);
+
   function chooseProfile(id) {
     const next = DEMO_PROFILES.find((item) => item.id === id);
     if (!next) return;
     setProfile(next);
-    setSignInOpen(false);
   }
   function signOut() {
     setProfile(null);
-    setSignInOpen(false);
   }
   return (
     <DemoSessionContext.Provider
       value={{
         profile,
-        signInOpen,
+        openingSeen,
+        finishOpening,
         sessionWarning,
         chooseProfile,
         signOut,
-        openSignIn: () => setSignInOpen(true),
-        closeScreen: () => setSignInOpen(false),
       }}
     >
       {children}

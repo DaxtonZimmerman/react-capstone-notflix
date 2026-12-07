@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "December 7 opening and demo PIN verified. 116 tests pass. Personal learning review and demo rehearsal remain.",
+  "status": "December 7 cinematic opening and full-screen demo entry verified. 116 tests pass. Personal learning review and demo rehearsal remain.",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -246,6 +246,22 @@
       "whatILearned": null,
       "learningNote": "Codex documented the implementation in local study notes. A student learning answer for this checkpoint is pending.",
       "implementationCorrectionExample": null
+    },
+    {
+      "date": "2026-12-07",
+      "tool": "Codex",
+      "prompt": [
+        "i want the intro into the sign in sheet thing, like a new page, just like netflix, and i want the intro longer, like netflix, really ocol, and also 3d, check my videos sheets and stuff for knowledge, and then lets make it so you cant skip it",
+        "make it just like netflix"
+      ],
+      "purpose": "Extend the NOTFLIX opening into a continuous 3D animation and replace the sign-in dialog with a full-screen page.",
+      "aiProduced": "Codex reviewed the public Netflix ident description, the Facts Worth a Look Editing Playbook and upload sheet, and frames from the railway ballast Short. Codex implemented the CSS 3D scene, timed transition, full-page React Router entry, PIN and keyboard behavior, tests, screenshots, and updates to submission documentation.",
+      "kept": "Daxton specified a longer 3D opening that plays through and hands off to the profile and four-digit PIN flow. The existing demo profiles, avatar menu, guest catalog, My List, and reviews remain available.",
+      "changed": "The previous welcome screen and modal were replaced by a full-screen sign-in at /sign-in. CSS positions six faces per solid and moves the same N into the sign-in composition. The profile picker appears after 6.2 seconds. A finished opening is remembered for the tab. Reduced motion shows a still frame for the same time.",
+      "rejected": "Copying Netflix’s proprietary ident or sign-in interface. The new sequence uses original NOTFLIX art, motion, and page styling.",
+      "verification": "116 tests passed in eight files and Vite built the app. Browser checks confirmed no skip controls during the opening, Escape leaving playback running, the timed profile screen, three-digit validation, valid 0000 sign-in and refresh, phone-width layout and back focus, and guest Browse. No browser errors were captured in these flows.",
+      "whatILearned": null,
+      "learningNote": "Codex added a walkthrough to the private study notes. A student explanation for this checkpoint is pending."
     }
   ],
   "logReview": {

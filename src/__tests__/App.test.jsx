@@ -3,9 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import App from "../App";
+import { DEMO_PROFILE_KEY } from "../context/DemoSessionContext";
 import movies from "../../public/data/movies.json";
 
 beforeEach(() => {
+  sessionStorage.setItem(DEMO_PROFILE_KEY, "snack-club");
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
@@ -26,19 +28,16 @@ function renderApp(route = "/") {
 }
 
 describe("the NOTFLIX routing scaffold", () => {
-  test("renders the welcome screen and original catalog", async () => {
+  test("renders the signed-in home and original catalog", async () => {
     renderApp();
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Your next bad.*decision starts here/i,
+        name: "No Weigh Home",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Start the demo" }),
-    ).toBeInTheDocument();
     const originals = await screen.findByRole("region", {
-      name: "Only on NOTFLIX",
+      name: "Your next bad decision",
     });
     expect(
       within(originals).getByAltText("No Weigh Home parody poster"),
@@ -115,7 +114,7 @@ describe("the NOTFLIX routing scaffold", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /Your next bad.*decision starts here/i,
+        name: "No Weigh Home",
       }),
     ).toBeInTheDocument();
   });

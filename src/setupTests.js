@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
-import { INTRO_SEEN_KEY } from "./components/OpeningIntro";
+import { INTRO_SEEN_KEY } from "./context/DemoSessionContext";
 
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});

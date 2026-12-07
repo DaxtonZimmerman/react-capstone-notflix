@@ -6,9 +6,9 @@ Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZi
 
 ## Current progress
 
-**December 7, 2026 update.** NOTFLIX opens with a short projector-style N animation. The welcome screen leads to a profile picker and four-digit demo PIN, and the header avatar opens a menu for switching profiles. All **116 tests in 8 files** and the production build pass.
+**December 7, 2026 update.** A 6.2-second 3D N opening flows into the full-screen profile picker at `/sign-in`. Choose a profile and use a four-digit demo PIN, or browse as a guest. All **116 tests in 8 files** and the production build pass.
 
-The app keeps five route/page components; sign-in and profiles are dialogs rather than extra routes. Technical requirements R1–R13 remain covered. Remaining learning-answer drafts and the full code-ownership/demo rehearsal still need student review. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md).
+The Home page component handles both `/` and `/sign-in` through an optional React Router route segment. The app still has five page components, including the dynamic movie details route and Not Found. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for the course requirements and remaining demo preparation.
 
 ## Features
 
@@ -18,7 +18,7 @@ Built so far:
 - A shared layout with navigation, footer, and Outlet.
 - Local state for the mobile menu.
 - A reusable PageIntro component with props.
-- Original artwork reused in a responsive poster-wall welcome screen and featured home hero.
+- Original artwork reused in the featured home hero and catalog.
 - The original 28-title JSON catalog and matching poster/banner assets.
 - A reusable MovieGrid, MovieCard, StatusMessage, and useCatalog hook.
 - Real loading/error/Retry states, catalog validation, request cleanup, and a poster fallback.
@@ -29,7 +29,7 @@ Built so far:
 - Controlled rating/review form with accessible validation, a character counter, editable saved reviews, and browser-only confirmation.
 - Personal ratings on cards and review persistence independent of My List membership.
 - Streaming-style navigation, numbered horizontal movie rows, keyboard controls, and shared save buttons on home rows.
-- A skippable NOTFLIX opening with a reduced-motion setting.
+- An original 3D NOTFLIX opening that plays through automatically, with a static view for reduced motion.
 - A four-digit demo PIN, illustrated profile avatars, same-tab profile persistence, switching and sign-out.
 - 116 automated tests covering routing, loading, search, details, shared state, reviews, persistence and the demo flow.
 
@@ -51,11 +51,11 @@ The storage key is `notflix-capstone-library-v1`, separate from the original sit
 
 ## Trying the demo sign-in
 
-On the first visit to Home in a tab, the NOTFLIX N animation runs for about two seconds. **Skip intro** or Escape opens the welcome screen early. The browser’s reduced-motion preference opens it directly.
+The first signed-out visit to Home opens `/sign-in` and runs the 6.2-second 3D N sequence. The timer reveals the profile picker after the animation, even if you press Escape. Reduced motion holds a still frame for the same duration. The same tab remembers one completed opening.
 
-Select **Start the demo** or **Sign in**, choose a profile, then enter any four digits such as `0000` or `8046`. Press Enter or select **Continue**. Use the top-right avatar to switch between profiles or sign out.
+Choose a profile, then enter any four digits such as `0000` or `8046`. Press Enter or select **Continue**. Use the top-right avatar to switch profiles or sign out. Choose **Browse as guest** to explore without a demo profile. Direct catalog and movie links also work as a guest.
 
-The PIN is temporary form input. Only the predefined profile ID and intro-seen flag are saved in sessionStorage. My List and reviews use their own browser library, shared across the demo profiles. Browse and movie details are accessible from the welcome screen.
+The PIN stays in the form. The tab saves only the predefined profile ID and the opening completion flag in sessionStorage. My List and reviews use localStorage and remain shared across demo profiles in the same browser.
 
 ## Setup
 
@@ -81,7 +81,7 @@ npm test
 
 `npm test` runs the complete suite once and exits. Use `npm run test:watch` to rerun tests while editing, and `npm run format:check` to check formatting.
 
-Eight app tests cover the welcome screen, original catalog and routing scaffold. Twelve catalog tests cover request loading, all 28 titles and metadata, poster paths, card links, network failure/Retry, HTTP failure, invalid JSON/data, duplicate IDs, an empty collection, a missing poster, and aborting a request on unmount. App is wrapped in MemoryRouter during tests; BrowserRouter lives in main.jsx.
+Eight app tests cover the featured home, original catalog and shared routing. Twelve catalog tests cover request loading, all 28 titles and metadata, poster paths, card links, network failure/Retry, HTTP failure, invalid JSON/data, duplicate IDs, an empty collection, a missing poster, and aborting a request on unmount. App is wrapped in MemoryRouter during tests; BrowserRouter lives in main.jsx.
 
 Twelve search/filter cases cover a controlled query with case/whitespace normalization, title-only matching, rejection of description/genre-only matches, partial title matches, genre filtering, switching movie/show type, combined filters, empty-result recovery, clearing all inputs, direct type query links, and unsupported query fallback. The tests also verify that filtering does not refetch the catalog.
 
@@ -91,20 +91,18 @@ Twenty-two reducer cases verify immutable add/remove/review actions, editing wit
 
 Nineteen review cases cover blank/missing/whitespace input, successful trimmed saves, the 300-character boundary and oversized input, editing, separate movie reviews, card ratings, direct slug changes resetting drafts, remount persistence, preservation of My List/reviews on removal, old saved-list compatibility, damaged review containers/entries, salvaging reviews from a damaged list, blocked/full storage, and protecting reviews during catalog loading/failure with Retry.
 
-Twenty demo and session cases cover exact-length PIN validation, leading zeroes, discarding the PIN, keyboard focus, profile switching and persistence, blocked storage, shared-library preservation, home rows, and intro timing, dismissal and reduced motion.
+Twenty demo and session cases cover exact-length PIN validation, leading zeroes, discarding the PIN, keyboard focus, profile switching and persistence, blocked storage, shared-library preservation, home rows, and opening timing, timer cleanup, and the full-page handoff.
 
 ## Screenshots
 
-Actual December 7 production-build captures at desktop 1440px and mobile 375px. The displayed reviews are labeled demo data entered through the UI. Existing fictional artwork is reused; the screenshots are not generated mockups.
+Actual December 7 production-build captures at desktop 1280px or 1440px and mobile 375px. The displayed reviews are labeled demo data entered through the UI. Existing fictional artwork is reused; the screenshots are not generated mockups.
 
-### Opening, welcome and sign-in
+### Opening and sign-in
 
-![NOTFLIX N under a projector beam during the opening animation](docs/screenshots/opening-desktop.jpg)
-
-![NOTFLIX poster-wall welcome screen](docs/screenshots/welcome-desktop.jpg)
+![The 3D NOTFLIX N during its close-up reveal](docs/screenshots/opening-desktop.jpg)
 
 <img src="docs/screenshots/signin-desktop.jpg" alt="Four-digit demo PIN for the selected profile" width="700" />
-<img src="docs/screenshots/profiles-desktop.jpg" alt="Three sample profiles in the Who’s watching dialog" width="700" />
+<img src="docs/screenshots/profiles-desktop.jpg" alt="Three sample profiles on the full-screen sign-in page" width="700" />
 
 ### Featured home and catalog
 
@@ -120,7 +118,7 @@ Actual December 7 production-build captures at desktop 1440px and mobile 375px. 
 
 <img src="docs/screenshots/pin-mobile.jpg" alt="Four-digit demo PIN on a phone-width screen" width="280" />
 
-<img src="docs/screenshots/welcome-mobile.jpg" alt="Welcome screen at phone width" width="280" />
+<img src="docs/screenshots/profiles-mobile.jpg" alt="Profile picker at phone width" width="280" />
 <img src="docs/screenshots/my-list-mobile.jpg" alt="Saved titles with their personal ratings at phone width" width="280" />
 <img src="docs/screenshots/review-mobile.jpg" alt="Editable personal review at phone width" width="280" />
 
@@ -156,9 +154,9 @@ The original core audit below was run December 6, 2026 against the built app usi
 
 Failure paths were also verified by automated tests: pending catalog loading, request/HTTP/JSON errors with Retry, empty data, poster failure, request cleanup, malformed stored data, blocked storage reads, and failed writes. These were not manually injected in the live browser during this audit. A deployed-host deep-link check is not applicable because no live deployment exists; screenshots satisfy R13’s screenshots-or-live-link option. A future static host must support BrowserRouter fallback and the correct Vite base path.
 
-### December 7 redesign verification
+### December 7 initial redesign verification
 
-Repeated against the production preview after the redesign:
+Historical checks against the production preview before the cinematic sign-in update.
 
 | Check                                                                             | Actual result                                                                                            |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -175,9 +173,16 @@ Repeated against the production preview after the redesign:
 
 The new demo storage-failure cases are automated. Physical-device testing and live-host deployment have not been performed.
 
-### Opening and PIN verification
+### Cinematic opening and sign-in verification
 
-The production preview showed the intro from a fresh tab, its automatic finish, the Skip intro control and same-tab refresh behavior. I verified the PIN dialog and menu at 1440px and 375px, submitted `0000` and `8046`, checked validation on a three-digit entry, and confirmed that the selected profile survives refresh. Escape closes the avatar menu and returns focus to its button. The checked flows produced no captured browser errors.
+| Check                           | Actual result                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Open Home in a fresh tab        | The 3D opening starts at `/sign-in` and the full-screen picker follows after about 6.2 seconds.                          |
+| Press Escape during the opening | The animation keeps playing and entry controls appear after it finishes.                                                 |
+| Sign in at desktop width        | A three-digit PIN shows validation. Enter accepts `0000` and opens featured Home.                                        |
+| Refresh after sign-in           | The profile and featured Home return.                                                                                    |
+| Open sign-in at 375px           | The picker fits the page. PIN entry is readable, Back to profiles restores focus, and Browse as guest opens the catalog. |
+| Check logs and run final checks | No browser errors captured in tested flows. 116 automated tests and the production build pass.                           |
 
 ## AI use statement and sources
 

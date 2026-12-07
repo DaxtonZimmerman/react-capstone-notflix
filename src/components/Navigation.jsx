@@ -11,8 +11,7 @@ export default function Navigation() {
   const [profileOpen, setProfileOpen] = useState(false);
   const menu = useRef(null);
   const profileButton = useRef(null);
-  const { profile, openSignIn, chooseProfile, signOut, sessionWarning } =
-    useDemoSession();
+  const { profile, chooseProfile, signOut, sessionWarning } = useDemoSession();
   const navigate = useNavigate();
   const { savedIds } = useLibrary();
   const savedCount = savedIds.length;
@@ -133,7 +132,7 @@ export default function Navigation() {
                   onClick={() => {
                     closeMenu();
                     signOut();
-                    navigate("/");
+                    navigate("/sign-in", { replace: true });
                   }}
                 >
                   Sign out
@@ -143,16 +142,13 @@ export default function Navigation() {
             )}
           </div>
         ) : (
-          <button
-            type="button"
+          <Link
             className="button button-red signin-button"
-            onClick={() => {
-              closeMenu();
-              openSignIn();
-            }}
+            to="/sign-in"
+            onClick={closeMenu}
           >
             Sign in
-          </button>
+          </Link>
         )}
       </div>
     </header>
