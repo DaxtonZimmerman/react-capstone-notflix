@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Checkpoint 1 routing scaffold built and verified; core catalog and stretch features are unfinished",
+  "status": "Checkpoint 2 catalog/cards built and verified; search, actual details, shared library, and reviews remain unfinished",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -40,6 +40,24 @@
       "learningNote": "LEARNING_NOTES.md explains Route, Outlet, useParams, useState, and the navigation test. Daxton has not yet supplied his own learning summary or confirmed his understanding in this log.",
       "implementationCorrectionExample": null,
       "correctionNote": "A genuine correction or improvement to AI-produced code still needs to be documented. Do not invent one from routine setup or claim it was student-authored."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": [
+        "ok lets start on that",
+        "also make sure everything you're teaching me isnt in the github"
+      ],
+      "purpose": "Add the original structured catalog and poster cards as one feature checkpoint, and keep personal study notes outside the repository while retaining required AI documentation.",
+      "aiProduced": "Converted the existing original catalog to JSON; copied existing matching artwork; wrote useCatalog, MovieCard, MovieGrid, StatusMessage, Browse rendering, responsive styles, and 12 catalog tests. No new movie artwork was generated. Updated project documentation.",
+      "kept": "Original catalog titles/descriptions/metadata and artwork were retained. The generated catalog components and tests are retained for review; this does not certify student understanding.",
+      "changed": "The home banner now shares the organized banner asset path. Browse is a real catalog rather than a placeholder. The current personal learning-notes file was moved outside the repository; historical commits were not rewritten and the required AI log remains accurate.",
+      "rejected": "Removing required AI disclosure, claiming unaided authorship, or treating the catalog checkpoint as completion of the whole app.",
+      "verification": "Before feature commit: all 20 tests passed (8 scaffold plus 12 catalog cases), the production build passed, and formatting was checked. Catalog tests cover pending loading, all original titles, card links, Retry recovery, HTTP failure, invalid JSON, wrong data shape, incomplete entries, duplicate IDs, empty data, poster fallback, and abort on unmount. Browser verified 28 cards, loaded visible posters, two-column narrow/four-column wide grids with no horizontal page overflow at measured CSS widths 341px/1309px, The Breadfather route, and no captured console errors. All copied artwork was checked against its original bytes.",
+      "whatILearned": null,
+      "learningNote": "Personal explanations are delivered in chat and local study notes. Daxton has not yet provided a personal learning summary for this checkpoint.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The course-required genuine correction or improvement to AI-produced code is still pending; no student-authored correction is claimed."
     }
   ]
 }

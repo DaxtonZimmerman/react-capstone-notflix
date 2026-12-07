@@ -5,7 +5,7 @@ export default function Home() {
     <section className="hero" aria-labelledby="hero-title">
       <img
         className="hero-image"
-        src="/images/no-weigh-home.jpg"
+        src={`${import.meta.env.BASE_URL}images/banners/no-weigh-home.jpg`}
         alt="An unprepared rooftop hero with a pizza and a questionable escape plan"
         fetchPriority="high"
       />

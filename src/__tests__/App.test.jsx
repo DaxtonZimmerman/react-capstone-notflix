@@ -1,8 +1,21 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import App from "../App";
+import movies from "../../public/data/movies.json";
+
+beforeEach(() => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => movies,
+    }),
+  );
+});
+
+afterEach(() => vi.unstubAllGlobals());
 
 function renderApp(route = "/") {
   return render(
@@ -21,7 +34,7 @@ describe("the NOTFLIX routing scaffold", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("img")).toHaveAttribute(
       "src",
-      "/images/no-weigh-home.jpg",
+      "/images/banners/no-weigh-home.jpg",
     );
   });
 

@@ -218,6 +218,129 @@ main {
   margin-top: 12px;
 }
 
+.browse-page .page-intro {
+  padding-bottom: 20px;
+}
+
+.catalog-section {
+  padding: 0 clamp(20px, 4vw, 60px) 80px;
+}
+
+.catalog-count {
+  margin: 0 0 24px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 18px;
+}
+
+.movie-card {
+  min-width: 0;
+}
+
+.movie-link {
+  display: block;
+  border-radius: 6px;
+}
+
+.movie-poster,
+.poster-placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  background: #181818;
+  object-fit: cover;
+}
+
+.movie-link:hover .movie-poster {
+  outline: 2px solid #e50914;
+  outline-offset: 3px;
+}
+
+.movie-card h2 {
+  margin: 14px 0 7px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.movie-meta {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.poster-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  border: 1px solid #ffffff33;
+}
+
+.poster-placeholder span {
+  color: #e50914;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.poster-placeholder strong {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.status-message {
+  padding: 28px;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+.status-message p {
+  margin: 0;
+}
+
+.status-message .button {
+  margin-top: 16px;
+}
+
+.button-secondary {
+  border: 1px solid #ffffff33;
+  color: #fff;
+  background: #ffffff1a;
+}
+
+.button-secondary:hover {
+  background: #ffffff33;
+}
+
+@media (min-width: 640px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .movie-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
 .site-footer {
   padding: 32px clamp(20px, 4vw, 60px);
   border-top: 1px solid #ffffff1a;

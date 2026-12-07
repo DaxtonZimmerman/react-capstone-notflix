@@ -195,11 +195,11 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: original source inspected, Day 20 checked, scope/routes/state/tests mapped, and the initial React scaffold built in this folder. Five routes, the shared layout, mobile menu, and original hero are present. Eight scaffold tests and the production build passed. Browser checks covered the menu, direct details route/refresh, unknown-page recovery, keyboard controls, and narrow/wide layouts. The verified scaffold was committed on feature/routing, merged into main, and pushed to [react-capstone-notflix](https://github.com/DaxtonZimmerman/react-capstone-notflix). See README for the current checklist and LEARNING_NOTES.md for key-line explanations.
+Completed December 6: the routing scaffold, original home hero, catalog JSON, useCatalog hook, MovieGrid, MovieCard, and StatusMessage are implemented. Browse renders all 28 original titles. Loading, error/Retry, malformed data, empty collection, missing poster, and request cleanup behaviors are covered by tests. All 20 current tests and the production build passed before committing. Browser checks verified the populated catalog, poster loading, responsive grid without page overflow at measured widths 341px/1309px, and a card's matching dynamic route. Required project documentation and the AI use log remain in the repository.
 
-Browse, MovieDetails, and MyList remain placeholders. Catalog/search, meaningful Context/reducer state, persistence, reviews, unknown-title validation, and the final reflection/demo are unfinished. The eight initial tests are not a claim that all final testing categories are complete. There is no live deployment.
+MovieDetails and MyList remain placeholders. Search/filter controls, home poster rows, meaningful Context/reducer state, persistence, reviews, unknown-title validation, and final reflection/demo are unfinished. The current tests do not yet cover the unbuilt reducer/form features. There is no live deployment.
 
-**Next task:** Review the route → layout → Outlet connection and useParams, then load the original catalog and build the first MovieCard with tests. Move forward in small verified steps.
+**Next task:** Add catalog search and filters as a separate tested piece, followed by actual movie details lookup.
 
 ## References
 
