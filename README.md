@@ -6,11 +6,9 @@ Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZi
 
 ## Current progress
 
-**Checkpoint 6: Personal ratings and reviews.** Movie details now includes a controlled 1–5 rating and a review of up to 300 characters. Missing ratings and blank reviews show visible field errors. Save review stores one editable review per movie, confirms saving, and displays the saved review on details plus a personal rating on its card. Labels explain that reviews belong to this browser and are not public.
+**Final submission audit — December 6, 2026.** The app’s technical requirements R1–R13 and Option B core/stretch features are verified. All 96 automated tests pass, the production build succeeds, and the main flows were checked in the production preview at phone and desktop widths. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for requirement-by-requirement evidence and remaining work.
 
-Browse retains title-only search, combined genre/type filters, reset, and no-results recovery. Type links such as `/browse?type=show` work after refresh; search text and genre remain local to the current visit to Browse.
-
-The core movie flow, persisted My List, and validated reviews are implemented and tested. Final submission preparation remains: finish the personal reflection/learning log, screenshots or a live link, and demo rehearsal. Home poster rows and previews are optional additions. This checkpoint does not claim the student has completed the final ownership review.
+The personal 1–2 paragraph reflection, remaining student learning entries, and a full code-ownership/demo rehearsal are still pending. Daxton supplied his explanation of slugs; this does not verify understanding of every feature. Do not treat this audit as a completed submission or presentation. Home poster rows and previews are optional and are not needed for the stated requirements.
 
 ## Features
 
@@ -82,49 +80,64 @@ Twenty-two reducer cases verify immutable add/remove/review actions, editing wit
 
 Nineteen review cases cover blank/missing/whitespace input, successful trimmed saves, the 300-character boundary and oversized input, editing, separate movie reviews, card ratings, direct slug changes resetting drafts, remount persistence, preservation of My List/reviews on removal, old saved-list compatibility, damaged review containers/entries, salvaging reviews from a damaged list, blocked/full storage, and protecting reviews during catalog loading/failure with Retry.
 
+## Screenshots
+
+Actual production-build captures from December 6, 2026. The review text is explicitly labeled demo data entered through the UI, not a student opinion or a catalog fixture. Desktop captures use a 1440px viewport; mobile captures use 375px. No mockups or generated screenshots are used.
+
+### Home
+
+![NOTFLIX home with the original No Weigh Home artwork](docs/screenshots/home-desktop.jpg)
+
+### Browse
+
+![Search, genre/type filters and the original movie cards](docs/screenshots/browse-desktop.jpg)
+
+### Movie details and personal review
+
+![Selected movie details, My List control and editable personal review](docs/screenshots/details-review-desktop.jpg)
+
+### Mobile views
+
+<img src="docs/screenshots/my-list-mobile.jpg" alt="My List on a phone with a personal rating and removal button" width="300" />
+<img src="docs/screenshots/review-mobile.jpg" alt="Editable personal review form on a phone" width="300" />
+
 ## Manual test checklist
 
-Checkpoint checks actually run on December 6, 2026 in the in-app browser:
+Final audit checks run December 6, 2026 against the built app using `npm run preview -- --port 4179 --strictPort` in the in-app browser. These are checks performed by Codex, not a claim that the student personally completed the checklist.
 
-| Feature                        | Steps                                                                            | Expected result                                                | Result                                            |
-| ------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------- |
-| Mobile navigation              | Open menu, select My List                                                        | My List heading appears and menu closes                        | Pass                                              |
-| Direct route and refresh       | Open `/movies/hallway-nine`, then refresh                                        | Matching show content and banner remain visible                | Pass at 375px                                     |
-| Unknown page                   | Visit `/does-not-exist`, then use Back to home                                   | Not Found appears; home link returns to the banner             | Pass                                              |
-| Keyboard controls              | Tab from a fresh page; activate menu with Enter twice                            | Skip link receives focus; menu opens and closes                | Pass                                              |
-| Home layout and image          | Check narrow/wide views and image loading                                        | Banner loads; page width matches viewport width                | Pass at measured CSS widths 341px and 1309px      |
-| Console                        | Exercise the scaffold routes and read error logs                                 | No app errors                                                  | Pass; no errors captured                          |
-| Production build               | Run `npm run build`                                                              | Build succeeds                                                 | Pass                                              |
-| Browse catalog                 | Open Browse at narrow and wide widths                                            | 28 cards render, original posters load, no horizontal overflow | Pass at measured CSS widths 341px and 1309px      |
-| Back to Browse                 | Activate the details-page back link with Enter                                   | Working catalog returns with all 28 titles                     | Pass                                              |
-| Search and combined filters    | Search bread, select Comedy and Shows                                            | Only Breaking Bread remains; count is 1 of 28                  | Pass at 1440px                                    |
-| Empty results and reset        | Change genre to Action, then Clear filters                                       | Empty message appears; reset restores all inputs and 28 cards  | Pass                                              |
-| Title-only search              | Search bat, then fatm                                                            | bat has no title matches; fatm finds Fatman Begins             | Pass; browser checked                             |
-| Direct type link               | Open and refresh `/browse?type=show`                                             | Shows remains selected and four shows appear                   | Pass                                              |
-| Review validation              | Submit blank fields, then a rating with whitespace-only text; submit valid text  | Field errors appear; valid review saves with confirmation      | Pass                                              |
-| My List across pages           | Save No Weigh Home on Browse; open details and My List                           | Saved state and header count agree                             | Pass                                              |
-| My List persistence            | Refresh saved page, remove using Enter, refresh again                            | Addition survives; removal stays removed                       | Pass at 375px                                     |
-| Details saving/removal         | Add The Breadfather on details; open mobile My List; remove it                   | Correct title is saved/removed and count updates               | Pass                                              |
-| Empty-list recovery            | Remove last title, use Browse titles                                             | Helpful empty state and working catalog link                   | Pass                                              |
-| My List layout and console     | Check phone and desktop views and captured errors                                | No horizontal overflow or app console errors                   | Pass at measured widths 375px/1440px              |
-| Storage failure                | Automated blocked-read/write and malformed-data cases                            | App stays usable and displays a warning                        | Automated pass; manual failure simulation pending |
-| Review persistence and editing | Save a review, edit rating/text, reload details                                  | Latest rating/text restore and form is prefilled               | Pass                                              |
-| Review / My List separation    | Save a reviewed title, inspect its My List card, remove title, return to details | Card shows personal rating; removal preserves review           | Pass                                              |
-| Different movie review         | Open The Breadfather after reviewing No Weigh Home                               | New form is empty; no draft or rating leaks                    | Pass                                              |
-| Review layout / console        | Inspect form at 375px and 1440px; read error logs                                | No horizontal overflow or captured app errors                  | Pass                                              |
-| Unknown title slug             | Open `/movies/not-a-real-movie`                                                  | Movie not found appears with a usable Browse link              | Pass                                              |
+| Feature                  | Steps                                                        | Expected result                                  | Result                        |
+| ------------------------ | ------------------------------------------------------------ | ------------------------------------------------ | ----------------------------- |
+| Home and navigation      | Open home; activate Browse titles                            | Original hero loads; Browse appears              | Pass                          |
+| Catalog and artwork      | Open Browse on desktop                                       | 28 cards; visible posters load                   | Pass                          |
+| Combined filters         | Search bread; choose Comedy and Shows                        | Breaking Bread only; 1 of 28                     | Pass                          |
+| Empty results and reset  | Change genre to Action; clear filters                        | Helpful empty state; full catalog restored       | Pass                          |
+| Title-only regression    | Search bat, then fatm                                        | No bat match; Fatman Begins matches fatm         | Pass                          |
+| Dynamic details          | Open No Weigh Home and The Breadfather                       | Matching title, banner, metadata and description | Pass                          |
+| My List across pages     | Save on Browse; open details and My List                     | Saved state and header count agree               | Pass                          |
+| Saved-list refresh       | Reload My List after saving                                  | Saved card and personal rating restore           | Pass                          |
+| Review validation        | Submit blank; then rating plus whitespace text               | Visible errors; invalid input is not saved       | Pass                          |
+| Review save/edit         | Save demo text; edit rating/text; activate Save with Enter   | Confirmation and updated saved review            | Pass                          |
+| Review refresh           | Reload details after editing                                 | Edited text and rating prefill form              | Pass                          |
+| Review independence      | Open another movie                                           | Previous movie’s review does not leak            | Pass                          |
+| Remove saved title       | Remove with Enter; refresh; reopen its details               | Empty list stays empty; review remains saved     | Pass                          |
+| Empty-list recovery      | Use Browse titles from empty My List                         | Working catalog returns                          | Pass                          |
+| Mobile navigation        | Open menu; choose Browse                                     | Browse appears; menu closes                      | Pass at 375px                 |
+| Direct route and refresh | Open and reload /movies/hallway-nine                         | Matching show and banner remain visible          | Pass at 375px                 |
+| Direct type link         | Open and reload /browse?type=show                            | Shows remains selected; four cards               | Pass at 375px                 |
+| Unknown movie            | Open /movies/not-a-real-movie; use Back to Browse with Enter | Movie not found; recovery link works             | Pass                          |
+| Unknown page             | Open /does-not-exist; use Back to home                       | Page not found; home returns                     | Pass                          |
+| Keyboard focus           | Reload home; press Tab                                       | Visible skip link receives focus                 | Pass                          |
+| Responsive layout        | Inspect home/catalog/details/form/list at tested widths      | Readable controls; no horizontal page overflow   | Pass at measured 375px/1440px |
+| Console                  | Read error logs after the above flows                        | No app errors captured                           | Pass                          |
+| Tests and build          | Run npm test and npm run build                               | All tests and build succeed                      | Pass: 96 tests / 7 files      |
 
-The My List browser checks were completed after browser access was restored and the local preview restarted. They cover normal saving/removal/persistence, mobile navigation, keyboard removal, empty-state recovery, and layout. Storage failure scenarios were verified by automated tests rather than simulated in the live browser.
-
-Details checks at 375px and 1440px verified loaded matching banners, readable content, and no horizontal page overflow. Network/error recovery and missing banner data are also covered by automated tests.
-
-Initial checkpoint responsive checks requested 375px and 1440px browser widths and reported CSS widths 341px/1309px. The search checkpoint used actual measured CSS widths 375px/1440px with no horizontal page overflow. Browser checks confirm image loading and responsive behavior; the automated image assertion only checks its source path. Repeat the full final checklist after later features, and verify deep-link refresh on any deployed host.
+Failure paths were also verified by automated tests: pending catalog loading, request/HTTP/JSON errors with Retry, empty data, poster failure, request cleanup, malformed stored data, blocked storage reads, and failed writes. These were not manually injected in the live browser during this audit. A deployed-host deep-link check is not applicable because no live deployment exists; screenshots satisfy R13’s screenshots-or-live-link option. A future static host must support BrowserRouter fallback and the correct Vite base path.
 
 ## AI use statement and sources
 
-Codex assisted with planning and wrote the routing scaffold, catalog/search/filter and details components, Context/reducer library, storage handling, My List controls, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
+Codex assisted with planning and wrote the routing scaffold, catalog/search/filter and details components, Context/reducer library, storage handling, My List controls, personal reviews/validation, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
 
-The [AI use log](AI_USE_LOG.json) records actual assistance and verification. The personal reflection is still pending. A genuine correction example is now recorded: Daxton reported that searching bat returned Dude, Where's My Charger? because its description contains battery. Codex changed the text search to titles only and added regression coverage. The bug was identified by Daxton; the code fix and tests were implemented with Codex assistance.
+The [AI use log](AI_USE_LOG.json) records assistance and verification. Earlier user-edited prompt wording is preserved and explicitly distinguished from originalRecordedPrompt values taken from the prior development record. The omitted catalog checkpoint was restored. Daxton’s own slug explanation is recorded; other personal learning fields and the final reflection remain pending. A genuine correction example is now recorded: Daxton reported that searching bat returned Dude, Where's My Charger? because its description contains battery. Codex changed the text search to titles only and added regression coverage. The bug was identified by Daxton; the code fix and tests were implemented with Codex assistance.
 
 Official references: [React Router routing](https://reactrouter.com/7.18.7/start/declarative/routing), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/). The instructor's allowed scaffold provided the structure for this first checkpoint.
 
@@ -132,4 +145,6 @@ All movies are fictional. This school project is not affiliated with Netflix and
 
 ## Reflection and presentation
 
-Pending. Write the final 1–2 paragraph reflection from actual development experience, after the app is built and checked. The project plan includes a six-minute demo outline; the live demo must explain state, routing, tests, a real bug fix, and AI assistance accurately.
+Pending student work. Write/review the final 1–2 paragraph reflection from actual experience: how the app was verified, the hardest bug, and what you understand better about React and AI. The app was checked by Codex; do not present those checks as personal actions unless you also performed them. Daxton identified the bat/battery search bug and supplied his slug explanation.
+
+Prepare a 5–7 minute demo covering the app, actual component tree/routes/state/reducer/data flow, running tests live, one explained test, the real search correction, and accurate AI assistance. Detailed practice questions and code walkthroughs are kept in local study notes outside this repository. No Canvas submission was made.

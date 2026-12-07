@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Checkpoint 6 personal reviews implemented and verified; final submission documentation, personal reflection and ownership review remain",
+  "status": "Submission audit complete: app requirements R1–R13 verified; R14 ownership demonstration, personal reflection and remaining personal learning entries pending",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -11,9 +11,7 @@
       "date": "2026-12-06",
       "tool": "Codex",
       "prompt": [
-        "i wnat to do the originla notflix, i liked that project a lot",
-        "lets do that",
-        "lets plan this too"
+        "I want to revisit the original Notflix project because I really liked its concept and direction. I want to build upon what made the original good while improving its design, functionality, and overall user experience.\n\nBefore writing any code, let's fully plan the project together.\n\n- Review the original concept and identify what we should keep.\n- Brainstorm new features that make the app genuinely useful and unique.\n- Establish a clean, modern, professional design direction.\n- Plan the pages, navigation, functionality, and user experience.\n- Decide on the best technologies and APIs.\n- Separate essential launch features from future additions.\n- Create a structured, step-by-step development roadmap.\n\nI don't want this to feel like a generic AI-generated project or a basic Netflix clone. I want Notflix to have its own identity, feel polished, and be something people would genuinely want to use.\n\nChallenge my ideas when necessary and suggest better alternatives. Work with me throughout the planning process rather than making every decision yourself.\n\nDo not start coding until we agree on the final plan."
       ],
       "purpose": "Plan a React capstone around the original fictional NOTFLIX catalog using the instructor's full Day 20 requirements.",
       "aiProduced": "A project scope, five-page route plan, component/state architecture, R1-R14 coverage map, testing plan, build milestones, and ownership/documentation plan. No capstone feature code was produced.",
@@ -24,12 +22,18 @@
       "whatILearned": null,
       "learningNote": "Daxton should record what he actually learned in his own words after reviewing the plan; no personal learning claim has been written for him.",
       "implementationCorrectionExample": null,
-      "correctionNote": "The project-direction change is a genuine planning correction. A real correction or improvement to AI-produced code still needs to be documented during development."
+      "correctionNote": "The project-direction change is a genuine planning correction. A real correction or improvement to AI-produced code still needs to be documented during development.",
+      "originalRecordedPrompt": [
+        "i wnat to do the originla notflix, i liked that project a lot",
+        "lets do that",
+        "lets plan this too"
+      ],
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
       "date": "2026-12-06",
       "tool": "Codex",
-      "prompt": "we can do multiple passing tests, small pieces at a time, and also show me the most important lines and stuff like we did with flow",
+      "prompt": "I want to approach this project the same way we did with Flow. Instead of building everything at once, let's break it down into small, manageable pieces with multiple checkpoints and passing tests throughout development.\n\nFor each step:\n\n- Explain what we're building and why.\n- Keep the code simple, clean, and understandable.\n- Show me the most important lines of code and explain what they do.\n- Break larger features into smaller tasks.\n- Write and run tests to verify that each piece works correctly.\n- Make sure previous tests still pass before moving forward.\n- Explain any errors we encounter and how we fix them.\n- Give me opportunities to understand and contribute to the code.\n- Keep track of our progress and what's coming next.\n\nDon't overcomplicate things or dump hundreds of lines of code on me at once. I want to genuinely understand what we're building, not just end up with a finished project.\n\nLet's prioritize learning, functionality, and quality while gradually building Notflix into a complete, polished application.",
       "purpose": "Build and verify only the allowed initial routing/layout scaffold, with several behavior tests and explanations of the important lines.",
       "aiProduced": "Vite/React setup, five route/page components, shared layout/navigation/footer, a local-state mobile menu, PageIntro, base CSS, eight automated tests, README, and checkpoint learning notes. The home banner and descriptive text were reused from the original NOTFLIX. Core catalog/search and stretch features were not implemented.",
       "kept": "The generated routing scaffold and tests are retained in the project for Daxton to review and explain. The original banner and red/black visual direction are preserved.",
@@ -39,7 +43,9 @@
       "whatILearned": null,
       "learningNote": "LEARNING_NOTES.md explains Route, Outlet, useParams, useState, and the navigation test. Daxton has not yet supplied his own learning summary or confirmed his understanding in this log.",
       "implementationCorrectionExample": null,
-      "correctionNote": "A genuine correction or improvement to AI-produced code still needs to be documented. Do not invent one from routine setup or claim it was student-authored."
+      "correctionNote": "A genuine correction or improvement to AI-produced code still needs to be documented. Do not invent one from routine setup or claim it was student-authored.",
+      "originalRecordedPrompt": "we can do multiple passing tests, small pieces at a time, and also show me the most important lines and stuff like we did with flow",
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
       "date": "2026-12-06",
@@ -62,7 +68,7 @@
     {
       "date": "2026-12-06",
       "tool": "Codex",
-      "prompt": "ok lets keep pushing",
+      "prompt": "Everything looks good so far. Let's keep pushing forward with the next logical step in Notflix.\n\nContinue using the same development approach:\n\n- Build in small, manageable increments.\n- Aim for multiple meaningful passing tests per stage.\n- Show me the most important lines of code, including the file name and line numbers.\n- Explain new concepts in simple terms.\n- Keep the existing functionality intact.\n- Run all relevant tests before moving forward.\n- Avoid unnecessary complexity and major changes outside our plan.\n\nKeep the momentum going without stopping after every minor change. Pause at meaningful checkpoints to review what we've accomplished, what I've learned, and what's next.\n\nOur goal is to build a polished, fully functional application while making sure I understand how it works.",
       "purpose": "Continue with one tested checkpoint: controlled catalog search and combined genre/type filters.",
       "aiProduced": "Wrote SearchBar and CatalogFilters, Browse search/genre state and type query handling, derived filtering/counts, clear/no-results behavior, responsive control styles, and nine behavior tests. Updated project documentation and local study notes.",
       "kept": "The generated search/filter code and tests are retained for review. The original catalog data and artwork are unchanged. No student understanding or authorship beyond the recorded actions is assumed.",
@@ -72,12 +78,14 @@
       "whatILearned": null,
       "learningNote": "Key lines are explained in chat and local study notes. Daxton has not yet supplied his own explanation for the required learning log.",
       "implementationCorrectionExample": null,
-      "correctionNote": "A genuine student correction or improvement to AI-produced code is still pending; no fabricated example is recorded."
+      "correctionNote": "A genuine student correction or improvement to AI-produced code is still pending; no fabricated example is recorded.",
+      "originalRecordedPrompt": "ok lets keep pushing",
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
       "date": "2026-12-06",
       "tool": "Codex",
-      "prompt": "An error here si when i search up bat, it comes up with an unrealted title",
+      "prompt": "An error here is when i search up bat, it comes up with an unrealted title",
       "purpose": "Fix the unrelated result reported by Daxton when searching bat, while retaining partial title matching and genre/type dropdown filters.",
       "aiProduced": "Changed Browse to compare the query only against movie.title; updated the search placeholder; replaced description-search expectations with negative title-only regression tests and added a partial-title check. Updated project documentation.",
       "kept": "The title-only search behavior requested by Daxton, existing normalization and filters, and regression tests are retained. The original catalog data is unchanged.",
@@ -95,14 +103,15 @@
         "before": "`${movie.title} ${movie.genre} ${movie.description}`.toLowerCase().includes(query)",
         "after": "movie.title.toLowerCase().includes(query)",
         "proof": "Regression case fails before the change and passes after; full suite has 32 passing tests and the browser confirms the result."
-      }
+      },
+      "originalRecordedPrompt": "An error here si when i search up bat, it comes up with an unrealted title",
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
       "date": "2026-12-06",
       "tool": "Codex",
       "prompt": [
-        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step.",
-        "we can do this later, because the project is due soon"
+        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step."
       ],
       "purpose": "Finish the scoped movie-details feature after the user postponed the lookup exercise because of the deadline.",
       "aiProduced": "Implemented the slug lookup and dynamic details UI in MovieDetails, matching original banner and metadata, loading/error/Retry and missing-title states, and Back to Browse. Added banner validation in useCatalog, responsive CSS, nine details test cases, and updated two existing routing/card tests.",
@@ -110,10 +119,15 @@
       "changed": "Replaced the title-address placeholder with actual movie/show data. Loading and request errors are checked before deciding a missing match means Movie not found. Catalog validation now requires the banner path used by details.",
       "rejected": "Treating loading or a network failure as an unknown title, showing mismatched artwork, or claiming the deferred student lookup exercise was completed.",
       "verification": "Before feature commit: all 41 automated tests passed and the production build passed. New cases cover different valid movies/shows with matching banner and fields, pending loading without false Not Found, unknown slug, network error/Retry recovery, HTTP failure, back navigation, empty catalog, and missing banner data. Browser verified No Weigh Home at 1440px, Hallway 9 at 375px, matching loaded banners, no horizontal page overflow, direct refresh, missing-title state, keyboard Back to Browse, and no captured console errors. Formatting was checked before commit.",
-      "whatILearned": null,
-      "learningNote": "The user explicitly deferred the exercise because the deadline is close. Codex wrote the lookup and feature code; explanations were saved in local study notes for later review. No completed student exercise or personal learning reflection is claimed.",
+      "whatILearned": "i understand slug better. it Makes URLs readable, Helps with SEO, and Acts as a route identifier.",
+      "learningNote": "On December 6, Daxton supplied the quoted slug explanation in chat. Codex connected it to useParams and the movie.slug lookup. This records his stated learning about slugs; it does not certify understanding of every feature or claim the postponed coding exercise was completed. SEO outcomes were not measured.",
       "implementationCorrectionExample": null,
-      "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example; no new student-authored correction is claimed here."
+      "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example; no new student-authored correction is claimed here.",
+      "originalRecordedPrompt": [
+        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step.",
+        "we can do this later, because the project is due soon"
+      ],
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
     },
     {
       "date": "2026-12-06",
@@ -144,6 +158,29 @@
       "learningNote": "The user requested implementation of one feature checkpoint. Detailed teaching is stored only in private local study notes. No student-authored code, completed exercise, or personal learning reflection is claimed.",
       "implementationCorrectionExample": null,
       "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example. No new student-authored correction is claimed."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "Let’s do a final submission audit of NOTFLIX against the official Day 20 requirements.\n\nCheck the actual code, running app, tests, README, and AI Use Log—not just the project plan.\n\nKeep this checkpoint focused on:\n- Checking every requirement R1–R14 and the Movie App core/stretch requirements.\n- Showing a short checklist with evidence and anything missing or unverified.\n- Running the full test suite and production build.\n- Checking the main flows in the browser: search, details, My List, reviews, refresh, validation, and invalid routes.\n- Updating the manual checklist accurately and adding useful screenshots to the README.\n\nFix genuine requirement gaps in small, tested pieces. Preserve the original design and avoid unrelated features or polish. Commit fixes only after their checks pass.\n\nReview the AI log for accuracy and completeness. Preserve my existing edits, flag anything that needs clarification, and record the actual assistance provided. Don’t invent prompts, student-written code, learning, or experiences.\n\nKeep detailed teaching in my local study notes. Give me a few short questions so I can write my own reflection and learning entries, plus the most important code sections I need to explain during the demo.\n\nFinish with:\n- What is verified and complete.\n- Anything still required before submission.\n- What I personally need to review or write.\n\nDon’t submit anything to Canvas.",
+      "purpose": "Audit the built NOTFLIX capstone against R1–R14 and Option B without adding unrelated features or submitting to Canvas.",
+      "aiProduced": "Reviewed actual source, tests, Git history, README and local AI-log differences. Ran the 96-test suite and production build, operated the production preview in the browser, captured five real screenshots, updated README/manual checklist and corrected stale architecture documentation. Wrote SUBMISSION_AUDIT.md and a private demo/learning guide. No application feature code changed.",
+      "kept": "Original design and existing app behavior; all prior user-edited prompt wording; actual recorded original prompts as separate fields; restored the omitted catalog-assistance entry from the committed log; Daxton’s supplied slug-learning sentence.",
+      "changed": "The local AI log now distinguishes retrospective edited wording from the previously recorded prompts rather than presenting rewritten prompts as verified originals. Restored the missing catalog checkpoint without removing existing entries. README includes screenshots and current verification. Planning references now match built components and distinguish optional work from submission requirements.",
+      "rejected": "Inventing personal reflections, claiming confirmed understanding of all code, marking browser failure injection as completed when only automated tests covered it, adding unrelated features, or submitting to Canvas.",
+      "verification": "All 96 Vitest/React Testing Library tests passed in seven files, and npm run build passed using Node 24.19.0/npm 11.17.0. Source/document formatting checked. Browser tested the production build at 127.0.0.1:4179: home/catalog navigation and loaded artwork; combined bread/Comedy/Shows search; empty/reset and bat/fatm regression; saved cards/details/header; blank/whitespace review validation, save/edit and Enter submission; refresh persistence; My List removal without erasing review; independent movie forms; mobile menu closing; direct details refresh; unknown slug/page recovery; first Tab to skip link; direct Shows link surviving refresh; no horizontal overflow at measured 375px/1440px; no captured console errors. Loading/fetch failure/Retry and malformed/blocked/full-storage paths remain automated checks, not manual failure injection. Verified screenshot files and local documentation links before commit. No source code was changed, so the audited executable build is unchanged.",
+      "whatILearned": null,
+      "learningNote": "Codex supplied factual reflection starters, with blanks for unconfirmed personal learning, and a private explanation/demo guide. The only new student-supplied learning is the slug sentence recorded on the details entry. The final reflection, remaining learning entries and full code-ownership demonstration remain pending.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The previously recorded bat/battery bug remains the genuine user-identified correction to AI output. No new student-authored fix is claimed."
     }
-  ]
+  ],
+  "logReview": {
+    "date": "2026-12-06",
+    "sourceCommit": "33a9718d8473f99befd85a99e5079d1f06c6887e",
+    "preservedEdits": "All seven pre-audit local entries remain, including their edited prompt wording. Changed prompt fields are labeled retrospective wording and have originalRecordedPrompt fields from the prior Git record.",
+    "restoredEntry": "The omitted catalog/useCatalog/cards checkpoint was restored from the committed log; it records actual AI implementation assistance.",
+    "studentLearning": "The student’s supplied slug sentence is recorded verbatim on the movie-details entry. Other null learning fields remain unfilled until he supplies his actual understanding.",
+    "remainingClarification": "Daxton should review the retrospective wording and original recorded prompts, complete his own learning entries, and approve/write his final reflection. Templates are not treated as proof of learning."
+  }
 }
