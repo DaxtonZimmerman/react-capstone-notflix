@@ -394,6 +394,78 @@ main {
   background: #ffffff33;
 }
 
+.details-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px clamp(20px, 4vw, 60px) 72px;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 24px;
+  padding: 10px 0;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.detail-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #181818;
+  object-fit: cover;
+}
+
+.detail-copy {
+  max-width: 760px;
+  padding-top: 32px;
+}
+
+.detail-copy h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 5vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 0 24px;
+}
+
+.detail-facts dt {
+  margin-bottom: 8px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.detail-facts dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.detail-description {
+  color: #ccc;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.details-page .page-intro {
+  padding: 24px 0 60px;
+}
+
 @media (min-width: 640px) {
   .movie-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

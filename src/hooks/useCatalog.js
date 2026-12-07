@@ -10,6 +10,7 @@ function isValidCatalog(data) {
     "type",
     "description",
     "poster",
+    "banner",
   ];
   const validMovies = data.every(
     (movie) =>

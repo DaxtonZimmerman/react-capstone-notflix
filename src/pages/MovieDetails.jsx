@@ -1,12 +1,59 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
+import StatusMessage from "../components/StatusMessage";
+import useCatalog from "../hooks/useCatalog";
 
 export default function MovieDetails() {
   const { slug } = useParams();
+  const { movies, isLoading, error, retry } = useCatalog();
+  const movie = movies.find((item) => item.slug === slug);
 
   return (
-    <PageIntro label="A closer look" title="Movie details">
-      <p>Title address: {slug}</p>
-    </PageIntro>
+    <article className="details-page">
+      <Link className="back-link" to="/browse">
+        ← Back to Browse
+      </Link>
+      {isLoading ? (
+        <StatusMessage>Loading movie details…</StatusMessage>
+      ) : error ? (
+        <StatusMessage isError onRetry={retry}>
+          {error}
+        </StatusMessage>
+      ) : !movie ? (
+        <PageIntro label="Wrong screen" title="Movie not found">
+          <p>This title is not in the collection.</p>
+        </PageIntro>
+      ) : (
+        <>
+          <img
+            className="detail-banner"
+            src={`${import.meta.env.BASE_URL}${movie.banner}`}
+            alt={movie.alt || `${movie.title} scene`}
+            width="1600"
+            height="900"
+            fetchPriority="high"
+          />
+          <div className="detail-copy">
+            <p className="eyebrow">A NOTFLIX original</p>
+            <h1>{movie.title}</h1>
+            <dl className="detail-facts">
+              <div>
+                <dt>Year</dt>
+                <dd>{movie.year}</dd>
+              </div>
+              <div>
+                <dt>Genre</dt>
+                <dd>{movie.genre}</dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd>{movie.type}</dd>
+              </div>
+            </dl>
+            <p className="detail-description">{movie.description}</p>
+          </div>
+        </>
+      )}
+    </article>
   );
 }

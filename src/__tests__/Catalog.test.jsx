@@ -86,9 +86,13 @@ describe("the original movie catalog", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "Movie details" }),
+      await screen.findByRole("heading", { name: "The Breadfather", level: 1 }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Title address: breadfather")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        movies.find((movie) => movie.slug === "breadfather").description,
+      ),
+    ).toBeInTheDocument();
   });
 
   test("recovers from a failed request when Retry is clicked", async () => {

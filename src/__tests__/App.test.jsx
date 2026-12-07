@@ -87,15 +87,13 @@ describe("the NOTFLIX routing scaffold", () => {
     ).toBeInTheDocument();
   });
 
-  test("reads the movie slug from a dynamic route", () => {
+  test("renders the movie selected by a dynamic route", async () => {
     renderApp("/movies/no-weigh-home");
 
     expect(
-      screen.getByRole("heading", { name: "Movie details" }),
+      await screen.findByRole("heading", { name: "No Weigh Home", level: 1 }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("Title address: no-weigh-home"),
-    ).toBeInTheDocument();
+    expect(screen.getByText(movies[0].description)).toBeInTheDocument();
   });
 
   test("shows Not Found for an unknown page and links back home", async () => {

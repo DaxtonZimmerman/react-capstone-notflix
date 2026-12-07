@@ -96,6 +96,24 @@
         "after": "movie.title.toLowerCase().includes(query)",
         "proof": "Regression case fails before the change and passes after; full suite has 32 passing tests and the browser confirms the result."
       }
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": [
+        "Let’s make the movie details page actually show the selected movie instead of the placeholder.\n\nUse the existing catalog and useCatalog hook. Keep this step focused on:\n\n- Showing the matching title, banner, year, genre, type, and description.\n- Handling loading, errors with Retry, and an unknown movie.\n- Adding a working link back to Browse.\n\nFirst explain how useParams reads the movie’s slug. Let me try writing the lookup that finds the matching movie, then review my attempt and help me finish.\n\nKeep the code readable and preserve the current design. Show me the important lines with filenames and line numbers, and explain why they work.\n\nAdd tests for different valid movies, an unknown slug, loading, and error recovery. Run the full test suite and build before committing.\n\nKeep explanations in chat and my local study notes. Leave My List and reviews for a separate step.",
+        "we can do this later, because the project is due soon"
+      ],
+      "purpose": "Finish the scoped movie-details feature after the user postponed the lookup exercise because of the deadline.",
+      "aiProduced": "Implemented the slug lookup and dynamic details UI in MovieDetails, matching original banner and metadata, loading/error/Retry and missing-title states, and Back to Browse. Added banner validation in useCatalog, responsive CSS, nine details test cases, and updated two existing routing/card tests.",
+      "kept": "The generated details implementation and tests are retained. Original catalog content/artwork and existing search behavior are preserved. My List and reviews remain separate unfinished features.",
+      "changed": "Replaced the title-address placeholder with actual movie/show data. Loading and request errors are checked before deciding a missing match means Movie not found. Catalog validation now requires the banner path used by details.",
+      "rejected": "Treating loading or a network failure as an unknown title, showing mismatched artwork, or claiming the deferred student lookup exercise was completed.",
+      "verification": "Before feature commit: all 41 automated tests passed and the production build passed. New cases cover different valid movies/shows with matching banner and fields, pending loading without false Not Found, unknown slug, network error/Retry recovery, HTTP failure, back navigation, empty catalog, and missing banner data. Browser verified No Weigh Home at 1440px, Hallway 9 at 375px, matching loaded banners, no horizontal page overflow, direct refresh, missing-title state, keyboard Back to Browse, and no captured console errors. Formatting was checked before commit.",
+      "whatILearned": null,
+      "learningNote": "The user explicitly deferred the exercise because the deadline is close. Codex wrote the lookup and feature code; explanations were saved in local study notes for later review. No completed student exercise or personal learning reflection is claimed.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The earlier user-reported bat/battery search correction remains the genuine correction example; no new student-authored correction is claimed here."
     }
   ]
 }

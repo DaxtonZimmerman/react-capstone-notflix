@@ -195,11 +195,11 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed December 6: routing, original home hero, structured catalog, poster cards, loading/error/Retry handling, and live search/genre/type filtering are implemented. Search and genre use local controlled state, type uses the address query, and the visible list/count are derived during rendering. Type links support refresh. All 32 current tests and the production build passed before committing. Browser checks verified combined filters, empty results, Clear filters, direct type link/refresh, and no horizontal page overflow at actual widths 375px/1440px. Required project documentation and the AI use log remain in the repository; personal study notes remain outside it. A user-reported search bug was then fixed: bat previously matched battery in a description. Text search now checks titles only, and regression tests cover this behavior. Partial title matching and dropdown filters are preserved.
+Completed December 6: the core movie flow is implemented: routes/layout, original home hero, catalog/cards, title-only search, genre/type filtering, loading/error/Retry, and matching dynamic movie details. Details show the original banner, title, year, genre, type, and description; unknown titles have a useful missing-title state and Browse link. All 41 tests and the production build passed before committing. Browser checks verified matching artwork and details at 375px/1440px, a direct movie URL after refresh, unknown-title recovery, keyboard return navigation, and no captured console errors. Personal explanations remain outside the repository.
 
-MovieDetails and MyList remain placeholders. Actual details/unknown-title lookup, home poster rows, meaningful Context/reducer state, persistence, reviews, and final reflection/demo are unfinished. The current tests do not yet cover the unbuilt reducer/form features. There is no live deployment.
+MyList is still a placeholder. Meaningful Context/reducer state, persisted library, the validated reviews form, home poster rows, and final reflection/demo are unfinished. Reducer, form, and persistence tests still need to be added. The user postponed the lookup-writing exercise because the deadline is close; Codex implemented the lookup and details feature. No claim is made that the student wrote that code unaided. There is no live deployment.
 
-**Next task:** Connect the dynamic movie details page to the original catalog, with loading/error/missing-title tests, as a separate feature checkpoint.
+**Next task:** Implement the shared My List with Context/useReducer and localStorage, with reducer and user-flow tests. Then implement the validated review form as its own feature checkpoint.
 
 ## References
 
