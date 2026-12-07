@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Submission audit complete: app requirements R1–R13 verified; R14 ownership demonstration, personal reflection and remaining personal learning entries pending",
+  "status": "README reflection assembled from approved answers; technical audit R1–R13 complete; remaining personal learning entries and R14 live demo/code explanation pending",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -92,8 +92,8 @@
       "changed": "Removed genre and description from the text-search comparison. The prior substring match found bat in battery in the Charger description. No title contains bat, so the corrected result is the no-results state.",
       "rejected": "Returning a title solely because the query appears in its description or genre. An initial positive-control query fat was refined to fatm because fat legitimately occurs in The Breadfather as well as Fatman Begins.",
       "verification": "The new negative regression cases failed against the old implementation, reproducing bat matching the Charger description. After the fix, all 32 tests passed and the production build passed before commit. Browser verified bat returns zero titles, fatm returns Fatman Begins, Clear filters restores all 28 titles, and no console errors were captured. Formatting was checked before commit.",
-      "whatILearned": null,
-      "learningNote": "Daxton supplied the bug report and screenshot. His personal explanation of the fix is still to be recorded in his own words; the code fix was implemented by Codex.",
+      "whatILearned": "When I searched “bat,” an unrelated movie showed up. The search was checking descriptions too, and one contained “battery.” I pointed out the problem, and Codex helped change the search to check titles only and added tests to keep that bug from coming back.",
+      "learningNote": "Daxton approved the factual search-bug answer in chat. He identified the bug; Codex implemented the fix and tests. The approved answer is AI-assisted wording, not a claim of unaided authorship.",
       "implementationCorrectionExample": {
         "reportedBy": "Daxton",
         "problem": "AI-written search included description text, causing an unrelated card to appear for bat.",
@@ -105,7 +105,13 @@
         "proof": "Regression case fails before the change and passes after; full suite has 32 passing tests and the browser confirms the result."
       },
       "originalRecordedPrompt": "An error here si when i search up bat, it comes up with an unrealted title",
-      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git."
+      "promptNote": "The prompt field preserves Daxton’s retrospective edited wording. It is not verified as the original sent message. originalRecordedPrompt preserves the earlier development record from Git.",
+      "learningSource": {
+        "date": "2026-12-06",
+        "kind": "AI-drafted answer explicitly approved by Daxton in chat",
+        "approval": "yes those work",
+        "scope": "Approval of this written answer; the live code explanation has not been demonstrated."
+      }
     },
     {
       "date": "2026-12-06",
@@ -139,10 +145,16 @@
       "changed": "The same provider now supplies catalog and saved IDs across routes, so page changes do not refetch the catalog or reset My List. Saved count and visible saved movies are derived. Storage is written only after successful catalog loading; duplicate/invalid/stale IDs are cleaned. Read/write failures keep usable in-memory behavior and a visible notice.",
       "rejected": "Duplicating saved counts in state, mutating reducer state, storing duplicate IDs, erasing prior saved data while loading/offline, or treating unavailable browser verification as a passed manual check.",
       "verification": "Before feature commit: all 65 automated tests passed (41 existing, 10 reducer cases, 14 My List cases) and the production build passed. Storage tests cover malformed JSON/shape, partial invalid IDs, duplicates/stale IDs, unavailable storage getter, quota/write failure, remount persistence, and protecting prior data during pending/failed catalog loads with Retry. Browser access initially failed; after Daxton asked to retry, access worked and the stopped dev server was restarted. Live browser checks verified save on Browse, matching details Saved state, header count, saved page and refresh, Enter-key removal and refresh, saving from details/mobile navigation, empty state/recovery, no page overflow at measured widths 375px and 1440px, and no captured console errors. Storage failure paths were tested automatically, not manually forced in the browser. Formatting was checked before commit.",
-      "whatILearned": null,
-      "learningNote": "Detailed explanations were saved only in the local study notes. The student requested implementation as one checkpoint; no student-authored code or completed personal learning reflection is claimed.",
+      "whatILearned": "The button sends an action with the movie’s slug to the reducer. The reducer adds it to the shared list without creating duplicates. Because the header and My List page use that same state, they update together. An effect saves the list to localStorage so it stays after refreshing.",
+      "learningNote": "Daxton approved this explanation of the shared-list data flow. Approval is recorded accurately; a live walkthrough of the reducer/effect is still part of demo preparation.",
       "implementationCorrectionExample": null,
-      "correctionNote": "The earlier user-reported bat/battery correction remains the genuine correction example. No additional student-authored correction is claimed."
+      "correctionNote": "The earlier user-reported bat/battery correction remains the genuine correction example. No additional student-authored correction is claimed.",
+      "learningSource": {
+        "date": "2026-12-06",
+        "kind": "AI-drafted answer explicitly approved by Daxton in chat",
+        "approval": "yes those work",
+        "scope": "Approval of this written answer; the live code explanation has not been demonstrated."
+      }
     },
     {
       "date": "2026-12-06",
@@ -169,10 +181,32 @@
       "changed": "The local AI log now distinguishes retrospective edited wording from the previously recorded prompts rather than presenting rewritten prompts as verified originals. Restored the missing catalog checkpoint without removing existing entries. README includes screenshots and current verification. Planning references now match built components and distinguish optional work from submission requirements.",
       "rejected": "Inventing personal reflections, claiming confirmed understanding of all code, marking browser failure injection as completed when only automated tests covered it, adding unrelated features, or submitting to Canvas.",
       "verification": "All 96 Vitest/React Testing Library tests passed in seven files, and npm run build passed using Node 24.19.0/npm 11.17.0. Source/document formatting checked. Browser tested the production build at 127.0.0.1:4179: home/catalog navigation and loaded artwork; combined bread/Comedy/Shows search; empty/reset and bat/fatm regression; saved cards/details/header; blank/whitespace review validation, save/edit and Enter submission; refresh persistence; My List removal without erasing review; independent movie forms; mobile menu closing; direct details refresh; unknown slug/page recovery; first Tab to skip link; direct Shows link surviving refresh; no horizontal overflow at measured 375px/1440px; no captured console errors. Loading/fetch failure/Retry and malformed/blocked/full-storage paths remain automated checks, not manual failure injection. Verified screenshot files and local documentation links before commit. No source code was changed, so the audited executable build is unchanged.",
-      "whatILearned": null,
-      "learningNote": "Codex supplied factual reflection starters, with blanks for unconfirmed personal learning, and a private explanation/demo guide. The only new student-supplied learning is the slug sentence recorded on the details entry. The final reflection, remaining learning entries and full code-ownership demonstration remain pending.",
+      "whatILearned": "I would show the search test for “bat” because it connects to the bug I found. The test types “bat” into the search field and checks that no movies appear. None of the catalog titles contain “bat,” so a description containing “battery” should not count as a match.",
+      "learningNote": "After the audit, Daxton approved the proposed explanation of the bat search regression test. Other ownership/demo checks remain pending.",
       "implementationCorrectionExample": null,
-      "correctionNote": "The previously recorded bat/battery bug remains the genuine user-identified correction to AI output. No new student-authored fix is claimed."
+      "correctionNote": "The previously recorded bat/battery bug remains the genuine user-identified correction to AI output. No new student-authored fix is claimed.",
+      "learningSource": {
+        "date": "2026-12-06",
+        "kind": "AI-drafted answer explicitly approved by Daxton in chat",
+        "approval": "yes those work",
+        "scope": "Approval of this written answer; the live code explanation has not been demonstrated."
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "yes those work",
+      "promptContext": "Daxton approved the three immediately preceding drafted answers about the bug he caught, the + My List data flow, and the regression test he would demonstrate.",
+      "purpose": "Record approved reflection/demo answers and assemble the README reflection while preserving accurate AI attribution.",
+      "aiProduced": "Assembled a two-paragraph README reflection from the approved answers, Daxton’s earlier slug explanation, and verified audit facts. Recorded the three approved learning entries with approval provenance, updated documentation status, and saved the approved answers in private study notes. No app feature code changed.",
+      "kept": "The approved bug, My List and test explanations; the student’s own slug sentence; accurate distinction between the bug Daxton reported and implementation/testing performed by Codex.",
+      "changed": "Replaced the pending reflection placeholder with a reflection based on approved source material. Learning entries are identified as AI-drafted wording approved by Daxton rather than independently written explanations.",
+      "rejected": "Claiming Daxton ran tests or browser checks that Codex performed, inventing an emotional hardest-bug ranking, filling unrelated learning entries without a supplied answer, or marking the full live code-ownership requirement complete.",
+      "verification": "Documentation-only update. Checked JSON validity, preservation of earlier prompts and recorded assistance, local documentation links and formatting, and an empty application-source/dependency diff. The unchanged app was verified by the preceding audit with 96 passing tests, a successful production build and browser checks; no new executable test run is claimed for this prose edit.",
+      "whatILearned": null,
+      "learningNote": "No new student learning claim beyond the three approved answers and the previously supplied slug explanation. Remaining personal learning entries and the live demo/code explanation still need the student’s review.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "The existing user-reported bat/battery correction remains the actual AI-output correction example."
     }
   ],
   "logReview": {
@@ -180,7 +214,7 @@
     "sourceCommit": "33a9718d8473f99befd85a99e5079d1f06c6887e",
     "preservedEdits": "All seven pre-audit local entries remain, including their edited prompt wording. Changed prompt fields are labeled retrospective wording and have originalRecordedPrompt fields from the prior Git record.",
     "restoredEntry": "The omitted catalog/useCatalog/cards checkpoint was restored from the committed log; it records actual AI implementation assistance.",
-    "studentLearning": "The student’s supplied slug sentence is recorded verbatim on the movie-details entry. Other null learning fields remain unfilled until he supplies his actual understanding.",
-    "remainingClarification": "Daxton should review the retrospective wording and original recorded prompts, complete his own learning entries, and approve/write his final reflection. Templates are not treated as proof of learning."
+    "studentLearning": "The student’s own slug sentence remains recorded on the details entry. Three AI-drafted answers about the search bug, My List and regression test were explicitly approved by Daxton and are recorded with approval provenance. Other learning fields remain unfilled.",
+    "remainingClarification": "Review the assembled README reflection, remaining unfilled learning entries and preserved prompt records; rehearse the live code/test explanation. Written-answer approval does not establish the full live demonstration."
   }
 }

@@ -189,7 +189,7 @@ All 96 tests and the production build passed before the review commit. The 31 ad
 
 **Final audit completed:** All technical requirements R1–R13 and Option B core/stretch features have current evidence in SUBMISSION_AUDIT.md. All 96 tests and the production build passed again. The main flows were repeated in the production preview, five screenshots were captured, README/checklist and stale architecture descriptions were corrected, original prompt records were distinguished from user-edited wording, and the omitted catalog AI entry was restored while preserving existing entries.
 
-**Remaining student work:** Finish the 1–2 paragraph reflection and remaining personal learning entries, review the log wording, and rehearse the 5–7 minute demo/code explanation. Daxton supplied his own explanation of slugs; full R14 ownership is not yet demonstrated. No Canvas submission was made. Home poster rows, previews and live hosting remain optional.
+**Approved-answer update:** A two-paragraph README reflection now uses Daxton’s approved bug/My List/test answers, his own slug explanation, and verified audit facts. The three approved learning entries are recorded with their AI-drafted/approved provenance. **Remaining student work:** Review the assembled reflection and remaining unfilled learning entries, review log wording, and rehearse the 5–7 minute demo/code explanation. Full R14 ownership is not yet demonstrated. No Canvas submission was made. Home poster rows, previews and live hosting remain optional.
 
 ## References
 

@@ -8,7 +8,7 @@ Repository: [DaxtonZimmerman/react-capstone-notflix](https://github.com/DaxtonZi
 
 **Final submission audit — December 6, 2026.** The app’s technical requirements R1–R13 and Option B core/stretch features are verified. All 96 automated tests pass, the production build succeeds, and the main flows were checked in the production preview at phone and desktop widths. See [SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md) for requirement-by-requirement evidence and remaining work.
 
-The personal 1–2 paragraph reflection, remaining student learning entries, and a full code-ownership/demo rehearsal are still pending. Daxton supplied his explanation of slugs; this does not verify understanding of every feature. Do not treat this audit as a completed submission or presentation. Home poster rows and previews are optional and are not needed for the stated requirements.
+The two-paragraph reflection below is assembled from answers Daxton approved, his own slug explanation, and the verified audit results. The relevant learning entries now record that approval. Remaining personal learning entries and a full code-ownership/demo rehearsal are still pending. Do not treat this audit as a completed submission or presentation. Home poster rows and previews are optional and are not needed for the stated requirements.
 
 ## Features
 
@@ -137,14 +137,20 @@ Failure paths were also verified by automated tests: pending catalog loading, re
 
 Codex assisted with planning and wrote the routing scaffold, catalog/search/filter and details components, Context/reducer library, storage handling, My List controls, personal reviews/validation, tests, base styling, and project documentation. The original NOTFLIX README also records AI assistance with artwork and implementation. Its existing catalog text, banners, and posters are reused here; no new movie artwork was generated for this checkpoint.
 
-The [AI use log](AI_USE_LOG.json) records assistance and verification. Earlier user-edited prompt wording is preserved and explicitly distinguished from originalRecordedPrompt values taken from the prior development record. The omitted catalog checkpoint was restored. Daxton’s own slug explanation is recorded; other personal learning fields and the final reflection remain pending. A genuine correction example is now recorded: Daxton reported that searching bat returned Dude, Where's My Charger? because its description contains battery. Codex changed the text search to titles only and added regression coverage. The bug was identified by Daxton; the code fix and tests were implemented with Codex assistance.
+The [AI use log](AI_USE_LOG.json) records assistance and verification. Earlier user-edited prompt wording is preserved and explicitly distinguished from originalRecordedPrompt values taken from the prior development record. The omitted catalog checkpoint was restored. Daxton’s own slug explanation and three explicitly approved AI-drafted bug/My List/test explanations are recorded with their sources. The reflection below uses those approved answers; remaining personal learning fields and the live demonstration still need review. A genuine correction example is now recorded: Daxton reported that searching bat returned Dude, Where's My Charger? because its description contains battery. Codex changed the text search to titles only and added regression coverage. The bug was identified by Daxton; the code fix and tests were implemented with Codex assistance.
 
 Official references: [React Router routing](https://reactrouter.com/7.18.7/start/declarative/routing), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/). The instructor's allowed scaffold provided the structure for this first checkpoint.
 
 All movies are fictional. This school project is not affiliated with Netflix and does not stream films or collect account/payment information.
 
-## Reflection and presentation
+## Reflection
 
-Pending student work. Write/review the final 1–2 paragraph reflection from actual experience: how the app was verified, the hardest bug, and what you understand better about React and AI. The app was checked by Codex; do not present those checks as personal actions unless you also performed them. Daxton identified the bat/battery search bug and supplied his slug explanation.
+Assembled with Codex from the answers Daxton approved in chat, his own slug explanation, and the verified audit results. The written reflection is AI-assisted; the live ownership/demo requirement still needs a rehearsal.
 
-Prepare a 5–7 minute demo covering the app, actual component tree/routes/state/reducer/data flow, running tests live, one explained test, the real search correction, and accurate AI assistance. Detailed practice questions and code walkthroughs are kept in local study notes outside this repository. No Canvas submission was made.
+I chose to extend my original NOTFLIX project because I liked its style and fictional movies. One bug I caught was that searching “bat” showed an unrelated movie. The search was checking descriptions too, and one contained “battery.” I pointed out the problem, and Codex helped change the search to check titles only and added tests to keep that bug from coming back. Codex ran the full test suite and production build and checked the main flows in the browser. All 96 tests passed, including checks for search, routing, validation, My List, reviews, and persistence.
+
+I understand slugs better now because they make URLs readable and identify which movie a route should show. For example, /movies/no-weigh-home gives the app a slug it can match to the catalog. With My List, clicking the button sends the movie’s slug to the reducer, which updates the shared list without duplicates. The header and saved page use that same state, and an effect saves it to localStorage so it survives refresh. A test I would demonstrate searches for “bat” and checks that no movies appear, since no catalog title contains it. I used Codex for implementation, explanations, and testing help while making decisions about the project and pointing out behavior that needed to change.
+
+## Presentation preparation
+
+Prepare a 5–7 minute demo covering the app, actual component tree/routes/state/reducer/data flow, running tests live, one explained test, the real search correction, and accurate AI assistance. Detailed practice questions and code walkthroughs remain in local study notes outside this repository. No Canvas submission was made.
