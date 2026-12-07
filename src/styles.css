@@ -1,0 +1,284 @@
+:root {
+  font-family: "Archivo", Arial, sans-serif;
+  color: #fff;
+  background: #0b0b0b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+main:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 20;
+  padding: 12px;
+  color: #0b0b0b;
+  background: #fff;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 80px;
+  padding: 16px clamp(20px, 4vw, 60px);
+  border-bottom: 1px solid #ffffff1a;
+  background: #0b0b0b;
+}
+
+.brand,
+.footer-brand {
+  color: #e50914;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.navigation-links {
+  display: flex;
+  gap: 28px;
+}
+
+.navigation-links a {
+  padding: 8px 0;
+  color: #bdbdbd;
+  font-size: 14px;
+}
+
+.navigation-links a:hover,
+.navigation-links a[aria-current="page"] {
+  color: #fff;
+}
+
+.navigation-links a[aria-current="page"] {
+  box-shadow: 0 2px #e50914;
+}
+
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 1px solid #ffffff4d;
+  border-radius: 4px;
+  color: #fff;
+  background: transparent;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #0b0b0b, transparent 35%),
+    linear-gradient(90deg, #000e, #0007 55%, #0001);
+  content: "";
+}
+
+.hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content {
+  width: min(100%, 740px);
+  padding: 64px clamp(20px, 4vw, 60px) 90px;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  color: #ff3340;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(58px, 7vw, 104px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero-description {
+  max-width: 470px;
+  margin: 28px 0;
+  color: #e5e5e5;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.button-primary {
+  color: #0b0b0b;
+  background: #fff;
+}
+
+.button-primary:hover {
+  background: #e5e5e5;
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: #bdbdbd;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.page-intro {
+  padding: 70px clamp(20px, 4vw, 60px) 110px;
+}
+
+.page-intro h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.04em;
+}
+
+.page-description {
+  color: #bdbdbd;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.page-description .button {
+  margin-top: 12px;
+}
+
+.site-footer {
+  padding: 32px clamp(20px, 4vw, 60px);
+  border-top: 1px solid #ffffff1a;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer-brand {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.fine-print {
+  color: #999;
+  font-size: 12px;
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navigation-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px 24px;
+    border-bottom: 1px solid #ffffff33;
+    background: #0b0b0b;
+  }
+
+  .navigation-links.is-open {
+    display: flex;
+  }
+
+  .navigation-links a {
+    padding: 12px 0;
+  }
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-image {
+    object-position: 63% center;
+  }
+
+  .hero-content {
+    padding-top: 100px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+}

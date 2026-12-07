@@ -1,6 +1,6 @@
 {
   "project": "NOTFLIX React Final",
-  "status": "Planning only; no capstone feature implementation yet",
+  "status": "Checkpoint 1 routing scaffold built and verified; core catalog and stretch features are unfinished",
   "priorWork": {
     "source": "/Users/daxtonzimmerman/Desktop/Web Dev/Websites/Notflix",
     "knownAssistance": "The existing README discloses AI assistance with artwork and implementation. Those contributions must remain disclosed if reused.",
@@ -25,6 +25,21 @@
       "learningNote": "Daxton should record what he actually learned in his own words after reviewing the plan; no personal learning claim has been written for him.",
       "implementationCorrectionExample": null,
       "correctionNote": "The project-direction change is a genuine planning correction. A real correction or improvement to AI-produced code still needs to be documented during development."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "Codex",
+      "prompt": "we can do multiple passing tests, small pieces at a time, and also show me the most important lines and stuff like we did with flow",
+      "purpose": "Build and verify only the allowed initial routing/layout scaffold, with several behavior tests and explanations of the important lines.",
+      "aiProduced": "Vite/React setup, five route/page components, shared layout/navigation/footer, a local-state mobile menu, PageIntro, base CSS, eight automated tests, README, and checkpoint learning notes. The home banner and descriptive text were reused from the original NOTFLIX. Core catalog/search and stretch features were not implemented.",
+      "kept": "The generated routing scaffold and tests are retained in the project for Daxton to review and explain. The original banner and red/black visual direction are preserved.",
+      "changed": "Expanded the instructor's one-test minimum for initial setup into eight scaffold behavior tests at Daxton's request. Kept the catalog, saved list, and reviews for later separate pieces.",
+      "rejected": "Building the entire application in one step; treating placeholder pages or eight routing tests as proof that the final capstone is finished.",
+      "verification": "Before the feature commit: npm test passed all 8 scaffold tests and npm run build succeeded. In the in-app browser, checked mobile menu selection/closing, direct /movies/no-weigh-home navigation and refresh, /does-not-exist recovery, Tab focus on the skip link, Enter activation of the menu, original hero image loading, no horizontal overflow at measured CSS widths 341px and 1309px, and no captured console errors. Formatting was checked before committing. The tests do not yet cover unbuilt reducer/form/catalog features.",
+      "whatILearned": null,
+      "learningNote": "LEARNING_NOTES.md explains Route, Outlet, useParams, useState, and the navigation test. Daxton has not yet supplied his own learning summary or confirmed his understanding in this log.",
+      "implementationCorrectionExample": null,
+      "correctionNote": "A genuine correction or improvement to AI-produced code still needs to be documented. Do not invent one from routine setup or claim it was student-authored."
     }
   ]
 }

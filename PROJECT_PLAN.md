@@ -40,13 +40,13 @@ Genre filtering is another listed stretch feature, but the two above are the pri
 
 Five page components cover the complete app. Movies and Shows are filtered views of Browse, rather than extra page components.
 
-| Page | Route | What visitors see |
-| --- | --- | --- |
-| Home | `/` | Original hero and themed poster rows |
-| Browse | `/browse` | Search, genre filter, and catalog; Movies/Shows link to `?type=movie` or `?type=show` |
-| MovieDetails | `/movies/:slug` | Matching banner, title information, My List button, and review form |
-| MyList | `/my-list` | Saved titles, ratings, remove buttons, and an empty-list prompt |
-| NotFound | `*` | Unknown-page message and a working home link |
+| Page         | Route           | What visitors see                                                                     |
+| ------------ | --------------- | ------------------------------------------------------------------------------------- |
+| Home         | `/`             | Original hero and themed poster rows                                                  |
+| Browse       | `/browse`       | Search, genre filter, and catalog; Movies/Shows link to `?type=movie` or `?type=show` |
+| MovieDetails | `/movies/:slug` | Matching banner, title information, My List button, and review form                   |
+| MyList       | `/my-list`      | Saved titles, ratings, remove buttons, and an empty-list prompt                       |
+| NotFound     | `*`             | Unknown-page message and a working home link                                          |
 
 `MainLayout` holds the navigation, footer, and `<Outlet />`. A missing movie slug also renders NotFound. On any deployment, verify that direct details links and refreshing them work with the chosen host's routing setup.
 
@@ -89,14 +89,14 @@ src/
 
 ## State map
 
-| State/value | Where it lives | Why |
-| --- | --- | --- |
-| Search text and genre | Browse, using useState | Only that view needs the active filter inputs; SearchBar receives props |
-| Review rating, text, validation errors | ReviewForm, using useState | Draft input belongs to the form until a valid submit |
-| Mobile menu open/closed | Navigation, using useState | Local UI toggle |
-| Catalog, loading, load error, retry | useCatalog | Custom hook owns the local JSON fetch and status handling |
-| savedIds and reviewsById | LibraryProvider, using Context + useReducer | Cards, details, header, and My List use the same library |
-| Visible titles, saved count, reviewed count | Calculated during rendering | Derived values; do not keep duplicate state or update filters in an effect |
+| State/value                                 | Where it lives                              | Why                                                                        |
+| ------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------- |
+| Search text and genre                       | Browse, using useState                      | Only that view needs the active filter inputs; SearchBar receives props    |
+| Review rating, text, validation errors      | ReviewForm, using useState                  | Draft input belongs to the form until a valid submit                       |
+| Mobile menu open/closed                     | Navigation, using useState                  | Local UI toggle                                                            |
+| Catalog, loading, load error, retry         | useCatalog                                  | Custom hook owns the local JSON fetch and status handling                  |
+| savedIds and reviewsById                    | LibraryProvider, using Context + useReducer | Cards, details, header, and My List use the same library                   |
+| Visible titles, saved count, reviewed count | Calculated during rendering                 | Derived values; do not keep duplicate state or update filters in an effect |
 
 Planned reducer actions: `ADD_TO_LIST`, `REMOVE_FROM_LIST`, and `SAVE_REVIEW`. Adding the same ID twice must not create duplicates. Removing a saved title should preserve its review. The reducer stays pure; storage writes belong in an effect in the provider.
 
@@ -106,22 +106,22 @@ Planned reducer actions: `ADD_TO_LIST`, `REMOVE_FROM_LIST`, and `SAVE_REVIEW`. A
 
 Every row below is **planned, not yet verified in a capstone app**.
 
-| Requirement | Planned evidence |
-| --- | --- |
-| R1 — 3–5 pages, dynamic route, Not Found | Five page components and the routes above; routing tests and direct-link checks |
-| R2 — shared layout/navigation | MainLayout with Outlet; header links work on every page |
-| R3 — organized functional components, 3+ reusable components with props | components/, pages/, layouts/; MovieCard, MovieRow, SearchBar, StatusMessage |
-| R4 — local state | Controlled search/review inputs and mobile navigation toggle |
-| R5 — Context + useReducer | Shared library used by Home/Browse cards, details, header, and My List |
-| R6 — derived value | Filtered titles and saved count computed from current state |
-| R7 — validated controlled form | Rating/review form, visible errors, and successful valid submission |
-| R8 — API or structured local data | Local movies.json with original catalog; real fetch loading/error/Retry states also satisfy Option B core |
-| R9 — custom hook | useCatalog for data fetching; useLibrary for shared library access |
-| R10 — two stretches | localStorage My List and personal review form |
-| R11 — 5+ tests and completed manual checklist | Vitest + React Testing Library; tests and checks below, recorded only after execution |
-| R12 — code quality | Small named components, no app console errors, feature branches and genuine incremental commits |
-| R13 — documentation | README with overview/features/stack/setup/test commands/checklist/screenshots or optional deployment |
-| R14 — ownership | Daxton can explain each component, route, hook, state choice, reducer action, test, and bug fix |
+| Requirement                                                             | Planned evidence                                                                                          |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| R1 — 3–5 pages, dynamic route, Not Found                                | Five page components and the routes above; routing tests and direct-link checks                           |
+| R2 — shared layout/navigation                                           | MainLayout with Outlet; header links work on every page                                                   |
+| R3 — organized functional components, 3+ reusable components with props | components/, pages/, layouts/; MovieCard, MovieRow, SearchBar, StatusMessage                              |
+| R4 — local state                                                        | Controlled search/review inputs and mobile navigation toggle                                              |
+| R5 — Context + useReducer                                               | Shared library used by Home/Browse cards, details, header, and My List                                    |
+| R6 — derived value                                                      | Filtered titles and saved count computed from current state                                               |
+| R7 — validated controlled form                                          | Rating/review form, visible errors, and successful valid submission                                       |
+| R8 — API or structured local data                                       | Local movies.json with original catalog; real fetch loading/error/Retry states also satisfy Option B core |
+| R9 — custom hook                                                        | useCatalog for data fetching; useLibrary for shared library access                                        |
+| R10 — two stretches                                                     | localStorage My List and personal review form                                                             |
+| R11 — 5+ tests and completed manual checklist                           | Vitest + React Testing Library; tests and checks below, recorded only after execution                     |
+| R12 — code quality                                                      | Small named components, no app console errors, feature branches and genuine incremental commits           |
+| R13 — documentation                                                     | README with overview/features/stack/setup/test commands/checklist/screenshots or optional deployment      |
+| R14 — ownership                                                         | Daxton can explain each component, route, hook, state choice, reducer action, test, and bug fix           |
 
 ## Automated testing plan
 
@@ -143,20 +143,20 @@ Start the scaffold with one passing smoke test. Add the other tests alongside fe
 
 Copy this checklist into the README and record the actual result and date as each check runs.
 
-| Feature | Steps | Expected result | Result |
-| --- | --- | --- | --- |
-| Navigation and details | Use header links and open two different titles | Correct page, title, banner, and active navigation | Pending |
-| Search and filters | Search a title, change genre/type, then clear | Correct matching cards; clearing restores catalog | Pending |
-| My List | Add on Home, view My List, remove on details | Every view and header count agree | Pending |
-| Review form | Submit blank/invalid input, then a valid rating and review | Errors appear; valid review saves without page reload | Pending |
-| Refresh persistence | Save a title/review and refresh | Data remains on this browser | Pending |
-| Bad URL | Visit an unknown path and unknown title slug | Not Found with a working home link | Pending |
-| Loading and load failure | Observe a real request; block the JSON request, then unblock and Retry | Loading, error, and recovery are all usable | Pending |
-| Storage failure | Test invalid saved JSON and unavailable storage | App stays usable; visit-only saving is explained | Pending |
-| Phone layout | Check around 375px and a desktop width | Readable cards, usable menu/forms, no page-width overflow | Pending |
-| Keyboard | Tab through links/buttons/form; operate menu and any restored preview | Visible focus, usable controls, predictable dismissal/focus | Pending |
-| Console and build | Exercise pages; run tests and production build | No app console errors; commands pass | Pending |
-| Optional deployment | Open and refresh a direct details URL on the live host | Correct route loads and assets resolve | Pending if deployed |
+| Feature                  | Steps                                                                  | Expected result                                             | Result              |
+| ------------------------ | ---------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------- |
+| Navigation and details   | Use header links and open two different titles                         | Correct page, title, banner, and active navigation          | Pending             |
+| Search and filters       | Search a title, change genre/type, then clear                          | Correct matching cards; clearing restores catalog           | Pending             |
+| My List                  | Add on Home, view My List, remove on details                           | Every view and header count agree                           | Pending             |
+| Review form              | Submit blank/invalid input, then a valid rating and review             | Errors appear; valid review saves without page reload       | Pending             |
+| Refresh persistence      | Save a title/review and refresh                                        | Data remains on this browser                                | Pending             |
+| Bad URL                  | Visit an unknown path and unknown title slug                           | Not Found with a working home link                          | Pending             |
+| Loading and load failure | Observe a real request; block the JSON request, then unblock and Retry | Loading, error, and recovery are all usable                 | Pending             |
+| Storage failure          | Test invalid saved JSON and unavailable storage                        | App stays usable; visit-only saving is explained            | Pending             |
+| Phone layout             | Check around 375px and a desktop width                                 | Readable cards, usable menu/forms, no page-width overflow   | Pending             |
+| Keyboard                 | Tab through links/buttons/form; operate menu and any restored preview  | Visible focus, usable controls, predictable dismissal/focus | Pending             |
+| Console and build        | Exercise pages; run tests and production build                         | No app console errors; commands pass                        | Pending             |
+| Optional deployment      | Open and refresh a direct details URL on the live host                 | Correct route loads and assets resolve                      | Pending if deployed |
 
 ## Build order and checkpoints
 
@@ -195,9 +195,11 @@ These labels follow the course milestones, not a claim that four calendar days r
 
 ## Current status and next task
 
-Completed in this planning session: original source inspected, Day 20 requirements supplied and checked on the visible course page, scope/routes/state/tests mapped, and an honest planning log started. No capstone app, repository, feature code, tests, commits, or deployment has been created yet.
+Completed December 6: original source inspected, Day 20 checked, scope/routes/state/tests mapped, and the initial React scaffold built in this folder. Five routes, the shared layout, mobile menu, and original hero are present. Eight scaffold tests and the production build passed. Browser checks covered the menu, direct details route/refresh, unknown-page recovery, keyboard controls, and narrow/wide layouts. A local Git repository and feature/routing branch were started; setup will be recorded only after verification. See README for the current checklist and LEARNING_NOTES.md for key-line explanations.
 
-**Next task:** Set up only the allowed React scaffold, shared navigation, five placeholder pages, and a smoke test. Review how a route reaches Outlet before implementing the first MovieCard. Move forward in small verified steps.
+Browse, MovieDetails, and MyList remain placeholders. Catalog/search, meaningful Context/reducer state, persistence, reviews, unknown-title validation, and the final reflection/demo are unfinished. The eight initial tests are not a claim that all final testing categories are complete. There is no live deployment.
+
+**Next task:** Review the route → layout → Outlet connection and useParams, then load the original catalog and build the first MovieCard with tests. Move forward in small verified steps.
 
 ## References
 

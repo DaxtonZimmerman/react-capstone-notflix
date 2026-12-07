@@ -1,0 +1,128 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, test } from "vitest";
+import App from "../App";
+
+function renderApp(route = "/") {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe("the NOTFLIX routing scaffold", () => {
+  test("renders the original home title and banner", () => {
+    renderApp();
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: /no weigh home/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("img")).toHaveAttribute(
+      "src",
+      "/images/no-weigh-home.jpg",
+    );
+  });
+
+  test("navigates from the header to Browse", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const navigation = screen.getByRole("navigation", {
+      name: "Main navigation",
+    });
+    const browseLink = within(navigation).getByRole("link", { name: "Browse" });
+    await user.click(browseLink);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Browse titles" }),
+    ).toBeInTheDocument();
+    expect(browseLink).toHaveAttribute("aria-current", "page");
+    expect(
+      within(navigation).getByRole("link", { name: "Home" }),
+    ).not.toHaveAttribute("aria-current");
+  });
+
+  test("navigates from the hero button to Browse", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("link", { name: "Browse titles" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Browse titles" }),
+    ).toBeInTheDocument();
+  });
+
+  test("keeps the shared layout when navigating to My List", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole("link", { name: "My List" }));
+
+    expect(
+      screen.getByRole("heading", { name: "My List" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Main navigation" }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("contentinfo")).getByText(
+        "Questionable movies. Unquestionably good snacks.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  test("reads the movie slug from a dynamic route", () => {
+    renderApp("/movies/no-weigh-home");
+
+    expect(
+      screen.getByRole("heading", { name: "Movie details" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Title address: no-weigh-home"),
+    ).toBeInTheDocument();
+  });
+
+  test("shows Not Found for an unknown page and links back home", async () => {
+    const user = userEvent.setup();
+    renderApp("/does-not-exist");
+
+    expect(
+      screen.getByRole("heading", { name: "Page not found" }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Back to home" }));
+
+    expect(
+      screen.getByRole("heading", { name: /no weigh home/i }),
+    ).toBeInTheDocument();
+  });
+
+  test("toggles the menu expanded state", async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveAccessibleName("Close menu");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("closes the menu when a navigation link is selected", async () => {
+    const user = userEvent.setup();
+    renderApp();
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+
+    await user.click(toggle);
+    await user.click(screen.getByRole("link", { name: "My List" }));
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.getByRole("heading", { name: "My List" }),
+    ).toBeInTheDocument();
+  });
+});
